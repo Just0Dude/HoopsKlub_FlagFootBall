@@ -1,0 +1,173 @@
+/* =========================================================
+   HOOPSKLUB FLAG FOOTBALL
+   GLOBAL STYLES
+========================================================= */
+
+/* Import the design system */
+@import "./variables.css";
+
+/* =========================================================
+   1. CSS RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height, 88px);
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================================
+   2. TYPOGRAPHY
+========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3.5rem, 9vw, 6.15rem);
+}
+
+h2 {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+h3 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+span {
+  font-family: inherit;
+}
+
+/* =========================================================
+   3. LINKS
+========================================================= */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================================
+   4. BUTTONS
+========================================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   5. IMAGES AND MEDIA
+========================================================= */
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* =========================================================
+   6. TEXT SELECTION
+========================================================= */
+
+::selection {
+  background: var(--selection-background);
+  color: var(--selection-text);
+}
+
+/* =========================================================
+   7. ACCESSIBILITY
+========================================================= */
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* =========================================================
+   8. SHARED LAYOUT UTILITIES
+========================================================= */
+
+.container {
+  width: min(100% - (var(--container-padding) * 2), var(--container-max-width));
+
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-padding-y);
+}
+
+.section--dark {
+  background-color: var(--color-black);
+}
+
+.section--surface {
+  background-color: var(--color-background-secondary);
+}
+
+/* =========================================================
+   9. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

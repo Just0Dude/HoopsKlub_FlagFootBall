@@ -1,0 +1,157 @@
+/* ========================================
+   HOOPSKLUB BUTTON
+======================================== */
+
+.hk-button {
+  --button-bg: var(--color-orange, #ff5722);
+  --button-color: #000000;
+  --button-border: transparent;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 44px;
+  padding: 12px 26px;
+
+  border: 1px solid var(--button-border);
+  border-radius: 100px;
+
+  background: var(--button-bg);
+  color: var(--button-color);
+
+  font-family: var(--font-heading, "Barlow Condensed", sans-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hk-button:hover {
+  transform: translateY(-2px);
+}
+
+.hk-button:focus-visible {
+  outline: 3px solid var(--color-orange, #ff5722);
+  outline-offset: 4px;
+}
+
+.hk-button:disabled,
+.hk-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+/* Variants */
+
+.hk-button--primary {
+  --button-bg: var(--color-orange, #ff5722);
+  --button-color: #000000;
+  --button-border: var(--color-orange, #ff5722);
+}
+
+.hk-button--primary:hover {
+  --button-bg: #ff7043;
+  --button-border: #ff7043;
+}
+
+.hk-button--secondary {
+  --button-bg: transparent;
+  --button-color: #ffffff;
+  --button-border: rgba(255, 255, 255, 0.75);
+}
+
+.hk-button--secondary:hover {
+  --button-bg: #ffffff;
+  --button-color: #000000;
+  --button-border: #ffffff;
+}
+
+.hk-button--light {
+  --button-bg: #ffffff;
+  --button-color: #000000;
+  --button-border: #ffffff;
+}
+
+.hk-button--light:hover {
+  --button-bg: #eeeeee;
+  --button-border: #eeeeee;
+}
+
+.hk-button--dark {
+  --button-bg: #000000;
+  --button-color: #ffffff;
+  --button-border: #000000;
+}
+
+.hk-button--dark:hover {
+  --button-bg: #252525;
+  --button-border: #252525;
+}
+
+/* Sizes */
+
+.hk-button--small {
+  min-height: 36px;
+  padding: 9px 19px;
+  font-size: 16px;
+}
+
+.hk-button--medium {
+  min-height: 44px;
+  padding: 12px 26px;
+  font-size: 19px;
+}
+
+.hk-button--large {
+  min-height: 54px;
+  padding: 16px 34px;
+  font-size: 22px;
+}
+
+/* Arrow */
+
+.hk-button__arrow {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 1.15em;
+  transition: transform 0.25s ease;
+}
+
+.hk-button:hover .hk-button__arrow {
+  transform: translateX(4px);
+}
+
+/* Full width */
+
+.hk-button--full {
+  display: flex;
+  width: 100%;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .hk-button--large {
+    min-height: 48px;
+    padding: 14px 25px;
+    font-size: 19px;
+  }
+}

@@ -1,0 +1,109 @@
+---
+import "./Footer.css";
+import Button from "../Button/Button.astro";
+
+interface FooterLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  logoText?: string;
+  description?: string;
+  email?: string;
+  phone?: string;
+  navigation?: FooterLink[];
+  programs?: FooterLink[];
+  registrationHref?: string;
+  copyrightName?: string;
+}
+
+const {
+  logoText = "HOOPSKLUB",
+  description = "Building skills, confidence, and community through sports.",
+  email,
+  phone,
+  navigation = [
+    { label: "Home", href: "#home" },
+    { label: "Programs", href: "#programs" },
+    { label: "Locations", href: "#locations" },
+    { label: "Contact", href: "#contact" },
+  ],
+  programs = [{ label: "Flag Football", href: "#programs" }],
+  registrationHref = "#programs",
+  copyrightName = "HoopsKlub",
+} = Astro.props;
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="hk-footer">
+  <div class="hk-footer__main">
+    <div class="hk-footer__brand">
+      <a class="hk-footer__logo" href="#home" aria-label="HoopsKlub home">
+        {logoText}
+        <span>.</span>
+      </a>
+
+      <p class="hk-footer__description">{description}</p>
+
+      <Button href={registrationHref} variant="primary" arrow>
+        Register Now
+      </Button>
+    </div>
+
+    <div class="hk-footer__column">
+      <h2 class="hk-footer__heading">EXPLORE</h2>
+
+      <ul>
+        {navigation.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="hk-footer__column">
+      <h2 class="hk-footer__heading">PROGRAMS</h2>
+
+      <ul>
+        {programs.map((program) => (
+          <li>
+            <a href={program.href}>{program.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {(email || phone) && (
+      <div class="hk-footer__column">
+        <h2 class="hk-footer__heading">GET IN TOUCH</h2>
+
+        <ul>
+          {email && (
+            <li>
+              <a href={`mailto:${email}`}>{email}</a>
+            </li>
+          )}
+
+          {phone && (
+            <li>
+              <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
+            </li>
+          )}
+        </ul>
+      </div>
+    )}
+  </div>
+
+  <div class="hk-footer__bottom">
+    <p>
+      © {currentYear} {copyrightName}. All rights reserved.
+    </p>
+
+    <a href="#home" class="hk-footer__back-to-top">
+      BACK TO TOP <span aria-hidden="true">↑</span>
+    </a>
+  </div>
+</footer>

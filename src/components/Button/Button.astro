@@ -1,0 +1,74 @@
+---
+import "./Button.css";
+
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "light" | "dark";
+  size?: "small" | "medium" | "large";
+  arrow?: boolean;
+  fullWidth?: boolean;
+  disabled?: boolean;
+  type?: "button" | "submit" | "reset";
+  target?: string;
+  rel?: string;
+  class?: string;
+  id?: string;
+  [key: string]: any;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "medium",
+  arrow = false,
+  fullWidth = false,
+  disabled = false,
+  type = "button",
+  target,
+  rel,
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const classes = [
+  "hk-button",
+  `hk-button--${variant}`,
+  `hk-button--${size}`,
+  fullWidth ? "hk-button--full" : "",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{href ? (
+  <a
+    href={href}
+    class={classes}
+    target={target}
+    rel={rel}
+    aria-disabled={disabled ? "true" : undefined}
+    tabindex={disabled ? -1 : undefined}
+    {...rest}
+  >
+    <span class="hk-button__label">
+      <slot />
+    </span>
+    {arrow && (
+      <span class="hk-button__arrow" aria-hidden="true">
+        →
+      </span>
+    )}
+  </a>
+) : (
+  <button type={type} class={classes} disabled={disabled} {...rest}>
+    <span class="hk-button__label">
+      <slot />
+    </span>
+    {arrow && (
+      <span class="hk-button__arrow" aria-hidden="true">
+        →
+      </span>
+    )}
+  </button>
+)}

@@ -1,0 +1,31 @@
+:root {
+  /* =========================================
+     TYPOGRAPHY
+  ========================================= */
+
+  /* Primary font: body text, navigation, UI */
+  --font-primary:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Heading font: titles, headings, prominent text */
+  --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  /* =========================================
+     LAYOUT
+  ========================================= */
+
+  --container-padding: 20px;
+  --containter-padding: var(--container-padding);
+
+  --section-padding-y: 56px;
+  --section-padding-y-sm: 40px;
+
+  --content-log-lg: 24px;
+
+  --navbar-height: 68px;
+  --navbar-padding-x: 20px;
+
+  --hero-min-height: 550px;
+
+  --card-padding: 20px;
+}

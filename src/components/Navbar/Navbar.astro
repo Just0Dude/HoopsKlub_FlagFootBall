@@ -1,0 +1,91 @@
+---
+import "./Navbar.css";
+
+interface Props {
+  logoSrc?: string;
+  logoAlt?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  logoSrc,
+  logoAlt = "HoopsKlub",
+  ctaLabel = "Register Now",
+  ctaHref = "#program",
+} = Astro.props;
+
+const navigation = [
+  { label: "Home", href: "#home", active: true },
+  { label: "Youths", href: "#youths" },
+  { label: "Adults", href: "#adults" },
+  { label: "Locations", href: "#locations" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header class="navbar">
+  <!-- Logo -->
+  <a href="#home" class="navbar__logo" aria-label="HoopsKlub Home">
+    {logoSrc ? (
+      <img src={logoSrc} alt={logoAlt} />
+    ) : (
+      <span class="navbar__logo-fallback">HK</span>
+    )}
+  </a>
+
+  <!-- Desktop Navigation -->
+  <nav class="navbar__desktop" aria-label="Main navigation">
+    <ul class="navbar__links">
+      {navigation.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[
+              "navbar__link",
+              { "navbar__link--active": item.active },
+            ]}
+            aria-current={item.active ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <a href={ctaHref} class="navbar__cta">
+      <span>{ctaLabel}</span>
+      <span class="navbar__cta-icon" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <details class="navbar__mobile">
+    <summary class="navbar__mobile-toggle" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+    </summary>
+
+    <nav class="navbar__mobile-menu" aria-label="Mobile navigation">
+      {navigation.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            "navbar__mobile-link",
+            { "navbar__mobile-link--active": item.active },
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+
+      <a href={ctaHref} class="navbar__mobile-cta">
+        {ctaLabel}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </details>
+</header>

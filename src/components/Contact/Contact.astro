@@ -1,0 +1,72 @@
+---
+import "./Contact.css";
+import Button from "../Button/Button.astro";
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  email?: string;
+  phone?: string;
+  buttonText?: string;
+  buttonHref?: string;
+}
+
+const {
+  eyebrow = "GET IN TOUCH",
+  heading = "READY TO GET IN THE GAME?",
+  description = "Have questions about our Flag Football programs? Reach out to our team and we'll be happy to help.",
+  email,
+  phone,
+  buttonText = "Contact Our Team",
+  buttonHref,
+} = Astro.props;
+---
+
+<section class="contact-section" id="contact">
+  <div class="contact-section__inner">
+    <div class="contact-section__content">
+      <span class="contact-section__eyebrow">{eyebrow}</span>
+
+      <h2 class="contact-section__heading">{heading}</h2>
+
+      <p class="contact-section__description">{description}</p>
+
+      <div class="contact-section__actions">
+        {buttonHref && (
+          <Button href={buttonHref} variant="primary" size="large" arrow>
+            {buttonText}
+          </Button>
+        )}
+
+        {email && (
+          <a class="contact-section__text-link" href={`mailto:${email}`}>
+            {email}
+          </a>
+        )}
+      </div>
+    </div>
+
+    {(email || phone) && (
+      <div class="contact-section__details">
+        {email && (
+          <div class="contact-section__detail">
+            <span class="contact-section__detail-label">EMAIL</span>
+            <a href={`mailto:${email}`}>{email}</a>
+          </div>
+        )}
+
+        {phone && (
+          <div class="contact-section__detail">
+            <span class="contact-section__detail-label">PHONE</span>
+            <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
+          </div>
+        )}
+      </div>
+    )}
+
+    <div class="contact-section__decoration" aria-hidden="true">
+      HK
+    </div>
+  </div>
+</section>

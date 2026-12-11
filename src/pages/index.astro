@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero/Hero.astro";
+import Programs from "../components/Programs/Programs.astro";
+import Locations from "../components/Locations/Locations.astro";
+
+import "../styles/index.css";
+---
+
+<BaseLayout
+  title="HoopsKlub | Flag Football"
+  description="Discover HoopsKlub's Flag Football program."
+>
+  <main>
+    <!-- HERO SECTION -->
+    <Hero
+      eyebrow="HOOPSKLUB PRESENTS"
+      title="Flag Football"
+      description="A new way to compete, develop your skills, and become part of the game."
+      image="/images/Flag_Football.webp"
+      imageAlt="Flag football players competing on the field"
+      imagePosition="center"
+      ctaLabel="EXPLORE THE PROGRAM"
+      ctaHref="#program"
+    />
+
+    <!-- PROGRAM INTRODUCTION -->
+    <section class="program section" id="program">
+      <div class="container">
+        <span class="program__eyebrow">THE GAME STARTS HERE</span>
+
+        <h2 class="program__title">
+          MORE THAN JUST <span>FOOTBALL.</span>
+        </h2>
+
+        <p class="program__description">
+          This is where we'll introduce the Flag Football program, its goals,
+          and what makes it different.
+        </p>
+      </div>
+    </section>
+
+    <Programs />
+
+    <Locations />
+  </main>
+</BaseLayout>

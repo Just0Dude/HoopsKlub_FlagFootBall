@@ -1,0 +1,338 @@
+/* =========================================
+   LOCATIONS SECTION
+========================================= */
+
+.locations {
+  padding: 110px 24px;
+  color: #fff;
+  background: #0e0e0e;
+}
+
+.locations__container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.locations__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.locations__heading {
+  margin: 18px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.locations__heading span {
+  color: #ff5425;
+}
+
+.locations__intro {
+  max-width: 360px;
+  margin: 0 0 5px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   LOCATION GRID
+========================================= */
+
+.locations__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* =========================================
+   LOCATION CARD
+========================================= */
+
+.location-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
+  background: #171717;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.location-card:hover {
+  border-color: rgba(255, 84, 37, 0.5);
+  transform: translateY(-4px);
+}
+
+/* Image */
+
+.location-card__image {
+  position: relative;
+  height: clamp(230px, 27vw, 380px);
+  overflow: hidden;
+  background: #252525;
+}
+
+.location-card__image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.location-card:hover .location-card__image img {
+  transform: scale(1.04);
+}
+
+.location-card__image::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+.location-card__label {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  left: 20px;
+  padding: 9px 13px;
+  border-radius: 30px;
+  color: #080808;
+  background: #ff5425;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.location-card__map {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 1.25rem;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease;
+}
+
+.location-card__map:hover {
+  color: #080808;
+  background: #ff5425;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.location-card__content {
+  padding: 28px;
+}
+
+.location-card__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.location-card__heading h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 4vw, 4rem);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.location-card__heading > span {
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+
+/* Address and phone */
+
+.location-card__information {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 22px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.location-card__info > span {
+  color: #ff7048;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.location-card__info p,
+.location-card__info a {
+  display: block;
+  margin: 9px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.location-card__info a:hover {
+  color: #ff7048;
+}
+
+/* =========================================
+   LOCATION ACTIONS
+========================================= */
+
+.location-card__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.location-card__directions,
+.location-card__programs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 7px 9px 7px 16px;
+  border-radius: 50px;
+  font-family: var(--font-primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.location-card__directions {
+  color: #080808;
+  background: #ff5425;
+  transition: background 0.2s ease;
+}
+
+.location-card__directions:hover {
+  background: #ff7048;
+}
+
+.location-card__programs {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  background: transparent;
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.location-card__directions span,
+.location-card__programs span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+
+.location-card__directions span {
+  color: #ff5425;
+  background: #080808;
+}
+
+.location-card__programs span {
+  color: #080808;
+  background: #fff;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+  .locations__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .locations__intro {
+    max-width: 550px;
+  }
+
+  .locations__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-card__image {
+    height: 340px;
+  }
+}
+
+@media (max-width: 600px) {
+  .locations {
+    padding: 70px 15px;
+  }
+
+  .locations__heading {
+    font-size: clamp(3.3rem, 12vw, 5rem);
+  }
+
+  .location-card__content {
+    padding: 21px 17px;
+  }
+
+  .location-card__heading h3 {
+    font-size: 2.8rem;
+  }
+
+  .location-card__image {
+    height: 260px;
+  }
+
+  .location-card__information {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .location-card__actions {
+    flex-direction: column;
+  }
+
+  .location-card__directions,
+  .location-card__programs {
+    width: 100%;
+  }
+}
