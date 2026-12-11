@@ -5,6 +5,25 @@ import Programs from "../components/Programs/Programs.astro";
 import Locations from "../components/Locations/Locations.astro";
 
 import "../styles/index.css";
+
+/*
+ * TESTIMONIAL CONTENT
+ *
+ * This array is intentionally empty for now.
+ * Later, it can be replaced with content retrieved from a CMS.
+ *
+ * Expected fields:
+ * name, role, quote, rating, source, date, featured
+ */
+interface Testimonial {
+  name: string;
+  quote: string;
+  rating: number;
+  role?: string;
+  source?: string;
+}
+
+const testimonials: Testimonial[] = [];
 ---
 
 <BaseLayout
@@ -24,24 +43,103 @@ import "../styles/index.css";
       ctaHref="#program"
     />
 
-    <!-- PROGRAM INTRODUCTION -->
-    <section class="program section" id="program">
+    <!-- WHO WE ARE -->
+    <section class="who-we-are section" id="who-we-are">
       <div class="container">
-        <span class="program__eyebrow">THE GAME STARTS HERE</span>
+        <div class="who-we-are__content">
+          <div class="who-we-are__heading">
+            <span class="who-we-are__eyebrow">GET TO KNOW HOOPSKLUB</span>
 
-        <h2 class="program__title">
-          MORE THAN JUST <span>FOOTBALL.</span>
-        </h2>
+            <h2 class="who-we-are__title">
+              WHO <span>WE ARE.</span>
+            </h2>
+          </div>
 
-        <p class="program__description">
-          This is where we'll introduce the Flag Football program, its goals,
-          and what makes it different.
-        </p>
+          <div class="who-we-are__text">
+            <h3>BUILDING MORE THAN ATHLETES.</h3>
+
+            <p>
+              At HoopsKlub, we believe sports are about more than just
+              competition. They're an opportunity to grow, build confidence,
+              develop new skills, and create lasting connections.
+            </p>
+
+            <p>
+              Through our Flag Football program, we're bringing players together
+              to experience the game, challenge themselves, and develop both on
+              and off the field.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- PROGRAMS -->
     <Programs />
 
+    <!-- LOCATIONS -->
     <Locations />
+
+    <!-- TESTIMONIALS & GOOGLE REVIEWS -->
+    <section class="testimonials section" id="testimonials">
+      <div class="container">
+        <div class="testimonials__header">
+          <span class="testimonials__eyebrow">THE HOOPSKLUB EXPERIENCE</span>
+
+          <h2 class="testimonials__title">
+            WHAT PEOPLE <span>ARE SAYING.</span>
+          </h2>
+
+          <p class="testimonials__description">
+            Hear from the families and players who are part of the HoopsKlub
+            community.
+          </p>
+        </div>
+
+        {testimonials.length > 0 ? (
+          <div class="testimonials__grid">
+            {testimonials.map((testimonial) => (
+              <article class="testimonial-card">
+                <div
+                  class="testimonial-card__rating"
+                  aria-label={`${testimonial.rating} out of 5 stars`}
+                >
+                  {"★".repeat(testimonial.rating)}
+                </div>
+
+                <blockquote class="testimonial-card__quote">
+                  "{testimonial.quote}"
+                </blockquote>
+
+                <div class="testimonial-card__footer">
+                  <div>
+                    <h3 class="testimonial-card__name">{testimonial.name}</h3>
+
+                    {testimonial.role && (
+                      <p class="testimonial-card__role">{testimonial.role}</p>
+                    )}
+                  </div>
+
+                  <span class="testimonial-card__source">
+                    {testimonial.source}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="testimonials__coming-soon">
+            <span class="testimonials__coming-soon-label">COMING SOON</span>
+
+            <h3>YOUR STORY COULD BE NEXT.</h3>
+
+            <p>
+              We're getting ready to share experiences and reviews from the
+              HoopsKlub community.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
   </main>
 </BaseLayout>

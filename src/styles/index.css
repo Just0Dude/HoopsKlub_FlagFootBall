@@ -1,14 +1,26 @@
+
 /* =========================================
    FLAG FOOTBALL LANDING PAGE
 ========================================= */
 
-/* PROGRAM INTRODUCTION */
 
-.program {
+/* =========================================
+   WHO WE ARE
+========================================= */
+
+.who-we-are {
   background-color: var(--color-background);
+  padding-block: clamp(80px, 10vw, 140px);
 }
 
-.program__eyebrow {
+.who-we-are__content {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(40px, 8vw, 120px);
+  align-items: start;
+}
+
+.who-we-are__eyebrow {
   display: block;
   margin-bottom: 24px;
 
@@ -20,19 +32,203 @@
   text-transform: uppercase;
 }
 
-.program__title {
-  max-width: 800px;
-  margin-bottom: 28px;
-
+.who-we-are__title {
+  margin: 0;
   text-transform: uppercase;
 }
 
-.program__title span {
+.who-we-are__title span {
   color: var(--color-orange);
 }
 
-.program__description {
-  max-width: 600px;
+.who-we-are__text h3 {
+  margin: 0 0 24px;
+
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.who-we-are__text p {
+  max-width: 620px;
+  margin-bottom: 18px;
 
   color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   TESTIMONIALS & GOOGLE REVIEWS
+========================================= */
+
+.testimonials {
+  padding-block: clamp(80px, 10vw, 140px);
+  background-color: var(--color-background);
+}
+
+.testimonials__header {
+  max-width: 700px;
+  margin-bottom: 52px;
+}
+
+.testimonials__eyebrow {
+  display: block;
+  margin-bottom: 20px;
+
+  color: var(--color-orange);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.testimonials__title {
+  margin: 0 0 24px;
+  text-transform: uppercase;
+}
+
+.testimonials__title span {
+  color: var(--color-orange);
+}
+
+.testimonials__description {
+  max-width: 580px;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+
+/* TESTIMONIAL CARDS - FUTURE CMS CONTENT */
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 250px;
+  padding: 30px;
+
+  border: 1px solid var(--color-border, rgba(128, 128, 128, 0.2));
+  border-radius: 12px;
+
+  background-color: var(--color-surface, transparent);
+}
+
+.testimonial-card__rating {
+  margin-bottom: 20px;
+
+  color: var(--color-orange);
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+}
+
+.testimonial-card__quote {
+  margin: 0 0 30px;
+
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.testimonial-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border, rgba(128, 128, 128, 0.2));
+}
+
+.testimonial-card__name {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.testimonial-card__role {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.testimonial-card__source {
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+
+/* COMING SOON STATE */
+
+.testimonials__coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 280px;
+  padding: 48px 24px;
+
+  text-align: center;
+
+  border: 1px solid var(--color-border, rgba(128, 128, 128, 0.2));
+  border-radius: 12px;
+}
+
+.testimonials__coming-soon-label {
+  display: inline-block;
+  margin-bottom: 20px;
+
+  color: var(--color-orange);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
+  letter-spacing: 0.16em;
+}
+
+.testimonials__coming-soon h3 {
+  margin: 0 0 16px;
+
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  text-transform: uppercase;
+}
+
+.testimonials__coming-soon p {
+  max-width: 480px;
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  .who-we-are__content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonials__header {
+    margin-bottom: 36px;
+  }
+
+  .testimonials__coming-soon {
+    min-height: 240px;
+  }
+
 }
