@@ -1,111 +1,156 @@
-
 /* =========================================
    FLAG FOOTBALL LANDING PAGE
+   HOMEPAGE SECTIONS
 ========================================= */
 
+/* =========================================
+   SHARED SECTION CONVENTIONS
+========================================= */
+
+.who-we-are,
+.testimonials {
+  width: 100%;
+  padding: 110px 24px;
+  color: #fff;
+}
+
+.who-we-are__content,
+.testimonials__container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
 
 /* =========================================
    WHO WE ARE
 ========================================= */
 
 .who-we-are {
-  background-color: var(--color-background);
   padding-block: clamp(80px, 10vw, 140px);
+  background: #0e0e0e;
+  color: #fff;
 }
 
 .who-we-are__content {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
   gap: clamp(40px, 8vw, 120px);
-  align-items: start;
-}
-
-.who-we-are__eyebrow {
-  display: block;
-  margin-bottom: 24px;
-
-  color: var(--color-orange);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .who-we-are__title {
   margin: 0;
+  color: var(--color-orange, #ff5425);
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
   text-transform: uppercase;
-}
-
-.who-we-are__title span {
-  color: var(--color-orange);
 }
 
 .who-we-are__text h3 {
   margin: 0 0 24px;
-
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
-  line-height: 1.2;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 900;
+  line-height: 0.95;
   text-transform: uppercase;
 }
 
 .who-we-are__text p {
-  max-width: 620px;
+  max-width: 650px;
   margin-bottom: 18px;
-
-  color: var(--color-text-secondary);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.05rem;
   line-height: 1.8;
 }
 
+@media (max-width: 768px) {
+  .who-we-are__content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .who-we-are__title {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+}
 
 /* =========================================
    TESTIMONIALS & GOOGLE REVIEWS
 ========================================= */
 
 .testimonials {
-  padding-block: clamp(80px, 10vw, 140px);
-  background-color: var(--color-background);
+  background: #080808;
 }
 
+.testimonials .container {
+  max-width: 1440px;
+}
+
+/* Section header */
+
 .testimonials__header {
-  max-width: 700px;
-  margin-bottom: 52px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: end;
+  column-gap: 50px;
+
+  margin-bottom: 55px;
 }
 
 .testimonials__eyebrow {
+  grid-column: 1;
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 
-  color: var(--color-orange);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  color: #ff5425;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
 
-  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .testimonials__title {
-  margin: 0 0 24px;
+  grid-column: 1;
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 900;
+  line-height: 0.9;
+
   text-transform: uppercase;
 }
 
 .testimonials__title span {
-  color: var(--color-orange);
+  color: #ff5425;
 }
 
 .testimonials__description {
-  max-width: 580px;
-  color: var(--color-text-secondary);
-  line-height: 1.8;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+
+  max-width: 390px;
+  justify-self: end;
+
+  margin: 0 0 5px;
+
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
-
-/* TESTIMONIAL CARDS - FUTURE CMS CONTENT */
+/* =========================================
+   FUTURE TESTIMONIAL CARDS
+========================================= */
 
 .testimonials__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 22px;
 }
 
 .testimonial-card {
@@ -113,19 +158,28 @@
   flex-direction: column;
   justify-content: space-between;
 
-  min-height: 250px;
+  min-height: 280px;
   padding: 30px;
 
-  border: 1px solid var(--color-border, rgba(128, 128, 128, 0.2));
-  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
 
-  background-color: var(--color-surface, transparent);
+  background: #111;
+
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(255, 84, 37, 0.55);
+  transform: translateY(-4px);
 }
 
 .testimonial-card__rating {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 
-  color: var(--color-orange);
+  color: #ff5425;
   font-size: 1.2rem;
   letter-spacing: 0.12em;
 }
@@ -133,7 +187,8 @@
 .testimonial-card__quote {
   margin: 0 0 30px;
 
-  color: var(--color-text-secondary);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
   line-height: 1.8;
 }
 
@@ -144,58 +199,104 @@
   gap: 16px;
 
   padding-top: 20px;
-  border-top: 1px solid var(--color-border, rgba(128, 128, 128, 0.2));
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .testimonial-card__name {
-  margin: 0 0 4px;
-  font-size: 1rem;
+  margin: 0 0 5px;
+
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
 }
 
 .testimonial-card__role {
   margin: 0;
-  color: var(--color-text-secondary);
-  font-size: 0.85rem;
-}
 
-.testimonial-card__source {
-  color: var(--color-text-secondary);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 0.8rem;
 }
 
+.testimonial-card__source {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.75rem;
+}
 
-/* COMING SOON STATE */
+/* =========================================
+   COMING SOON STATE
+========================================= */
 
 .testimonials__coming-soon {
+  position: relative;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  min-height: 280px;
-  padding: 48px 24px;
+  min-height: 300px;
+  padding: 55px 25px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
+
+  background: #111;
 
   text-align: center;
+}
 
-  border: 1px solid var(--color-border, rgba(128, 128, 128, 0.2));
-  border-radius: 12px;
+/* Orange top accent */
+
+.testimonials__coming-soon::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: #ff5425;
+
+  content: "";
 }
 
 .testimonials__coming-soon-label {
-  display: inline-block;
-  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 
-  color: var(--color-orange);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  margin-bottom: 22px;
 
-  letter-spacing: 0.16em;
+  color: #ff7048;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+}
+
+/* Small orange indicator */
+
+.testimonials__coming-soon-label::before {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #ff5425;
+
+  content: "";
 }
 
 .testimonials__coming-soon h3 {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
 
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 0.95;
+
   text-transform: uppercase;
 }
 
@@ -203,32 +304,109 @@
   max-width: 480px;
   margin: 0;
 
-  color: var(--color-text-secondary);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
   line-height: 1.8;
 }
-
 
 /* =========================================
    RESPONSIVE DESIGN
 ========================================= */
 
-@media (max-width: 768px) {
-
+@media (max-width: 850px) {
   .who-we-are__content {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 25px;
+  }
+
+  .who-we-are__heading {
+    padding: 0;
+  }
+
+  .who-we-are__title {
+    font-size: clamp(4rem, 11vw, 6rem);
+  }
+
+  .testimonials__header {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .testimonials__description {
+    grid-column: 1;
+    grid-row: auto;
+
+    justify-self: start;
+    max-width: 550px;
+  }
+
+  .testimonials__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .who-we-are,
+  .testimonials {
+    padding: 70px 15px;
+  }
+
+  .who-we-are__title {
+    font-size: clamp(3.7rem, 14vw, 5rem);
+  }
+
+  .who-we-are__text {
+    padding: 25px 20px;
+  }
+
+  .who-we-are__text h3 {
+    font-size: 2.8rem;
+  }
+
+  .who-we-are__text p {
+    font-size: 0.9rem;
+  }
+
+  .testimonials__title {
+    font-size: clamp(3.2rem, 12vw, 5rem);
+  }
+
+  .testimonials__header {
+    margin-bottom: 35px;
   }
 
   .testimonials__grid {
     grid-template-columns: 1fr;
   }
 
-  .testimonials__header {
-    margin-bottom: 36px;
+  .testimonial-card {
+    min-height: 250px;
+    padding: 24px 20px;
   }
 
   .testimonials__coming-soon {
-    min-height: 240px;
+    min-height: 260px;
+    padding: 40px 20px;
   }
 
+  .testimonials__coming-soon h3 {
+    font-size: 2.8rem;
+  }
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+
+  background-color: #080808;
+  color: #fff;
+
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
