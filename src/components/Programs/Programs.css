@@ -14,7 +14,9 @@
 }
 
 .section-eyebrow {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+
   color: #ff5425;
   font-size: 0.72rem;
   font-weight: 800;
