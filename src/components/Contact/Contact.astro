@@ -8,18 +8,14 @@ interface Props {
   description?: string;
   email?: string;
   phone?: string;
-  buttonText?: string;
-  buttonHref?: string;
 }
 
 const {
   eyebrow = "GET IN TOUCH",
-  heading = "READY TO GET IN THE GAME?",
-  description = "Have questions about our Flag Football programs? Reach out to our team and we'll be happy to help.",
+  heading = "LET'S TALK.",
+  description = "Have a question about our Flag Football programs? Send our team an inquiry and we'll help you find what you need.",
   email,
   phone,
-  buttonText = "Contact Our Team",
-  buttonHref,
 } = Astro.props;
 ---
 
@@ -27,27 +23,9 @@ const {
   <div class="contact-section__inner">
     <div class="contact-section__content">
       <span class="contact-section__eyebrow hk-eyebrow">{eyebrow}</span>
-
       <h2 class="contact-section__heading">{heading}</h2>
-
       <p class="contact-section__description">{description}</p>
 
-      <div class="contact-section__actions">
-        {buttonHref && (
-          <Button href={buttonHref} variant="primary" size="large" arrow>
-            {buttonText}
-          </Button>
-        )}
-
-        {email && (
-          <a class="contact-section__text-link" href={`mailto:${email}`}>
-            {email}
-          </a>
-        )}
-      </div>
-    </div>
-
-    {(email || phone) && (
       <div class="contact-section__details">
         {email && (
           <div class="contact-section__detail">
@@ -55,18 +33,94 @@ const {
             <a href={`mailto:${email}`}>{email}</a>
           </div>
         )}
-
         {phone && (
           <div class="contact-section__detail">
             <span class="contact-section__detail-label">PHONE</span>
-            <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
+            <a href={`tel:${phone.replace(/[^+\\d]/g, "")}`}>{phone}</a>
           </div>
         )}
       </div>
-    )}
-
-    <div class="contact-section__decoration" aria-hidden="true">
-      HK
     </div>
+
+    <div class="contact-form-card">
+      <div class="contact-form-card__header">
+        <span class="contact-form-card__eyebrow">WE'RE HERE TO HELP</span>
+        <h3 class="contact-form-card__title">SEND AN INQUIRY<span>.</span></h3>
+        <p class="contact-form-card__description">
+          Fill out the form below and tell us a little about what you're looking for.
+        </p>
+      </div>
+
+      <form class="contact-form" id="contact-inquiry-form">
+        <div class="contact-form__field-grid">
+          <div class="contact-form__field">
+            <label for="contact-first-name">First name <span>*</span></label>
+            <input id="contact-first-name" name="firstName" type="text" placeholder="First name" autocomplete="given-name" required />
+          </div>
+
+          <div class="contact-form__field">
+            <label for="contact-last-name">Last name <span>*</span></label>
+            <input id="contact-last-name" name="lastName" type="text" placeholder="Last name" autocomplete="family-name" required />
+          </div>
+        </div>
+
+        <div class="contact-form__field-grid">
+          <div class="contact-form__field">
+            <label for="contact-email">Email address <span>*</span></label>
+            <input id="contact-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="contact-form__field">
+            <label for="contact-phone">Phone number</label>
+            <input id="contact-phone" name="phone" type="tel" placeholder="(555) 555-5555" autocomplete="tel" />
+          </div>
+        </div>
+
+        <div class="contact-form__field">
+          <label for="contact-subject">What can we help you with? <span>*</span></label>
+          <select id="contact-subject" name="subject" required>
+            <option value="" disabled selected>Select an inquiry topic</option>
+            <option value="Program information">Program information</option>
+            <option value="Registration">Registration</option>
+            <option value="Locations and scheduling">Locations and scheduling</option>
+            <option value="Private training">Private training</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="contact-form__field">
+          <label for="contact-message">Your message <span>*</span></label>
+          <textarea id="contact-message" name="message" rows="5" placeholder="Tell us how we can help..." required></textarea>
+        </div>
+
+        <div class="contact-form__footer">
+          <p class="contact-form__required-note"><span>*</span> Required fields</p>
+          <Button type="submit" variant="primary" size="large" arrow>
+            Send inquiry
+          </Button>
+        </div>
+
+        <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="contact-section__decoration" aria-hidden="true">HK</div>
   </div>
 </section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-inquiry-form");
+  const status = document.querySelector<HTMLElement>("#contact-form-status");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    if (status) {
+      status.textContent =
+        "The inquiry form is ready, but message delivery has not been connected yet. Your message has not been sent.";
+      status.dataset.state = "notice";
+    }
+  });
+</script>
