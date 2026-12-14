@@ -25,7 +25,8 @@
   max-width: 1240px;
   margin-inline: auto;
 
-  gap: clamp(45px, 6vw, 90px);
+  column-gap: clamp(45px, 6vw, 90px);
+  row-gap: clamp(14px, 2vw, 24px);
 }
 
 /* Introduction */
@@ -165,42 +166,62 @@
   line-height: 1.5;
 }
 
-/* Animated flag-football run */
+/* Subtle flag-football player sway */
 .who-we-are__field {
-  grid-column: 2; min-width: 0; width: min(100%, 480px);
-  justify-self: end; margin-top: -62px; padding: 12px; overflow: hidden;
-  border: 1px solid rgba(128, 170, 139, 0.3); border-radius: 18px;
+  grid-column: 2;
+  min-width: 0;
+  width: min(100%, 480px);
+  justify-self: end;
+  margin-top: 0;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(128, 170, 139, 0.3);
+  border-radius: 18px;
   background: linear-gradient(145deg, #17251d 0%, #101a14 58%, #0d1511 100%);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.045);
 }
-.who-we-are__field-art { display: block; width: 100%; height: auto; overflow: hidden; }
-.who-we-are__runner { transform-box: view-box; transform-origin: 0 0; transform: translate(210px, 28px) scale(0.58); }
-.who-we-are__runner-bob { transform-box: fill-box; transform-origin: center; }
-.who-we-are__field.is-active .who-we-are__runner { animation: who-run-downfield 5.6s cubic-bezier(0.42, 0, 0.25, 1) 1 both; }
-.who-we-are__field.is-active .who-we-are__runner-bob { animation: who-run-bob 420ms ease-in-out 9 alternate both; }
-.who-we-are__confetti { opacity: 0; transform-box: view-box; transform-origin: 210px 239px; }
-.who-we-are__field.is-active .who-we-are__confetti { animation: who-finish-confetti 5.6s ease-out 1 both; }
-@keyframes who-run-downfield {
-  0%, 8% { transform: translate(210px, 28px) scale(0.58); }
-  72%, 100% { transform: translate(210px, 226px) scale(0.58); }
+.who-we-are__field-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
 }
-@keyframes who-run-bob { from { transform: translateY(-1.5px) rotate(-1deg); } to { transform: translateY(1.5px) rotate(1deg); } }
-@keyframes who-finish-confetti {
-  0%, 65% { opacity: 0; transform: scale(.35); }
-  70% { opacity: 1; transform: scale(1); }
-  80% { opacity: .9; transform: scale(1.12); }
-  100% { opacity: 0; transform: scale(1.2); }
+.who-we-are__runner {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: translate(210px, 142px) scale(0.58);
+}
+.who-we-are__runner-bob {
+  transform-box: fill-box;
+  transform-origin: center 55%;
+}
+.who-we-are__field.is-active .who-we-are__runner-bob {
+  animation: who-run-sway 1.25s ease-in-out infinite alternate;
+}
+@keyframes who-run-sway {
+  from { transform: rotate(-2.2deg) translateY(-1px); }
+  to { transform: rotate(2.2deg) translateY(1px); }
 }
 @media (max-width: 850px) {
-  .who-we-are__field { grid-column: 1; justify-self: center; width: min(100%, 520px); margin-top: -42px; }
+  .who-we-are__field {
+    grid-column: 1;
+    justify-self: center;
+    width: min(100%, 520px);
+  }
 }
 @media (max-width: 600px) {
-  .who-we-are__field { width: min(100%, 440px); margin-top: -30px; padding: 8px; border-radius: 14px; }
+  .who-we-are__field {
+    width: min(100%, 440px);
+    padding: 8px;
+    border-radius: 14px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .who-we-are__field.is-active .who-we-are__runner, .who-we-are__field.is-active .who-we-are__runner-bob, .who-we-are__field.is-active .who-we-are__confetti { animation: none; }
-  .who-we-are__runner { transform: translate(210px, 226px) scale(0.58); }
+  .who-we-are__field.is-active .who-we-are__runner-bob {
+    animation: none;
+  }
 }
+
 /* =========================================
    02. TESTIMONIALS & GOOGLE REVIEWS
 ========================================= */
@@ -449,14 +470,13 @@
 
   .who-we-are__container {
     grid-template-columns: 1fr;
-    gap: 55px;
+    gap: 18px;
   }
 
   .who-we-are__field {
     grid-column: 1;
     justify-self: center;
     width: min(100%, 520px);
-    margin-top: -42px;
   }
 
   .who-we-are__intro {
@@ -500,7 +520,7 @@
   }
 
   .who-we-are__container {
-    gap: 42px;
+    gap: 16px;
   }
 
   .who-we-are__eyebrow {
@@ -520,7 +540,6 @@
 
   .who-we-are__field {
     width: min(100%, 440px);
-    margin-top: -30px;
     padding: 8px;
     border-radius: 14px;
   }
