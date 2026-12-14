@@ -59,14 +59,13 @@ const reveal = (elements, direction = "bottom", options = {}) => {
 };
 
 /* HERO
- * The copy only animates once it is almost entirely in view. This keeps the
- * opening movement from firing while the hero is still entering the screen.
+ * Wait until each piece of homepage copy is effectively fully visible.
  */
 reveal(
   document.querySelectorAll(".hero--home .hero__main, .hero--home .hero__finder"),
   "bottom",
   {
-    threshold: 0.9,
+    threshold: 0.98,
     rootMargin: "0px",
     stagger: 140,
   },
