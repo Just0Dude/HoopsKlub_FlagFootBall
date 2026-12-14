@@ -45,6 +45,40 @@
   color: #ff5425;
 }
 
+.programs__game-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.programs__game-letter {
+  display: inline-block;
+  min-width: 0.56em;
+  text-align: center;
+  will-change: contents;
+}
+
+.programs__game-letter.is-settled {
+  animation: game-letter-land 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes game-letter-land {
+  0% {
+    transform: translateY(-0.16em) scale(1.08);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .programs__game-letter {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 .programs__intro {
   max-width: 390px;
   margin: 0 0 5px;
