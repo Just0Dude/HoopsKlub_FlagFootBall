@@ -1,0 +1,43 @@
+/* =========================================
+   SHARED SCROLL REVEAL ANIMATIONS
+========================================= */
+
+.hk-scroll-reveal {
+  --hk-reveal-x: 0px;
+  --hk-reveal-y: 0px;
+
+  opacity: 0;
+  translate: var(--hk-reveal-x) var(--hk-reveal-y);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
+    translate 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
+  will-change: opacity, translate;
+}
+
+.hk-scroll-reveal[data-reveal-direction="left"] {
+  --hk-reveal-x: -56px;
+}
+
+.hk-scroll-reveal[data-reveal-direction="right"] {
+  --hk-reveal-x: 56px;
+}
+
+.hk-scroll-reveal[data-reveal-direction="bottom"] {
+  --hk-reveal-y: 42px;
+}
+
+.hk-scroll-reveal.is-revealed {
+  opacity: 1;
+  translate: 0 0;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-scroll-reveal,
+  .hk-scroll-reveal.is-revealed {
+    opacity: 1;
+    translate: none;
+    transition: none;
+    will-change: auto;
+  }
+}
