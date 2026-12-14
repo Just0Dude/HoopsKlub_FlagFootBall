@@ -54,11 +54,7 @@ const classes = [
     <span class="hk-button__label">
       <slot />
     </span>
-    {arrow && (
-      <span class="hk-button__arrow" aria-hidden="true">
-        →
-      </span>
-    )}
+    {arrow && <span class="hk-button__arrow" aria-hidden="true"></span>}
   </a>
 ) : (
   <button type={type} class={classes} disabled={disabled} {...rest}>
