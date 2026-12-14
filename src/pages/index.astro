@@ -67,76 +67,14 @@ import "../styles/index.css";
           </div>
         </div>
 
-        <!-- FLAG FOOTBALL PLAYER RUN ANIMATION -->
-        <div class="who-we-are__field" aria-label="Animated flag football player running toward the end zone">
-          <svg
-            class="who-we-are__field-art"
-            viewBox="0 0 420 320"
-            role="img"
-            aria-labelledby="who-field-title who-field-description"
-          >
-            <title id="who-field-title">Flag football run to the end zone</title>
-            <desc id="who-field-description">A flag football player runs down the field toward the end zone.</desc>
-            <defs>
-              <linearGradient id="field-wash" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#214d38" />
-                <stop offset="1" stop-color="#102b20" />
-              </linearGradient>
-            </defs>
-
-            <!-- Wider abstract field with subtle turf contrast -->
-            <rect x="8" y="8" width="404" height="304" rx="18" fill="url(#field-wash)" stroke="#6d927a" stroke-opacity=".42" stroke-width="1.5" />
-            <path d="M30 8V312 M390 8V312" stroke="#f4f5ed" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="5 7" />
-            <path d="M8 72H412 M8 136H412 M8 200H412 M8 264H412" stroke="#f4f5ed" stroke-opacity=".2" stroke-width="1.5" />
-            <path d="M8 40H412 M8 104H412 M8 168H412 M8 232H412" stroke="#f4f5ed" stroke-opacity=".1" stroke-width="1" stroke-dasharray="3 7" />
-            <path d="M8 276H412" stroke="#ff7048" stroke-opacity=".95" stroke-width="3" />
-            <text x="210" y="298" fill="#ff7048" font-size="10" font-weight="800" letter-spacing="2.4" text-anchor="middle">END ZONE</text>
-
-            <!-- Small finish-line confetti burst -->
-            <g class="who-we-are__confetti" aria-hidden="true">
-              <path d="M210 239l-12 -17 M210 239l2 -21 M210 239l15 -15 M210 239l22 3 M210 239l-19 9" fill="none" stroke="#ff5425" stroke-width="4" stroke-linecap="round" />
-              <path d="M210 239l2 -21" stroke="#ffd166" stroke-width="4" stroke-linecap="round" />
-              <path d="M210 239l15 -15" stroke="#f4f5ed" stroke-width="4" stroke-linecap="round" />
-              <circle cx="184" cy="222" r="3" fill="#f4f5ed" />
-              <circle cx="238" cy="219" r="3" fill="#ff7048" />
-              <circle cx="246" cy="255" r="2.5" fill="#ffd166" />
-              <circle cx="177" cy="258" r="2.5" fill="#ff7048" />
-              <rect x="192" y="208" width="5" height="8" rx="1" fill="#ffd166" transform="rotate(-25 194 212)" />
-              <rect x="226" y="205" width="5" height="8" rx="1" fill="#f4f5ed" transform="rotate(25 228 209)" />
-            </g>
-
-            <!-- Running player and football -->
-            <g class="who-we-are__runner">
-              <g class="who-we-are__runner-bob">
-                <!-- One connected, front-facing runner silhouette -->
-                <!-- Rear arm, bent naturally at the elbow -->
-                <path d="M-7 -1 Q-13 1 -15 8 L-10 13" fill="none" stroke="#c98f68" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-                <!-- Forward arm carrying the football -->
-                <path d="M7 -1 Q13 -5 16 -10 L21 -12" fill="none" stroke="#c98f68" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-                <!-- Head and hair -->
-                <circle cx="0" cy="-16" r="7.5" fill="#c98f68" />
-                <path d="M-7 -18 Q-5 -25 2 -24 Q9 -22 7 -16 Q1 -19 -7 -18Z" fill="#202020" />
-                <!-- Jersey, waist and shorts form one continuous body -->
-                <path d="M-7 -7 Q0 -10 7 -7 L9 11 Q7 16 5 18 L-5 18 Q-8 15 -9 11Z" fill="#ff5425" />
-                <path d="M-6 1H6" stroke="#fff" stroke-opacity=".9" stroke-width="2" />
-                <path d="M-6 16 Q0 14 6 16 L7 22 Q0 25 -7 22Z" fill="#202a35" />
-                <!-- Foreshortened legs: viewed from above, with most of each leg tucked beneath the shorts -->
-                <path d="M-4 20 Q-5 25 -5 30" fill="none" stroke="#c98f68" stroke-width="6" stroke-linecap="round" />
-                <path d="M4 20 Q5 25 5 30" fill="none" stroke="#c98f68" stroke-width="6" stroke-linecap="round" />
-                <!-- Shoes sit directly beneath the legs to keep the silhouette connected -->
-                <path d="M-5 29 Q-8 30 -8 34 Q-5 36 -1 34 L-1 31" fill="#f4f5ed" />
-                <path d="M5 29 Q8 30 8 34 Q5 36 1 34 L1 31" fill="#f4f5ed" />
-                <!-- Football held close to the shoulder -->
-                <g transform="translate(23 -14) rotate(28)">
-                  <ellipse cx="0" cy="0" rx="6" ry="9" fill="#8b4b27" />
-                  <path d="M-3.5 0H3.5 M0 -4V4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" />
-                </g>
-                <!-- Flag belt -->
-                <path d="M-7 17 L-12 23" fill="none" stroke="#ff7048" stroke-width="3" stroke-linecap="round" />
-              </g>
-            </g>
-          </svg>
-        </div>
+        <!-- Scroll-linked football flight -->
+        <svg class="who-we-are__football-flight" aria-hidden="true" focusable="false">
+          <path class="who-we-are__football-trail" />
+          <g class="who-we-are__football">
+            <path d="M-17 0 C-12-9 12-9 17 0 C12 9-12 9-17 0Z" fill="#9b542d" stroke="#f4e6d8" stroke-width="1.2" />
+            <path d="M-10 0H10 M-3-4V4 M3-4V4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" />
+          </g>
+        </svg>
       </div>
     </section>
 
@@ -156,22 +94,49 @@ import "../styles/index.css";
 </BaseLayout>
 
 <script>
-  const fieldAnimation = document.querySelector<HTMLElement>(".who-we-are__field");
+  const whoSection = document.querySelector<HTMLElement>(".who-we-are");
+  const footballAnchor = whoSection?.querySelector<HTMLElement>(".who-we-are__stat:last-child .who-we-are__number");
+  const footballFlight = whoSection?.querySelector<SVGSVGElement>(".who-we-are__football-flight");
+  const footballTrail = footballFlight?.querySelector<SVGPathElement>(".who-we-are__football-trail");
+  const football = footballFlight?.querySelector<SVGGElement>(".who-we-are__football");
+  const reduceFootballMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (fieldAnimation && "IntersectionObserver" in window) {
-    const fieldObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          fieldAnimation.classList.add("is-active");
-          fieldObserver.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
+  if (whoSection && footballAnchor && footballFlight && footballTrail && football && !reduceFootballMotion) {
+    let flightFrame = 0;
 
-    fieldObserver.observe(fieldAnimation);
-  } else {
-    fieldAnimation?.classList.add("is-active");
+    const updateFootballFlight = () => {
+      cancelAnimationFrame(flightFrame);
+      flightFrame = requestAnimationFrame(() => {
+        const anchorRect = footballAnchor.getBoundingClientRect();
+        const sectionRect = whoSection.getBoundingClientRect();
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const startX = anchorRect.left + anchorRect.width * 0.55;
+        const startY = anchorRect.top + anchorRect.height * 0.48;
+
+        // The ball starts as the number enters the upper part of the viewport,
+        // then advances with the user's scroll until it exits at the upper-right.
+        const launchLine = viewportHeight * 0.78;
+        const finishLine = -viewportHeight * 0.22;
+        const progress = Math.max(0, Math.min(1, (launchLine - startY) / (launchLine - finishLine)));
+        const isInSection = sectionRect.bottom > 0 && sectionRect.top < viewportHeight;
+
+        footballFlight.setAttribute("viewBox", `0 0 ${viewportWidth} ${viewportHeight}`);
+        footballFlight.style.opacity = isInSection && progress > 0 && progress < 1 ? "1" : "0";
+
+        const endX = viewportWidth + 56;
+        const endY = -70;
+        const ballX = startX + (endX - startX) * progress;
+        const ballY = startY + (endY - startY) * progress;
+
+        footballTrail.setAttribute("d", `M ${startX} ${startY} L ${ballX} ${ballY}`);
+        football.setAttribute("transform", `translate(${ballX} ${ballY}) rotate(${-35 + progress * 540})`);
+      });
+    };
+
+    window.addEventListener("scroll", updateFootballFlight, { passive: true });
+    window.addEventListener("resize", updateFootballFlight);
+    updateFootballFlight();
   }
 
   const stats = document.querySelector<HTMLElement>(".who-we-are__stats");
