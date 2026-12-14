@@ -50,6 +50,10 @@
 
 /* Coaches cards enter more quickly so the carousel feels responsive. */
 .coach-card.hk-scroll-reveal {
+  /* A more noticeable horizontal entrance so each card visibly travels in
+     from the right before settling into its place in the carousel row. */
+  --hk-reveal-x: 96px;
+
   transition:
     opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
     translate 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
@@ -91,6 +95,7 @@
   }
 
   .coach-card.hk-scroll-reveal {
+    --hk-reveal-x: 56px;
     transition-duration: 1.4s;
   }
 }
