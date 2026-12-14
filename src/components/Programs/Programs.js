@@ -40,13 +40,14 @@ if (gameLetters.length && !prefersReducedMotion) {
   const finalLetters = Array.from(gameLetters, (letter) =>
     letter.textContent.trim(),
   );
+  // Use uppercase alphabetic characters only—never digits or symbols.
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
   const startGameScramble = () => {
     gameLetters.forEach((letter, index) => {
-      const startDelay = index * 125;
-      const scrambleDuration = 760;
-      const scrambleSpeed = 55;
+      const startDelay = index * 70;
+      const scrambleDuration = 360;
+      const scrambleSpeed = 45;
 
       window.setTimeout(() => {
         const scramble = window.setInterval(() => {
