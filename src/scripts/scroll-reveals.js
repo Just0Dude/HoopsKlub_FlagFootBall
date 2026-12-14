@@ -1,6 +1,6 @@
-// Shared scroll-triggered reveals for the homepage cards.
-// Elements reveal once when they enter the visible area; observers are
-// disconnected per element so the animation never replays on scroll-back.
+// Shared scroll-triggered reveals for homepage cards.
+// Apply the hidden starting state before observing so the browser has a
+// rendered starting frame to transition from when an element enters view.
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -10,6 +10,12 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     const items = Array.from(elements);
 
     if (!items.length) return;
+
+    // Set the initial state immediately, before the observer can fire.
+    items.forEach((element) => {
+      element.dataset.revealDirection = direction;
+      element.classList.add("hk-scroll-reveal");
+    });
 
     const observer = new IntersectionObserver(
       (entries, activeObserver) => {
@@ -23,8 +29,14 @@ if (!reduceMotion && "IntersectionObserver" in window) {
             "--hk-reveal-delay",
             `${index * (options.stagger ?? 110)}ms`,
           );
-          element.dataset.revealDirection = direction;
-          element.classList.add("hk-scroll-reveal", "is-revealed");
+
+          // Only change the revealed state here; the hidden state has
+          // already had time to paint, allowing the CSS transition to run.
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              element.classList.add("is-revealed");
+            });
+          });
 
           activeObserver.unobserve(element);
         });
@@ -36,40 +48,32 @@ if (!reduceMotion && "IntersectionObserver" in window) {
       },
     );
 
-    items.forEach((element) => {
-      element.dataset.revealDirection = direction;
-      element.classList.add("hk-scroll-reveal");
-      observer.observe(element);
-    });
+    items.forEach((element) => observer.observe(element));
   };
 
-  // Programs: alternate the two cards from left and right.
+  // Programs: first card from the left, second card from the right.
   const programCards = document.querySelectorAll(".program-card");
   programCards.forEach((card, index) => {
     reveal([card], index % 2 === 0 ? "left" : "right", {
-      stagger: 0,
       threshold: 0.16,
     });
   });
 
-  // Locations: each card rises into view with a short stagger.
+  // Locations: cards rise from the bottom in a staggered sequence.
   reveal(document.querySelectorAll(".location-card"), "bottom", {
     stagger: 150,
     threshold: 0.14,
   });
 
-  // Coaches: reveal cards from the right as they enter the carousel viewport.
+  // Coaches: each card enters from the right as it becomes visible
+  // inside the horizontally scrollable carousel.
   const coachTrack = document.querySelector(".coaches__track");
   if (coachTrack) {
-    reveal(
-      coachTrack.querySelectorAll(".coach-card"),
-      "right",
-      {
-        root: coachTrack,
-        rootMargin: "0px",
-        threshold: 0.08,
-        stagger: 115,
-      },
-    );
+    reveal(coachTrack.querySelectorAll(".coach-card"), "right", {
+      root: coachTrack,
+      rootMargin: "0px",
+      threshold: 0.08,
+      stagger: 90,
+    });
   }
 }
