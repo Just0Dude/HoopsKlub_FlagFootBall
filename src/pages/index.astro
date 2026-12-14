@@ -4,27 +4,10 @@ import Hero from "../components/Hero/Hero.astro";
 import Programs from "../components/Programs/Programs.astro";
 import Locations from "../components/Locations/Locations.astro";
 import Coaches from "../components/Coaches/Coaches.astro";
+import Testimonials from "../components/Testimonials/Testimonials.astro";
 
 import "../styles/index.css";
 
-/*
- * TESTIMONIAL CONTENT
- *
- * This array is intentionally empty for now.
- * Later, it can be replaced with content retrieved from a CMS.
- *
- * Expected fields:
- * name, role, quote, rating, source, date, featured
- */
-interface Testimonial {
-  name: string;
-  quote: string;
-  rating: number;
-  role?: string;
-  source?: string;
-}
-
-const testimonials: Testimonial[] = [];
 ---
 
 <BaseLayout
@@ -95,71 +78,8 @@ const testimonials: Testimonial[] = [];
     <!-- COACHES -->
     <Coaches />
 
-    <!-- TESTIMONIALS & GOOGLE REVIEWS -->
-    <section class="testimonials section" id="testimonials">
-      <div class="container">
-        <div class="testimonials__header">
-          <span class="testimonials__eyebrow hk-eyebrow">
-            THE HOOPSKLUB EXPERIENCE
-          </span>
-
-          <h2 class="testimonials__title">
-            WHAT PEOPLE <span>ARE SAYING.</span>
-          </h2>
-
-          <p class="testimonials__description">
-            Hear from the families and players who are part of the HoopsKlub
-            community.
-          </p>
-        </div>
-
-        {testimonials.length > 0 ? (
-          <div class="testimonials__grid">
-            {testimonials.map((testimonial) => (
-              <article class="testimonial-card">
-                <div
-                  class="testimonial-card__rating"
-                  aria-label={`${testimonial.rating} out of 5 stars`}
-                >
-                  {"★".repeat(testimonial.rating)}
-                </div>
-
-                <blockquote class="testimonial-card__quote">
-                  "{testimonial.quote}"
-                </blockquote>
-
-                <div class="testimonial-card__footer">
-                  <div>
-                    <h3 class="testimonial-card__name">{testimonial.name}</h3>
-
-                    {testimonial.role && (
-                      <p class="testimonial-card__role">{testimonial.role}</p>
-                    )}
-                  </div>
-
-                  <span class="testimonial-card__source">
-                    {testimonial.source}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div class="testimonials__coming-soon">
-            <span class="testimonials__coming-soon-label hk-eyebrow">
-              COMING SOON
-            </span>
-
-            <h3>YOUR STORY COULD BE NEXT.</h3>
-
-            <p>
-              We're getting ready to share experiences and reviews from the
-              HoopsKlub community.
-            </p>
-          </div>
-        )}
-      </div>
-    </section>
+    <!-- TESTIMONIALS -->
+    <Testimonials />
 
   </main>
 </BaseLayout>
