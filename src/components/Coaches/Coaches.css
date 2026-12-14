@@ -6,7 +6,7 @@
   width: 100%;
   padding: 110px 24px;
   overflow: hidden;
-  background: #080808;
+  background: #0e0e0e;
   color: #fff;
 }
 
@@ -26,10 +26,8 @@
 }
 
 .coaches__eyebrow {
-  display: inline-block;
   margin-bottom: 20px;
   color: var(--color-orange, #ff5425);
-  margin-right: 5px;
 }
 
 .coaches__heading {

@@ -5,8 +5,10 @@
 .navbar {
   --navbar-height: 64px;
 
-  position: relative;
-  z-index: 100;
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  z-index: 1000;
 
   display: flex;
   align-items: center;
@@ -15,14 +17,27 @@
   width: calc(100% - 16px);
   height: var(--navbar-height);
 
-  margin: 8px auto;
-
+  margin: 0;
   padding: 0 10px 0 20px;
 
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50px;
 
   background: #050505;
+
+  transform: translateX(-50%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Hide navbar when scrolling down */
+.navbar--hidden {
+  transform: translate(-50%, calc(-100% - 16px));
+}
+
+/* Preserve the original space occupied by the navbar */
+.navbar-spacer {
+  height: 80px;
 }
 
 /* =========================================
@@ -331,6 +346,10 @@
   .navbar {
     height: 60px;
     border-radius: 35px;
+  }
+
+  .navbar-spacer {
+    height: 72px;
   }
 
   .navbar__logo {

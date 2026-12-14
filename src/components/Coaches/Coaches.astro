@@ -35,9 +35,7 @@ interface Coach {
   imageAlt: string;
 }
 
-const apiUrl =
-  import.meta.env.PUBLIC_WORDPRESS_API_URL ||
-  "https://public-api.wordpress.com/wp/v2/sites/hoopsklubflatfootball.wordpress.com/posts";
+const apiUrl = "https://public-api.wordpress.com/wp/v2/sites/259596257/posts";
 
 function cleanText(value = ""): string {
   return value
@@ -112,7 +110,7 @@ if (apiUrl) {
   <div class="coaches__container">
     <!-- SECTION HEADER -->
     <header class="coaches__header">
-      <span class="coaches__eyebrow hk-eyebrow">OUR COACHING STAFF</span>
+      <span class="coaches__eyebrow hk-eyebrow">COACHS</span>
 
       <h2 class="coaches__heading">
         THE PEOPLE BEHIND
