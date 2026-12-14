@@ -41,3 +41,16 @@
     will-change: auto;
   }
 }
+
+/* Keep the Coaches carousel's active/inactive opacity treatment intact. */
+.coach-card.hk-scroll-reveal:not(.is-revealed) {
+  opacity: 0;
+}
+
+.coach-card.hk-scroll-reveal.is-revealed:not(.is-active) {
+  opacity: 0.48;
+}
+
+.coach-card.hk-scroll-reveal.is-revealed.is-active {
+  opacity: 1;
+}
