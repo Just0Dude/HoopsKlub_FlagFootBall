@@ -26,7 +26,7 @@ const reveal = (elements, direction = "bottom", options = {}) => {
     element.dataset.revealDirection = itemDirection;
     element.style.setProperty(
       "--hk-reveal-delay",
-      `${index * (options.stagger ?? 130)}ms`,
+      `${index * (options.stagger ?? 200)}ms`,
     );
     element.classList.add("hk-scroll-reveal");
   });
@@ -49,9 +49,9 @@ const reveal = (elements, direction = "bottom", options = {}) => {
       });
     },
     {
-      threshold: options.threshold ?? 0.16,
+      threshold: options.threshold ?? 0.08,
       root: options.root ?? null,
-      rootMargin: options.rootMargin ?? "0px 0px -12% 0px",
+      rootMargin: options.rootMargin ?? "0px 0px -5% 0px",
     },
   );
 
@@ -73,12 +73,12 @@ reveal(
 
 /* WHO WE ARE */
 reveal(document.querySelectorAll(".who-we-are__intro"), "left", {
-  threshold: 0.18,
+  threshold: 0.08,
 });
 
 reveal(document.querySelectorAll(".who-we-are__stat"), "right", {
-  threshold: 0.18,
-  stagger: 110,
+  threshold: 0.08,
+  stagger: 180,
 });
 
 /* PROGRAMS */
@@ -101,8 +101,8 @@ reveal(document.querySelectorAll(".locations__header"), "bottom", {
 });
 
 reveal(document.querySelectorAll(".location-card"), "bottom", {
-  threshold: 0.16,
-  stagger: 180,
+  threshold: 0.08,
+  stagger: 240,
 });
 
 /* COACHES */
@@ -116,8 +116,8 @@ if (coachTrack) {
   reveal(coachTrack.querySelectorAll(".coach-card"), "right", {
     root: coachTrack,
     rootMargin: "0px -8% 0px 0px",
-    threshold: 0.08,
-    stagger: 100,
+    threshold: 0.05,
+    stagger: 180,
   });
 }
 
@@ -131,5 +131,5 @@ reveal(document.querySelectorAll(".testimonials__header"), "bottom", {
 });
 
 reveal(document.querySelectorAll(".testimonials__coming-soon"), "bottom", {
-  threshold: 0.16,
+  threshold: 0.08,
 });
