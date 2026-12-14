@@ -41,7 +41,7 @@ import "../styles/index.css";
             competition. They're an opportunity to grow, build confidence,
             develop new skills, and create lasting connections. Through our Flag
             Football program, we're bringing players together to experience the
-            game, challenge themselves, and develop both on and off the field.
+            game, challenge themselves, and develop both on <span class="who-we-are__football-target">and</span> off the field.
           </p>
         </div>
 
@@ -97,74 +97,64 @@ import "../styles/index.css";
 
 <script>
   const whoSection = document.querySelector<HTMLElement>(".who-we-are");
-  const footballAnchor = whoSection?.querySelector<HTMLElement>(".who-we-are__stat:last-child .who-we-are__number");
+  const footballTarget = whoSection?.querySelector<HTMLElement>(".who-we-are__football-target");
   const footballFlight = whoSection?.querySelector<SVGSVGElement>(".who-we-are__football-flight");
   const footballTrail = footballFlight?.querySelector<SVGPathElement>(".who-we-are__football-trail");
   const football = footballFlight?.querySelector<SVGGElement>(".who-we-are__football");
   const footballRoll = footballFlight?.querySelector<SVGGElement>(".who-we-are__football-roll");
   const reduceFootballMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (whoSection && footballAnchor && footballFlight && footballTrail && football && footballRoll && !reduceFootballMotion) {
+  if (whoSection && footballTarget && footballFlight && footballTrail && football && footballRoll && !reduceFootballMotion) {
     let flightFrame = 0;
-    let flightStart: { x: number; y: number } | null = null;
-    let wasInSection = false;
 
     const updateFootballFlight = () => {
       cancelAnimationFrame(flightFrame);
       flightFrame = requestAnimationFrame(() => {
-        const anchorRect = footballAnchor.getBoundingClientRect();
+        const targetRect = footballTarget.getBoundingClientRect();
         const sectionRect = whoSection.getBoundingClientRect();
         const viewportWidth = window.innerWidth;
         const viewportHeight = window.innerHeight;
         const isInSection = sectionRect.bottom > 0 && sectionRect.top < viewportHeight;
 
-        if (isInSection && !wasInSection) flightStart = null;
-        if (!isInSection) flightStart = null;
-        wasInSection = isInSection;
-
         footballFlight.setAttribute("viewBox", `0 0 ${viewportWidth} ${viewportHeight}`);
 
-        // Keep the football parked beside the "8" as soon as Who We Are
-        // enters the viewport. It only launches after the user scrolls
-        // slightly farther into this section.
-        const anchorX = Math.min(viewportWidth - 42, anchorRect.right + 38);
-        const anchorY = anchorRect.top + anchorRect.height * 0.5;
-        const launchLine = viewportHeight * 0.35;
-        const travelDistance = viewportHeight * 1.15;
-        const progress = Math.max(0, Math.min(1, (launchLine - sectionRect.top) / travelDistance));
-
-        // Lock the launch point when the ball starts moving so the path
-        // doesn't drift with the number while the user continues scrolling.
-        if (progress > 0 && !flightStart) {
-          flightStart = { x: anchorX, y: anchorY };
-        }
-        const startX = flightStart?.x ?? anchorX;
-        const startY = flightStart?.y ?? anchorY;
-
-        // A 35-degree downward-left trajectory. Stop just beyond whichever
-        // viewport edge the ball reaches first.
+        // The line passes directly through the "and" in "both on and off the field."
+        // It enters from the upper/right edge and continues down-left beyond the opposite edge.
+        const targetX = targetRect.left + targetRect.width / 2;
+        const targetY = targetRect.top + targetRect.height / 2;
         const angle = (35 * Math.PI) / 180;
-        const directionX = -Math.cos(angle);
-        const directionY = Math.sin(angle);
-        const distanceToLeft = (startX + 58) / Math.cos(angle);
-        const distanceToBottom = (viewportHeight + 58 - startY) / Math.sin(angle);
-        const travel = Math.min(distanceToLeft, distanceToBottom);
-        const endX = startX + directionX * travel;
-        const endY = startY + directionY * travel;
+        const dx = Math.cos(angle);
+        const dy = Math.sin(angle);
+
+        // Find where the backwards ray reaches the viewport edge.
+        const distanceToTop = targetY / dy;
+        const distanceToRight = (viewportWidth - targetX) / dx;
+        const startDistance = Math.min(distanceToTop, distanceToRight);
+        const startX = targetX + dx * startDistance;
+        const startY = targetY - dy * startDistance;
+
+        // Extend the far end beyond the viewport so the football fully exits.
+        const distanceToLeft = targetX / dx;
+        const distanceToBottom = (viewportHeight - targetY) / dy;
+        const edgeDistance = Math.min(distanceToLeft, distanceToBottom);
+        const endDistance = edgeDistance + 72;
+        const endX = targetX - dx * endDistance;
+        const endY = targetY + dy * endDistance;
+
+        // Scroll moves the ball along the complete edge-to-edge trajectory.
+        const pathLength = startDistance + endDistance;
+        const launchLine = viewportHeight * 0.35;
+        const progress = Math.max(0, Math.min(1, (launchLine - sectionRect.top) / pathLength));
         const ballX = startX + (endX - startX) * progress;
         const ballY = startY + (endY - startY) * progress;
 
-        // The fixed overlay is only visible while Who We Are is on screen.
-        // Before launch, the ball remains beside the number with no trail.
+        // Keep the full trail behind the ball, including after it exits the viewport.
         footballFlight.style.opacity = isInSection ? "1" : "0";
         football.setAttribute("transform", `translate(${ballX} ${ballY})`);
-        footballTrail.setAttribute(
-          "d",
-          progress > 0 ? `M ${startX} ${startY} L ${ballX} ${ballY}` : "",
-        );
+        footballTrail.setAttribute("d", `M ${startX} ${startY} L ${ballX} ${ballY}`);
         footballTrail.style.opacity = progress > 0 ? "0.9" : "0";
 
-        // Roll around the X axis (sideways), not the Y axis or end-over-end.
+        // Roll around the X axis as it travels.
         const sidewaysSpin = progress * 1440;
         footballRoll.style.transform = `perspective(180px) rotateX(${sidewaysSpin}deg) scale(2.25)`;
       });
