@@ -1,5 +1,6 @@
 ---
 import "./Programs.css";
+import Button from "../Button/Button.astro";
 
 const programs = [
   {
@@ -80,22 +81,28 @@ const programs = [
           </div>
 
           <div class="program-card__actions">
-            <a
+            <Button
               href={program.registerUrl}
               target="_blank"
               rel="noopener noreferrer"
+              variant="primary"
+              size="medium"
+              arrow
               class="program-card__register"
             >
-              REGISTER <span>↗</span>
-            </a>
+              REGISTER
+            </Button>
 
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="medium"
               class="program-card__learn"
               data-dialog-target={`program-dialog-${program.id}`}
             >
-              LEARN MORE <span>+</span>
-            </button>
+              <span>LEARN MORE</span>
+              <span class="program-card__plus" aria-hidden="true">+</span>
+            </Button>
           </div>
 
           <!-- Program information modal -->
@@ -114,14 +121,16 @@ const programs = [
                   <h3 id={`dialog-title-${program.id}`}>{program.location}</h3>
                 </div>
 
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="small"
                   class="program-dialog__close"
                   data-dialog-close
                   aria-label="Close program details"
                 >
                   ×
-                </button>
+                </Button>
               </div>
 
               <div class="program-dialog__price">
@@ -184,14 +193,17 @@ const programs = [
                 </div>
               </div>
 
-              <a
+              <Button
                 href={program.registerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                variant="primary"
+                size="medium"
+                arrow
                 class="program-dialog__register"
               >
-                REGISTER NOW <span>↗</span>
-              </a>
+                REGISTER NOW
+              </Button>
             </div>
           </dialog>
         </article>

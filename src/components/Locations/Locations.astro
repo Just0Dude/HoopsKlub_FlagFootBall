@@ -1,5 +1,6 @@
 ---
 import "./Locations.css";
+import Button from "../Button/Button.astro";
 
 const locations = [
   {
@@ -56,15 +57,17 @@ const locations = [
 
             <span class="location-card__label">{location.label}</span>
 
-            <a
+            <Button
               href={location.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
+              variant="dark"
+              size="small"
               class="location-card__map"
               aria-label={`View ${location.name} on Google Maps`}
             >
               ↗
-            </a>
+            </Button>
           </div>
 
           <div class="location-card__content">
@@ -90,24 +93,29 @@ const locations = [
             </div>
 
             <div class="location-card__actions">
-              <a
+              <Button
                 href={location.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                variant="primary"
+                size="medium"
+                arrow
                 class="location-card__directions"
               >
-                GET DIRECTIONS <span>↗</span>
-              </a>
+                GET DIRECTIONS
+              </Button>
 
-              <button
+              <Button
                 type="button"
-                class="location-card__programs"
+                variant="secondary"
+                size="medium"
+                arrow
                 disabled
-                aria-disabled="true"
+                class="location-card__programs"
                 title="Program links coming soon"
               >
-                SEE PROGRAMS <span>↗</span>
-              </button>
+                SEE PROGRAMS
+              </Button>
             </div>
           </div>
         </article>

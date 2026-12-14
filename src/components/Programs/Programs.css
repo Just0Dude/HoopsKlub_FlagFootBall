@@ -147,71 +147,68 @@
   margin-top: 24px;
 }
 
-.program-card__register,
-.program-card__learn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.program-card__register.hk-button,
+.program-card__learn.hk-button {
+  flex: 1;
+  min-width: 0;
   min-height: 54px;
-  padding: 6px 8px 6px 19px;
-  border-radius: 50px;
+  padding: 7px 9px 7px 19px;
   font-family: var(--font-primary);
   font-size: 0.72rem;
   font-weight: 800;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
 }
 
-.program-card__register {
-  flex: 1;
-  color: #080808;
-  background: #ff5425;
+.program-card__learn.hk-button {
+  --button-bg: transparent;
+  --button-color: #fff;
+  --button-border: rgba(255, 255, 255, 0.2);
 }
 
-.program-card__register:hover {
-  background: #ff7048;
+.program-card__learn.hk-button:hover {
+  --button-bg: #fff;
+  --button-color: #080808;
+  --button-border: #fff;
 }
 
-.program-card__learn {
-  flex: 1;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
-  background: transparent;
+.program-card__learn .hk-button__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
 }
 
-.program-card__learn:hover {
-  color: #080808;
-  background: #fff;
-}
-
-.program-card__register span,
-.program-card__learn span {
+.program-card__plus {
   display: grid;
   place-items: center;
   flex-shrink: 0;
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  font-size: 1.15rem;
-}
-
-.program-card__register span {
-  color: #ff5425;
-  background: #080808;
-}
-
-.program-card__learn span {
   color: #080808;
   background: #fff;
+  font-size: 1.15rem;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
-.program-card__learn:hover span {
+.program-card__learn:hover .program-card__plus {
   color: #fff;
   background: #080808;
+}
+
+.program-card__register .hk-button__arrow,
+.program-dialog__register .hk-button__arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #ff5425;
+  background: #080808;
+  font-size: 1.15rem;
 }
 
 /* =========================================
@@ -269,23 +266,31 @@
   text-transform: uppercase;
 }
 
-.program-dialog__close {
+.program-dialog__close.hk-button {
   display: grid;
   place-items: center;
   flex-shrink: 0;
   width: 42px;
+  min-width: 42px;
+  min-height: 42px;
   height: 42px;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   color: #fff;
   background: transparent;
+  font-family: inherit;
   font-size: 1.6rem;
-  cursor: pointer;
+  line-height: 1;
 }
 
-.program-dialog__close:hover {
+.program-dialog__close.hk-button:hover {
   color: #080808;
   background: #fff;
+}
+
+.program-dialog__close .hk-button__label {
+  display: block;
 }
 
 .program-dialog__price {
@@ -369,28 +374,19 @@
   text-decoration: underline;
 }
 
-.program-dialog__register {
+.program-dialog__register.hk-button {
   display: flex;
-  align-items: center;
+  width: 100%;
   justify-content: space-between;
   margin-top: 30px;
   padding: 9px 10px 9px 22px;
-  border-radius: 50px;
-  color: #080808;
-  background: #ff5425;
   font-size: 0.8rem;
   font-weight: 800;
-  text-decoration: none;
 }
 
-.program-dialog__register span {
-  display: grid;
-  place-items: center;
+.program-dialog__register .hk-button__arrow {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  color: #ff5425;
-  background: #080808;
 }
 
 /* =========================================
@@ -438,8 +434,8 @@
     flex-direction: column;
   }
 
-  .program-card__register,
-  .program-card__learn {
+  .program-card__register.hk-button,
+  .program-card__learn.hk-button {
     width: 100%;
   }
 

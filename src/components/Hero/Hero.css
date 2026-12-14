@@ -151,90 +151,6 @@
   gap: 16px;
 }
 
-.hero__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-
-  min-height: 56px;
-
-  padding: 6px 7px 6px 26px;
-
-  border-radius: 50px;
-
-  font-size: 0.82rem;
-  font-weight: 800;
-
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
-
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease;
-}
-
-.hero__button:hover {
-  transform: translateY(-2px);
-}
-
-.hero__button--primary {
-  color: #080808;
-  background: var(--color-primary, #ff5425);
-}
-
-.hero__button--primary:hover {
-  background: #ff7048;
-}
-
-.hero__button--secondary {
-  color: #fff;
-  background: #080808;
-}
-
-.hero__button--secondary:hover {
-  background: #252525;
-}
-
-.hero__button-icon {
-  display: grid;
-  place-items: center;
-
-  flex-shrink: 0;
-
-  width: 42px;
-  height: 42px;
-
-  border-radius: 50%;
-
-  color: #ff5425;
-  background: #080808;
-
-  font-size: 1.25rem;
-
-  transition: transform 0.25s ease;
-}
-
-.hero__button--primary .hero__button-icon {
-  color: #ff5425;
-  background: #080808;
-}
-
-.hero__button--secondary .hero__button-icon {
-  color: #080808;
-  background: #fff;
-}
-
-.hero__button-icon svg {
-  width: 17px;
-  height: 17px;
-}
-
-.hero__button:hover .hero__button-icon {
-  transform: translateX(2px);
-}
-
 /* =========================================
    ORIGINAL HOMEPAGE HERO VARIANT
 ========================================= */
@@ -303,6 +219,12 @@
 /* =========================================
    HOMEPAGE PROGRAM FINDER
 ========================================= */
+
+.hero__finder .hero__button.hk-button {
+  flex-shrink: 0;
+  min-height: 56px;
+  padding: 7px 24px;
+}
 
 .hero__finder {
   display: flex;

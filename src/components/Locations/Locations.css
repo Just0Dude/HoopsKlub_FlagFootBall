@@ -123,7 +123,7 @@
   letter-spacing: 0.08em;
 }
 
-.location-card__map {
+.location-card__map.hk-button {
   position: absolute;
   z-index: 2;
   right: 20px;
@@ -131,20 +131,25 @@
   display: grid;
   place-items: center;
   width: 44px;
+  min-width: 44px;
+  min-height: 44px;
   height: 44px;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 50%;
   color: #fff;
   background: rgba(0, 0, 0, 0.6);
   font-size: 1.25rem;
-  text-decoration: none;
   backdrop-filter: blur(8px);
-  transition: background 0.2s ease;
 }
 
-.location-card__map:hover {
+.location-card__map.hk-button:hover {
   color: #080808;
   background: #ff5425;
+}
+
+.location-card__map .hk-button__label {
+  display: block;
 }
 
 /* =========================================
@@ -221,43 +226,27 @@
   margin-top: 22px;
 }
 
-.location-card__directions,
-.location-card__programs {
+.location-card__directions.hk-button,
+.location-card__programs.hk-button {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   flex: 1;
   min-width: 0;
   min-height: 52px;
+  justify-content: space-between;
+  gap: 10px;
   padding: 7px 9px 7px 16px;
-  border-radius: 50px;
   font-family: var(--font-primary);
   font-size: 0.7rem;
   font-weight: 800;
-  text-decoration: none;
 }
 
-.location-card__directions {
-  color: #080808;
-  background: #ff5425;
-  transition: background 0.2s ease;
-}
-
-.location-card__directions:hover {
-  background: #ff7048;
-}
-
-.location-card__programs {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
-  background: transparent;
-  cursor: not-allowed;
+.location-card__programs.hk-button {
   opacity: 0.48;
+  cursor: not-allowed;
 }
 
-.location-card__directions span,
-.location-card__programs span {
+.location-card__directions .hk-button__arrow,
+.location-card__programs .hk-button__arrow {
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -267,12 +256,12 @@
   font-size: 1rem;
 }
 
-.location-card__directions span {
+.location-card__directions .hk-button__arrow {
   color: #ff5425;
   background: #080808;
 }
 
-.location-card__programs span {
+.location-card__programs .hk-button__arrow {
   color: #080808;
   background: #fff;
 }
@@ -331,8 +320,8 @@
     flex-direction: column;
   }
 
-  .location-card__directions,
-  .location-card__programs {
+  .location-card__directions.hk-button,
+  .location-card__programs.hk-button {
     width: 100%;
   }
 }
