@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
 
-  width: calc(100% - 16px);
+  width: min(calc(100% - 16px), 1160px);
   height: var(--navbar-height);
 
   margin: 0;
@@ -168,8 +168,10 @@
   color: #080808;
   background: #ff5425;
 
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 
   text-decoration: none;
   text-transform: uppercase;
@@ -313,8 +315,10 @@
   color: #080808;
   background: #ff5425;
 
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 
   text-decoration: none;
   text-transform: uppercase;
