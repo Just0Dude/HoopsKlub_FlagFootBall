@@ -57,15 +57,17 @@ const locations = [
 
             <span class="location-card__label">{location.label}</span>
 
-            <a
+            <Button
               href={location.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
+              variant="dark"
+              size="small"
               class="location-card__map"
               aria-label={`View ${location.name} on Google Maps`}
             >
               ↗
-            </a>
+            </Button>
           </div>
 
           <div class="location-card__content">
