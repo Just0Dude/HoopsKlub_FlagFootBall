@@ -91,7 +91,7 @@ reveal(
   (_card, index) => (index % 2 === 0 ? "left" : "right"),
   {
     threshold: 0.14,
-    stagger: 300,
+    stagger: 460,
   },
 );
 
@@ -117,7 +117,7 @@ if (coachTrack) {
     root: coachTrack,
     rootMargin: "0px -20% 0px 0px",
     threshold: 0.12,
-    stagger: 180,
+    stagger: 380,
   });
 }
 
