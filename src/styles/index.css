@@ -165,46 +165,94 @@
   line-height: 1.5;
 }
 
-/* Abstract flag-football play diagram */
+/* Animated flag-football run */
 .who-we-are__field {
   grid-column: 2;
   min-width: 0;
+  width: min(100%, 340px);
+  justify-self: center;
   margin-top: -4px;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .who-we-are__field-art {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
+  overflow: hidden;
 }
 
-.who-we-are__field-lines {
-  stroke-dasharray: 1;
-  animation: who-field-lines-in 850ms ease-out both;
+.who-we-are__runner {
+  transform: translate(130px, 43px);
+  animation: who-run-downfield 6.2s cubic-bezier(0.42, 0, 0.25, 1) infinite;
 }
 
-.who-we-are__play-marker circle:first-child {
+.who-we-are__runner-bob {
   transform-box: fill-box;
   transform-origin: center;
-  animation: who-play-marker-pulse 2.6s ease-in-out infinite;
+  animation: who-run-bob 420ms ease-in-out infinite alternate;
 }
 
-@keyframes who-field-lines-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.who-we-are__runner-front-leg,
+.who-we-are__runner-back-leg,
+.who-we-are__runner-arm {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: who-run-stride 420ms ease-in-out infinite alternate;
 }
 
-@keyframes who-play-marker-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.72; transform: scale(1.12); }
+.who-we-are__runner-back-leg {
+  animation-delay: -210ms;
+}
+
+.who-we-are__runner-arm {
+  animation-delay: -210ms;
+}
+
+.who-we-are__confetti {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 130px 293px;
+  animation: who-finish-confetti 6.2s ease-out infinite;
+}
+
+@keyframes who-run-downfield {
+  0% { transform: translate(130px, 43px); }
+  7% { transform: translate(130px, 43px); }
+  62% { transform: translate(130px, 273px); }
+  82% { transform: translate(130px, 273px); }
+  100% { transform: translate(130px, 43px); }
+}
+
+@keyframes who-run-bob {
+  from { transform: translateY(-2px) rotate(-2deg); }
+  to { transform: translateY(2px) rotate(2deg); }
+}
+
+@keyframes who-run-stride {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(28deg); }
+}
+
+@keyframes who-finish-confetti {
+  0%, 60% { opacity: 0; transform: scale(.35); }
+  64% { opacity: 1; transform: scale(1); }
+  74% { opacity: .9; transform: scale(1.12); }
+  84%, 100% { opacity: 0; transform: scale(1.3); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .who-we-are__field-lines,
-  .who-we-are__play-marker circle:first-child {
+  .who-we-are__runner,
+  .who-we-are__runner-bob,
+  .who-we-are__runner-front-leg,
+  .who-we-are__runner-back-leg,
+  .who-we-are__runner-arm,
+  .who-we-are__confetti {
     animation: none;
+  }
+
+  .who-we-are__runner {
+    transform: translate(130px, 273px);
   }
 }
 
@@ -525,8 +573,7 @@
 
   .who-we-are__field {
     margin-top: -20px;
-    padding: 10px;
-    border-radius: 12px;
+    width: min(100%, 300px);
   }
 
   .who-we-are__stat {
