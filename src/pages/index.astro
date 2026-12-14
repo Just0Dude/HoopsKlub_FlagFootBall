@@ -68,15 +68,15 @@ import "../styles/index.css";
         </div>
 
         <!-- FLAG FOOTBALL PLAYER RUN ANIMATION -->
-        <div class="who-we-are__field" aria-label="Animated flag football player running toward the end zone">
+        <div class="who-we-are__field" aria-label="Flag football player in a running stance">
           <svg
             class="who-we-are__field-art"
             viewBox="0 0 420 320"
             role="img"
             aria-labelledby="who-field-title who-field-description"
           >
-            <title id="who-field-title">Flag football run to the end zone</title>
-            <desc id="who-field-description">A flag football player runs down an abstract field and celebrates with a small burst of confetti.</desc>
+            <title id="who-field-title">Flag football player on the field</title>
+            <desc id="who-field-description">A flag football player holds a football in a dynamic running stance.</desc>
             <defs>
               <linearGradient id="field-wash" x1="0" x2="1" y1="0" y2="1">
                 <stop offset="0" stop-color="#214d38" />
@@ -91,19 +91,6 @@ import "../styles/index.css";
             <path d="M8 40H412 M8 104H412 M8 168H412 M8 232H412" stroke="#f4f5ed" stroke-opacity=".1" stroke-width="1" stroke-dasharray="3 7" />
             <path d="M8 276H412" stroke="#ff7048" stroke-opacity=".95" stroke-width="3" />
             <text x="210" y="298" fill="#ff7048" font-size="10" font-weight="800" letter-spacing="2.4" text-anchor="middle">END ZONE</text>
-
-            <!-- Confetti is only visible at the finish -->
-            <g class="who-we-are__confetti" aria-hidden="true">
-              <path d="M210 239l-12 -17 M210 239l2 -21 M210 239l15 -15 M210 239l22 3 M210 239l-19 9" fill="none" stroke="#ff5425" stroke-width="4" stroke-linecap="round" />
-              <path d="M210 239l2 -21" stroke="#ffd166" stroke-width="4" stroke-linecap="round" />
-              <path d="M210 239l15 -15" stroke="#f4f5ed" stroke-width="4" stroke-linecap="round" />
-              <circle cx="184" cy="222" r="3" fill="#f4f5ed" />
-              <circle cx="238" cy="219" r="3" fill="#ff7048" />
-              <circle cx="246" cy="255" r="2.5" fill="#ffd166" />
-              <circle cx="177" cy="258" r="2.5" fill="#ff7048" />
-              <rect x="192" y="208" width="5" height="8" rx="1" fill="#ffd166" transform="rotate(-25 194 212)" />
-              <rect x="226" y="205" width="5" height="8" rx="1" fill="#f4f5ed" transform="rotate(25 228 209)" />
-            </g>
 
             <!-- Running player and football -->
             <g class="who-we-are__runner">
@@ -120,11 +107,11 @@ import "../styles/index.css";
                 <path d="M-7 -7 Q0 -10 7 -7 L9 11 Q7 16 5 18 L-5 18 Q-8 15 -9 11Z" fill="#ff5425" />
                 <path d="M-6 1H6" stroke="#fff" stroke-opacity=".9" stroke-width="2" />
                 <path d="M-6 16 Q0 14 6 16 L7 22 Q0 25 -7 22Z" fill="#202a35" />
-                <!-- Legs emerge directly from the shorts; knees and shoes stay connected -->
-                <path d="M-4 21 Q-8 26 -14 29 L-18 35" fill="none" stroke="#c98f68" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 21 Q10 24 12 29 L10 35" fill="none" stroke="#c98f68" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M-18 35 Q-21 37 -25 36" fill="none" stroke="#f4f5ed" stroke-width="5.5" stroke-linecap="round" />
-                <path d="M10 35 Q13 37 17 36" fill="none" stroke="#f4f5ed" stroke-width="5.5" stroke-linecap="round" />
+                <!-- Clear sprint stride: one knee drives forward, the other leg trails -->
+                <path d="M-4 21 Q2 25 8 29 L13 35" fill="none" stroke="#c98f68" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 21 Q-2 27 -9 29 L-15 34" fill="none" stroke="#c98f68" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M13 35 Q17 37 21 35" fill="none" stroke="#f4f5ed" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M-15 34 Q-19 37 -23 35" fill="none" stroke="#f4f5ed" stroke-width="5.5" stroke-linecap="round" />
                 <!-- Football held close to the shoulder -->
                 <g transform="translate(23 -14) rotate(28)">
                   <ellipse cx="0" cy="0" rx="6" ry="9" fill="#8b4b27" />
@@ -156,22 +143,7 @@ import "../styles/index.css";
 
 <script>
   const fieldAnimation = document.querySelector<HTMLElement>(".who-we-are__field");
-
-  if (fieldAnimation && "IntersectionObserver" in window) {
-    const fieldObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          fieldAnimation.classList.add("is-active");
-          fieldObserver.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
-
-    fieldObserver.observe(fieldAnimation);
-  } else {
-    fieldAnimation?.classList.add("is-active");
-  }
+  fieldAnimation?.classList.add("is-active");
 
   const stats = document.querySelector<HTMLElement>(".who-we-are__stats");
   const statItems = Array.from(
