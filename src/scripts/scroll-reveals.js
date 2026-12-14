@@ -76,14 +76,18 @@ reveal(document.querySelectorAll(".location-card"), "bottom", {
   stagger: 600,
 });
 
-/* COACHES */
+/* COACHES — reveal the visible cards as the section enters the page.
+   Each card starts to the right of its final position and settles into the
+   horizontal track in sequence. Later cards reveal as they scroll into view. */
 const coachTrack = document.querySelector(".coaches__track");
 
 if (coachTrack) {
   reveal(coachTrack.querySelectorAll(".coach-card"), "right", {
-    root: coachTrack,
-    rootMargin: "0px -20% 0px 0px",
-    threshold: 0.16,
+    // Use the page viewport, not the horizontally scrolling track, as the
+    // observer root so the entrance is tied to scrolling down to Coaches.
+    root: null,
+    rootMargin: "0px 0px -18% 0px",
+    threshold: 0.12,
     stagger: 180,
   });
 }
