@@ -66,6 +66,57 @@ import "../styles/index.css";
             <span class="who-we-are__label">years old and up</span>
           </div>
         </div>
+
+        <!-- FLAG FOOTBALL FIELD VISUAL -->
+        <div class="who-we-are__field" aria-label="Illustration of a flag football field">
+          <div class="who-we-are__field-topline" aria-hidden="true">
+            <span>THE FIELD</span>
+            <span>HOOPSKLUB · FLAG FOOTBALL</span>
+          </div>
+
+          <svg
+            class="who-we-are__field-art"
+            viewBox="0 0 640 190"
+            role="img"
+            aria-labelledby="who-field-title who-field-description"
+          >
+            <title id="who-field-title">Flag football field</title>
+            <desc id="who-field-description">A top-down field illustration with end zones, yard lines, hash marks, and a center circle.</desc>
+            <defs>
+              <pattern id="field-turf" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M0 0H14V28H0Z" fill="#ffffff" opacity=".025" />
+              </pattern>
+              <clipPath id="field-clip">
+                <rect x="8" y="8" width="624" height="174" rx="9" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#field-clip)">
+              <rect x="8" y="8" width="624" height="174" fill="#173b2b" />
+              <rect x="8" y="8" width="624" height="174" fill="url(#field-turf)" />
+              <rect x="8" y="8" width="54" height="174" fill="#ff5425" opacity=".88" />
+              <rect x="578" y="8" width="54" height="174" fill="#ff5425" opacity=".88" />
+              <g class="who-we-are__field-lines" fill="none" stroke="#f4f5ed" stroke-width="2" opacity=".78">
+                <rect x="8" y="8" width="624" height="174" />
+                <path d="M62 8V182 M120 8V182 M178 8V182 M236 8V182 M294 8V182 M352 8V182 M410 8V182 M468 8V182 M526 8V182 M578 8V182" />
+                <path d="M8 95H632" opacity=".22" stroke-dasharray="5 8" />
+                <circle cx="320" cy="95" r="35" />
+                <path d="M320 60V130" opacity=".55" />
+              </g>
+              <g fill="#f4f5ed" opacity=".8">
+                <path d="M88 49h12v3H88z M88 138h12v3H88z M146 49h12v3h-12z M146 138h12v3h-12z M204 49h12v3h-12z M204 138h12v3h-12z M262 49h12v3h-12z M262 138h12v3h-12z M366 49h12v3h-12z M366 138h12v3h-12z M424 49h12v3h-12z M424 138h12v3h-12z M482 49h12v3h-12z M482 138h12v3h-12z M540 49h12v3h-12z M540 138h12v3h-12z" />
+              </g>
+              <g fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="800" text-anchor="middle" opacity=".82">
+                <text x="120" y="103">10</text>
+                <text x="236" y="103">20</text>
+                <text x="404" y="103">20</text>
+                <text x="520" y="103">10</text>
+              </g>
+              <text x="35" y="99" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="900" text-anchor="middle" letter-spacing="1" transform="rotate(-90 35 99)">HK</text>
+              <text x="605" y="99" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="900" text-anchor="middle" letter-spacing="1" transform="rotate(90 605 99)">HK</text>
+              <circle class="who-we-are__field-marker" cx="320" cy="95" r="5" fill="#ff5425" />
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
