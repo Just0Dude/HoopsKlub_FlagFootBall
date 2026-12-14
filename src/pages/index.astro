@@ -165,9 +165,9 @@ const testimonials: Testimonial[] = [];
 </BaseLayout>
 
 <script>
-  const stats = document.querySelector(".who-we-are__stats");
+  const stats = document.querySelector<HTMLElement>(".who-we-are__stats");
   const statItems = Array.from(
-    document.querySelectorAll(".who-we-are__stat"),
+    document.querySelectorAll<HTMLElement>(".who-we-are__stat"),
   );
 
   if (stats && statItems.length) {
@@ -178,7 +178,7 @@ const testimonials: Testimonial[] = [];
     // Keep the final values visible if the section is never animated.
     stats.classList.add("who-we-are__stats--ready");
 
-    const animateCount = (element, target) => {
+    const animateCount = (element: HTMLElement, target: number) => {
       if (reducedMotion) {
         element.textContent = String(target);
         return;
@@ -187,7 +187,7 @@ const testimonials: Testimonial[] = [];
       const duration = 1250;
       const start = performance.now();
 
-      const update = (now) => {
+      const update = (now: number) => {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 4);
         element.textContent = String(Math.round(target * eased));
@@ -203,7 +203,7 @@ const testimonials: Testimonial[] = [];
     };
 
     statItems.forEach((item, index) => {
-      const number = item.querySelector(".who-we-are__number");
+      const number = item.querySelector<HTMLElement>(".who-we-are__number");
       const target = Number(number?.textContent.trim());
 
       if (!number || !Number.isFinite(target)) return;
