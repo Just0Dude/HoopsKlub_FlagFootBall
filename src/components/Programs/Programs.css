@@ -13,16 +13,6 @@
   margin: 0 auto;
 }
 
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-
-  color: #ff5425;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
 /* Header */
 
 .programs__header {
@@ -47,6 +37,7 @@
 
 .programs__game-word {
   display: inline-block;
+  margin-left: 0.16em;
   white-space: nowrap;
 }
 
