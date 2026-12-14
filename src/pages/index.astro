@@ -71,8 +71,10 @@ import "../styles/index.css";
         <svg class="who-we-are__football-flight" aria-hidden="true" focusable="false">
           <path class="who-we-are__football-trail" />
           <g class="who-we-are__football">
-            <path d="M-17 0 C-12-9 12-9 17 0 C12 9-12 9-17 0Z" fill="#9b542d" stroke="#f4e6d8" stroke-width="1.2" />
-            <path d="M-10 0H10 M-3-4V4 M3-4V4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" />
+            <g class="who-we-are__football-roll">
+              <path d="M-17 0 C-12-9 12-9 17 0 C12 9-12 9-17 0Z" fill="#9b542d" stroke="#f4e6d8" stroke-width="1.2" />
+              <path d="M-10 0H10 M-3-4V4 M3-4V4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" />
+            </g>
           </g>
         </svg>
       </div>
@@ -99,9 +101,10 @@ import "../styles/index.css";
   const footballFlight = whoSection?.querySelector<SVGSVGElement>(".who-we-are__football-flight");
   const footballTrail = footballFlight?.querySelector<SVGPathElement>(".who-we-are__football-trail");
   const football = footballFlight?.querySelector<SVGGElement>(".who-we-are__football");
+  const footballRoll = footballFlight?.querySelector<SVGGElement>(".who-we-are__football-roll");
   const reduceFootballMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (whoSection && footballAnchor && footballFlight && footballTrail && football && !reduceFootballMotion) {
+  if (whoSection && footballAnchor && footballFlight && footballTrail && football && footballRoll && !reduceFootballMotion) {
     let flightFrame = 0;
 
     const updateFootballFlight = () => {
@@ -111,26 +114,35 @@ import "../styles/index.css";
         const sectionRect = whoSection.getBoundingClientRect();
         const viewportWidth = window.innerWidth;
         const viewportHeight = window.innerHeight;
-        const startX = anchorRect.left + anchorRect.width * 0.55;
-        const startY = anchorRect.top + anchorRect.height * 0.48;
 
-        // The ball starts as the number enters the upper part of the viewport,
-        // then advances with the user's scroll until it exits at the upper-right.
+        // Launch from the screen edge closest to the "8", then cross the
+        // entire viewport diagonally as the user scrolls through this section.
         const launchLine = viewportHeight * 0.78;
         const finishLine = -viewportHeight * 0.22;
-        const progress = Math.max(0, Math.min(1, (launchLine - startY) / (launchLine - finishLine)));
+        const anchorY = anchorRect.top + anchorRect.height * 0.48;
+        const progress = Math.max(0, Math.min(1, (launchLine - anchorY) / (launchLine - finishLine)));
         const isInSection = sectionRect.bottom > 0 && sectionRect.top < viewportHeight;
 
         footballFlight.setAttribute("viewBox", `0 0 ${viewportWidth} ${viewportHeight}`);
         footballFlight.style.opacity = isInSection && progress > 0 && progress < 1 ? "1" : "0";
 
-        const endX = viewportWidth + 56;
-        const endY = -70;
+        // The number 8 sits in the right-hand stats column, so the ball
+        // launches from the right edge and exits at the opposite (left) edge.
+        const startX = viewportWidth + 46;
+        const startY = launchLine;
+        const endX = -46;
+        const endY = viewportHeight * 0.14;
         const ballX = startX + (endX - startX) * progress;
         const ballY = startY + (endY - startY) * progress;
 
         footballTrail.setAttribute("d", `M ${startX} ${startY} L ${ballX} ${ballY}`);
-        football.setAttribute("transform", `translate(${ballX} ${ballY}) rotate(${-35 + progress * 540})`);
+        football.setAttribute("transform", `translate(${ballX} ${ballY})`);
+
+        // Rotate around the ball's vertical axis for a sideways roll instead
+        // of turning end-over-end in the plane of the screen.
+        const sidewaysSpin = progress * 1080;
+        const wobble = Math.sin(progress * Math.PI * 8) * 7;
+        footballRoll.style.transform = `perspective(180px) rotateY(${sidewaysSpin}deg) rotateZ(${wobble}deg) scale(2.25)`;
       });
     };
 
