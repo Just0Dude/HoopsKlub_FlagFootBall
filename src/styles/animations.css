@@ -32,6 +32,15 @@
   will-change: auto;
 }
 
+/* Card reveals use a longer, gentler ease so the movement feels deliberate. */
+.program-card.hk-scroll-reveal,
+.location-card.hk-scroll-reveal,
+.coach-card.hk-scroll-reveal {
+  transition:
+    opacity 3s cubic-bezier(0.4, 0, 0.2, 1) var(--hk-reveal-delay, 0ms),
+    translate 3s cubic-bezier(0.4, 0, 0.2, 1) var(--hk-reveal-delay, 0ms);
+}
+
 /* Keep the Coaches carousel's active/inactive opacity treatment intact. */
 .coach-card.hk-scroll-reveal:not(.is-revealed) {
   opacity: 0;
@@ -60,6 +69,12 @@
 
   .hk-scroll-reveal {
     transition-duration: 1.8s;
+  }
+
+  .program-card.hk-scroll-reveal,
+  .location-card.hk-scroll-reveal,
+  .coach-card.hk-scroll-reveal {
+    transition-duration: 2.6s;
   }
 }
 
