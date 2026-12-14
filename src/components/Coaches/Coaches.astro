@@ -148,49 +148,63 @@ if (apiUrl) {
         </div>
 
         <!-- COACH CARDS -->
-        <div
-          class="coaches__track"
-          tabindex="0"
-          aria-label="HoopsKlub coaches. Scroll horizontally to explore coach profiles."
-        >
-          {coaches.map((coach, index) => (
-            <article
-              class:list={["coach-card", { "is-active": index === 0 }]}
-              data-coach-card
-              data-coach-index={index}
-              aria-label={`Coach ${index + 1}: ${coach.name}`}
-            >
-              <!-- COACH IMAGE -->
-              <div class="coach-card__image">
-                {coach.image ? (
-                  <img src={coach.image} alt={coach.imageAlt} loading="lazy" />
-                ) : (
-                  <div class="coach-card__image-placeholder">
-                    <span>COACH PHOTO</span>
-                    <span class="coach-card__placeholder-icon">+</span>
-                  </div>
-                )}
-              </div>
+        <div class="coaches__stage">
+          <button
+            class="coaches__nav coaches__nav--previous"
+            type="button"
+            aria-label="Previous coach"
+            data-coach-previous
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
 
-              <!-- COACH INFORMATION -->
-              <div class="coach-card__content">
-                <span class="coach-card__role">{coach.role}</span>
+          <div
+            class="coaches__track"
+            tabindex="0"
+            aria-label="HoopsKlub coaches. Use the arrow keys or scroll horizontally to explore coach profiles."
+          >
+            {coaches.map((coach, index) => (
+              <article
+                class:list={["coach-card", { "is-active": index === 0 }]}
+                data-coach-card
+                data-coach-index={index}
+                aria-label={`Coach ${index + 1}: ${coach.name}`}
+              >
+                <!-- COACH IMAGE -->
+                <div class="coach-card__image">
+                  {coach.image ? (
+                    <img src={coach.image} alt={coach.imageAlt} loading="lazy" />
+                  ) : (
+                    <div class="coach-card__image-placeholder">
+                      <span>COACH PHOTO</span>
+                      <span class="coach-card__placeholder-icon">+</span>
+                    </div>
+                  )}
+                </div>
 
-                <h3 class="coach-card__name">{coach.name}</h3>
+                <!-- COACH INFORMATION -->
+                <div class="coach-card__content">
+                  <span class="coach-card__role">{coach.role}</span>
 
-                {coach.description && (
-                  <p class="coach-card__description">{coach.description}</p>
-                )}
-              </div>
-            </article>
-          ))}
+                  <h3 class="coach-card__name">{coach.name}</h3>
+
+                  {coach.description && (
+                    <p class="coach-card__description">{coach.description}</p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <button
+            class="coaches__nav coaches__nav--next"
+            type="button"
+            aria-label="Next coach"
+            data-coach-next
+          >
+            <span aria-hidden="true">›</span>
+          </button>
         </div>
-
-        <!-- SCROLL INSTRUCTION -->
-        <p class="coaches__hint">
-          EXPLORE OUR COACHING STAFF
-          <span aria-hidden="true">↔</span>
-        </p>
       </div>
     ) : (
       <div class="coaches__empty">
