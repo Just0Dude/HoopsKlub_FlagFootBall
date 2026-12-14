@@ -218,7 +218,7 @@ const testimonials: Testimonial[] = [];
         if (item.classList.contains("is-visible")) return;
 
         item.classList.add("is-visible");
-        const number = item.querySelector(".who-we-are__number");
+        const number = item.querySelector<HTMLElement>(".who-we-are__number");
         const target = Number(item.dataset.countTarget);
 
         if (number && Number.isFinite(target)) {
