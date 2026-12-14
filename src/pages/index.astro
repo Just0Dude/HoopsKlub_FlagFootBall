@@ -163,3 +163,84 @@ const testimonials: Testimonial[] = [];
 
   </main>
 </BaseLayout>
+
+<script>
+  const stats = document.querySelector(".who-we-are__stats");
+  const statItems = Array.from(
+    document.querySelectorAll(".who-we-are__stat"),
+  );
+
+  if (stats && statItems.length) {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    // Keep the final values visible if the section is never animated.
+    stats.classList.add("who-we-are__stats--ready");
+
+    const animateCount = (element, target) => {
+      if (reducedMotion) {
+        element.textContent = String(target);
+        return;
+      }
+
+      const duration = 1250;
+      const start = performance.now();
+
+      const update = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        element.textContent = String(Math.round(target * eased));
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          element.textContent = String(target);
+        }
+      };
+
+      requestAnimationFrame(update);
+    };
+
+    statItems.forEach((item, index) => {
+      const number = item.querySelector(".who-we-are__number");
+      const target = Number(number?.textContent.trim());
+
+      if (!number || !Number.isFinite(target)) return;
+
+      item.style.setProperty("--stat-delay", `${index * 110}ms`);
+      item.dataset.countTarget = String(target);
+      number.textContent = "0";
+    });
+
+    const revealStats = () => {
+      statItems.forEach((item) => {
+        if (item.classList.contains("is-visible")) return;
+
+        item.classList.add("is-visible");
+        const number = item.querySelector(".who-we-are__number");
+        const target = Number(item.dataset.countTarget);
+
+        if (number && Number.isFinite(target)) {
+          animateCount(number, target);
+        }
+      });
+    };
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealStats();
+    } else {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            revealStats();
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.3 },
+      );
+
+      observer.observe(stats);
+    }
+  }
+</script>
