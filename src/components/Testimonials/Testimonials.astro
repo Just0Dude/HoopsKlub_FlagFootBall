@@ -1,0 +1,189 @@
+---
+import "../../styles/index.css";
+
+interface WordPressCategory {
+  id: number;
+  slug: string;
+}
+
+interface WordPressTestimonial {
+  id: number;
+  title?: { rendered?: string };
+  content?: { rendered?: string };
+  excerpt?: { rendered?: string };
+  meta?: {
+    testimonial_rating?: string | number;
+    testimonial_source?: string;
+  };
+  acf?: {
+    rating?: string | number;
+    source?: string;
+  };
+}
+
+interface Testimonial {
+  id: number;
+  name: string;
+  quote: string;
+  rating: number;
+  role?: string;
+  source: string;
+}
+
+const apiBase = "https://public-api.wordpress.com/wp/v2/sites/259596257";
+const categorySlug = "testimonials";
+
+function cleanText(value = ""): string {
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#8217;|&#x2019;/g, "’")
+    .replace(/&#8216;|&#x2018;/g, "‘")
+    .replace(/&#8220;|&#x201C;/g, "“")
+    .replace(/&#8221;|&#x201D;/g, "”")
+    .replace(/&amp;|&#038;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;|&apos;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getRating(value: unknown): number {
+  const rating = Number(value ?? 5);
+  return Number.isFinite(rating)
+    ? Math.min(5, Math.max(1, Math.round(rating)))
+    : 5;
+}
+
+let testimonials: Testimonial[] = [];
+let cmsAvailable = false;
+
+try {
+  const categoryUrl = new URL(`${apiBase}/categories`);
+  categoryUrl.searchParams.set("slug", categorySlug);
+  categoryUrl.searchParams.set("per_page", "1");
+
+  const categoryResponse = await fetch(categoryUrl.toString(), {
+    headers: { Accept: "application/json" },
+  });
+
+  if (!categoryResponse.ok) {
+    throw new Error(`WordPress categories request returned ${categoryResponse.status}`);
+  }
+
+  const categories: WordPressCategory[] = await categoryResponse.json();
+  const testimonialCategory = categories[0];
+
+  if (testimonialCategory) {
+    const postsUrl = new URL(`${apiBase}/posts`);
+    postsUrl.searchParams.set("categories", String(testimonialCategory.id));
+    postsUrl.searchParams.set("per_page", "100");
+    postsUrl.searchParams.set("orderby", "date");
+    postsUrl.searchParams.set("order", "desc");
+
+    const postsResponse = await fetch(postsUrl.toString(), {
+      headers: { Accept: "application/json" },
+    });
+
+    if (!postsResponse.ok) {
+      throw new Error(`WordPress testimonials request returned ${postsResponse.status}`);
+    }
+
+    const wordpressTestimonials: WordPressTestimonial[] =
+      await postsResponse.json();
+
+    testimonials = wordpressTestimonials
+      .map((post) => {
+        const quote = cleanText(post.content?.rendered || "");
+        const name = cleanText(post.title?.rendered || "");
+        const role = cleanText(post.excerpt?.rendered || "");
+        const rating = getRating(
+          post.acf?.rating ?? post.meta?.testimonial_rating,
+        );
+        const source = cleanText(
+          post.acf?.source || post.meta?.testimonial_source || "HOOPSKLUB",
+        );
+
+        return {
+          id: post.id,
+          name,
+          quote,
+          rating,
+          role,
+          source,
+        };
+      })
+      .filter((testimonial) => testimonial.name && testimonial.quote);
+  }
+
+  cmsAvailable = true;
+} catch (error) {
+  console.error("Unable to retrieve HoopsKlub testimonials from WordPress:", error);
+}
+---
+
+<section class="testimonials section" id="testimonials">
+  <div class="container">
+    <div class="testimonials__header">
+      <span class="testimonials__eyebrow hk-eyebrow">
+        THE HOOPSKLUB EXPERIENCE
+      </span>
+
+      <h2 class="testimonials__title">
+        WHAT PEOPLE <span>ARE SAYING.</span>
+      </h2>
+
+      <p class="testimonials__description">
+        Hear from the families and players who are part of the HoopsKlub
+        community.
+      </p>
+    </div>
+
+    {testimonials.length > 0 ? (
+      <div class="testimonials__grid">
+        {testimonials.map((testimonial) => (
+          <article class="testimonial-card" data-testimonial-id={testimonial.id}>
+            <div
+              class="testimonial-card__rating"
+              aria-label={`${testimonial.rating} out of 5 stars`}
+            >
+              {"★".repeat(testimonial.rating)}
+            </div>
+
+            <blockquote class="testimonial-card__quote">
+              “{testimonial.quote}”
+            </blockquote>
+
+            <div class="testimonial-card__footer">
+              <div>
+                <h3 class="testimonial-card__name">{testimonial.name}</h3>
+
+                {testimonial.role && (
+                  <p class="testimonial-card__role">{testimonial.role}</p>
+                )}
+              </div>
+
+              <span class="testimonial-card__source">
+                {testimonial.source}
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="testimonials__coming-soon">
+        <span class="testimonials__coming-soon-label hk-eyebrow">
+          {cmsAvailable ? "MORE STORIES TO COME" : "CMS CONNECTION"}
+        </span>
+
+        <h3>{cmsAvailable ? "YOUR STORY COULD BE NEXT." : "TESTIMONIALS COMING SOON."}</h3>
+
+        <p>
+          {cmsAvailable
+            ? "We're getting ready to share experiences and reviews from the HoopsKlub community."
+            : "We couldn't retrieve the testimonials right now. Please check the WordPress category and API connection."}
+        </p>
+      </div>
+    )}
+  </div>
+</section>
