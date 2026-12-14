@@ -167,95 +167,40 @@
 
 /* Animated flag-football run */
 .who-we-are__field {
-  grid-column: 2;
-  min-width: 0;
-  width: min(100%, 340px);
-  justify-self: center;
-  margin-top: -4px;
-  overflow: hidden;
+  grid-column: 2; min-width: 0; width: min(100%, 480px);
+  justify-self: end; margin-top: -62px; padding: 12px; overflow: hidden;
+  border: 1px solid rgba(128, 170, 139, 0.3); border-radius: 18px;
+  background: linear-gradient(145deg, #17251d 0%, #101a14 58%, #0d1511 100%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.045);
 }
-
-.who-we-are__field-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
-
-.who-we-are__runner {
-  transform: translate(130px, 43px);
-  animation: who-run-downfield 6.2s cubic-bezier(0.42, 0, 0.25, 1) infinite;
-}
-
-.who-we-are__runner-bob {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: who-run-bob 420ms ease-in-out infinite alternate;
-}
-
-.who-we-are__runner-front-leg,
-.who-we-are__runner-back-leg,
-.who-we-are__runner-arm {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: who-run-stride 420ms ease-in-out infinite alternate;
-}
-
-.who-we-are__runner-back-leg {
-  animation-delay: -210ms;
-}
-
-.who-we-are__runner-arm {
-  animation-delay: -210ms;
-}
-
-.who-we-are__confetti {
-  opacity: 0;
-  transform-box: view-box;
-  transform-origin: 130px 293px;
-  animation: who-finish-confetti 6.2s ease-out infinite;
-}
-
+.who-we-are__field-art { display: block; width: 100%; height: auto; overflow: hidden; }
+.who-we-are__runner { transform: translate(210px, 28px) scale(0.58); }
+.who-we-are__runner-bob { transform-box: fill-box; transform-origin: center; }
+.who-we-are__field.is-active .who-we-are__runner { animation: who-run-downfield 5.6s cubic-bezier(0.42, 0, 0.25, 1) 1 both; }
+.who-we-are__field.is-active .who-we-are__runner-bob { animation: who-run-bob 420ms ease-in-out 9 alternate both; }
+.who-we-are__confetti { opacity: 0; transform-box: view-box; transform-origin: 210px 239px; }
+.who-we-are__field.is-active .who-we-are__confetti { animation: who-finish-confetti 5.6s ease-out 1 both; }
 @keyframes who-run-downfield {
-  0% { transform: translate(130px, 43px); }
-  7% { transform: translate(130px, 43px); }
-  62% { transform: translate(130px, 273px); }
-  82% { transform: translate(130px, 273px); }
-  100% { transform: translate(130px, 43px); }
+  0%, 8% { transform: translate(210px, 28px) scale(0.58); }
+  72%, 100% { transform: translate(210px, 226px) scale(0.58); }
 }
-
-@keyframes who-run-bob {
-  from { transform: translateY(-2px) rotate(-2deg); }
-  to { transform: translateY(2px) rotate(2deg); }
-}
-
-@keyframes who-run-stride {
-  from { transform: rotate(-24deg); }
-  to { transform: rotate(28deg); }
-}
-
+@keyframes who-run-bob { from { transform: translateY(-1.5px) rotate(-1deg); } to { transform: translateY(1.5px) rotate(1deg); } }
 @keyframes who-finish-confetti {
-  0%, 60% { opacity: 0; transform: scale(.35); }
-  64% { opacity: 1; transform: scale(1); }
-  74% { opacity: .9; transform: scale(1.12); }
-  84%, 100% { opacity: 0; transform: scale(1.3); }
+  0%, 65% { opacity: 0; transform: scale(.35); }
+  70% { opacity: 1; transform: scale(1); }
+  80% { opacity: .9; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.2); }
 }
-
+@media (max-width: 850px) {
+  .who-we-are__field { grid-column: 1; justify-self: center; width: min(100%, 520px); margin-top: -42px; }
+}
+@media (max-width: 600px) {
+  .who-we-are__field { width: min(100%, 440px); margin-top: -30px; padding: 8px; border-radius: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .who-we-are__runner,
-  .who-we-are__runner-bob,
-  .who-we-are__runner-front-leg,
-  .who-we-are__runner-back-leg,
-  .who-we-are__runner-arm,
-  .who-we-are__confetti {
-    animation: none;
-  }
-
-  .who-we-are__runner {
-    transform: translate(130px, 273px);
-  }
+  .who-we-are__field.is-active .who-we-are__runner, .who-we-are__field.is-active .who-we-are__runner-bob, .who-we-are__field.is-active .who-we-are__confetti { animation: none; }
+  .who-we-are__runner { transform: translate(210px, 226px) scale(0.58); }
 }
-
 /* =========================================
    02. TESTIMONIALS & GOOGLE REVIEWS
 ========================================= */
