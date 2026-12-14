@@ -9,21 +9,21 @@
   opacity: 0;
   translate: var(--hk-reveal-x) var(--hk-reveal-y);
   transition:
-    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--hk-reveal-delay, 0ms),
-    translate 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--hk-reveal-delay, 0ms);
+    opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
+    translate 1.35s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
   will-change: opacity, translate;
 }
 
 .hk-scroll-reveal[data-reveal-direction="left"] {
-  --hk-reveal-x: -64px;
+  --hk-reveal-x: -52px;
 }
 
 .hk-scroll-reveal[data-reveal-direction="right"] {
-  --hk-reveal-x: 64px;
+  --hk-reveal-x: 52px;
 }
 
 .hk-scroll-reveal[data-reveal-direction="bottom"] {
-  --hk-reveal-y: 48px;
+  --hk-reveal-y: 40px;
 }
 
 .hk-scroll-reveal.is-revealed {
@@ -47,19 +47,19 @@
 
 @media (max-width: 600px) {
   .hk-scroll-reveal[data-reveal-direction="left"] {
-    --hk-reveal-x: -36px;
+    --hk-reveal-x: -30px;
   }
 
   .hk-scroll-reveal[data-reveal-direction="right"] {
-    --hk-reveal-x: 36px;
+    --hk-reveal-x: 30px;
   }
 
   .hk-scroll-reveal[data-reveal-direction="bottom"] {
-    --hk-reveal-y: 30px;
+    --hk-reveal-y: 26px;
   }
 
   .hk-scroll-reveal {
-    transition-duration: 760ms;
+    transition-duration: 1.15s;
   }
 }
 
