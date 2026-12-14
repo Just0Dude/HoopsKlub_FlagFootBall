@@ -1,5 +1,6 @@
 ---
 import "./Navbar.css";
+import Button from "../Button/Button.astro";
 
 interface Props {
   logoSrc?: string;
@@ -54,12 +55,15 @@ const navigation = [
       ))}
     </ul>
 
-    <a href={ctaHref} class="navbar__cta">
-      <span>{ctaLabel}</span>
-      <span class="navbar__cta-icon" aria-hidden="true">
-        ↗
-      </span>
-    </a>
+    <Button
+      href={ctaHref}
+      variant="primary"
+      size="small"
+      arrow
+      class="navbar__cta"
+    >
+      {ctaLabel}
+    </Button>
   </nav>
 
   <!-- Mobile Navigation -->
@@ -82,10 +86,15 @@ const navigation = [
         </a>
       ))}
 
-      <a href={ctaHref} class="navbar__mobile-cta">
+      <Button
+        href={ctaHref}
+        variant="primary"
+        size="medium"
+        arrow
+        class="navbar__mobile-cta"
+      >
         {ctaLabel}
-        <span aria-hidden="true">↗</span>
-      </a>
+      </Button>
     </nav>
   </details>
 </header>
