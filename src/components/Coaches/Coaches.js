@@ -13,6 +13,9 @@ document.querySelectorAll(".coaches__carousel").forEach((carousel) => {
 
   const currentCounter = carousel.querySelector(".coaches__current");
 
+  const previousButton = carousel.querySelector("[data-coach-previous]");
+  const nextButton = carousel.querySelector("[data-coach-next]");
+
   if (
     !(track instanceof HTMLElement) ||
     !(progressFill instanceof HTMLElement) ||
@@ -164,6 +167,18 @@ document.querySelectorAll(".coaches__carousel").forEach((carousel) => {
     if (!(nextTarget instanceof Node) || !carousel.contains(nextTarget)) {
       resumeTimer();
     }
+  });
+
+  /* =========================================
+     PREVIOUS / NEXT BUTTONS
+  ========================================= */
+
+  previousButton?.addEventListener("click", () => {
+    updateActiveCard(activeIndex - 1);
+  });
+
+  nextButton?.addEventListener("click", () => {
+    updateActiveCard(activeIndex + 1);
   });
 
   /* =========================================
