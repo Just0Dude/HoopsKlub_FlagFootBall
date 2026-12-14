@@ -69,13 +69,13 @@ if (gameLetters.length && !prefersReducedMotion) {
   if (heading && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.999) {
           startGameScramble();
           observer.disconnect();
         }
       },
       {
-        threshold: 0.5,
+        threshold: 1,
       },
     );
 
