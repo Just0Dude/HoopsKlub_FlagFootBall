@@ -14,6 +14,14 @@
   will-change: opacity, translate;
 }
 
+/* Hide the homepage cards from the first paint, before the observer script runs. */
+.hk-scroll-reveals-enabled .program-card,
+.hk-scroll-reveals-enabled .location-card,
+.hk-scroll-reveals-enabled .coach-card {
+  opacity: 0;
+  translate: 0 36px;
+}
+
 .hk-scroll-reveal[data-reveal-direction="left"] {
   --hk-reveal-x: -48px;
 }
@@ -32,13 +40,13 @@
   will-change: auto;
 }
 
-/* Slower, softer entrances for the Programs, Locations, and Coaches cards. */
+/* Longer, smoother entrances for the Programs, Locations, and Coaches cards. */
 .program-card.hk-scroll-reveal,
 .location-card.hk-scroll-reveal,
 .coach-card.hk-scroll-reveal {
   transition:
-    opacity 3.6s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
-    translate 3.6s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
+    opacity 5.2s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
+    translate 5.2s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
 }
 
 /* Keep the Coaches carousel's active/inactive opacity treatment intact. */
@@ -74,7 +82,7 @@
   .program-card.hk-scroll-reveal,
   .location-card.hk-scroll-reveal,
   .coach-card.hk-scroll-reveal {
-    transition-duration: 3.1s;
+    transition-duration: 4.6s;
   }
 }
 
@@ -85,5 +93,12 @@
     translate: none;
     transition: none;
     will-change: auto;
+  }
+
+  .hk-scroll-reveals-enabled .program-card,
+  .hk-scroll-reveals-enabled .location-card,
+  .hk-scroll-reveals-enabled .coach-card {
+    opacity: 1;
+    translate: none;
   }
 }
