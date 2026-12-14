@@ -54,7 +54,6 @@
   display: inline-block;
   min-width: 0.56em;
   text-align: center;
-  will-change: contents;
 }
 
 .programs__game-letter.is-settled {
