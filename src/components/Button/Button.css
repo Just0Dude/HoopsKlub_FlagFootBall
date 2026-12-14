@@ -126,17 +126,16 @@
   font-size: 22px;
 }
 
-/* Arrow */
-
+/* Arrow Animation */
 .hk-button__arrow {
   display: inline-block;
   font-family: Arial, sans-serif;
   font-size: 1.15em;
-  transition: transform 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hk-button:hover .hk-button__arrow {
-  transform: translateX(4px);
+  transform: rotate(-45deg);
 }
 
 /* Full width */

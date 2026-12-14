@@ -3,7 +3,7 @@
 ========================================= */
 
 .navbar {
-  --navbar-height: 64px;
+  --navbar-height: 68px;
 
   position: fixed;
   top: 8px;
@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
 
-  width: min(calc(100% - 16px), 1160px);
+  width: calc(100% - 16px);
   height: var(--navbar-height);
 
   margin: 0;
