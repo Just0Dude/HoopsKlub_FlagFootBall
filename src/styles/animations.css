@@ -42,11 +42,17 @@
 
 /* Smooth card entrances, with Programs moving in horizontally from alternating sides. */
 .program-card.hk-scroll-reveal,
-.location-card.hk-scroll-reveal,
-.coach-card.hk-scroll-reveal {
+.location-card.hk-scroll-reveal {
   transition:
     opacity 4.4s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
     translate 4.4s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
+}
+
+/* Coaches cards enter more quickly so the carousel feels responsive. */
+.coach-card.hk-scroll-reveal {
+  transition:
+    opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
+    translate 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
 }
 
 /* Keep the Coaches carousel's active/inactive opacity treatment intact. */
@@ -80,9 +86,12 @@
   }
 
   .program-card.hk-scroll-reveal,
-  .location-card.hk-scroll-reveal,
-  .coach-card.hk-scroll-reveal {
+  .location-card.hk-scroll-reveal {
     transition-duration: 4s;
+  }
+
+  .coach-card.hk-scroll-reveal {
+    transition-duration: 1.4s;
   }
 }
 
