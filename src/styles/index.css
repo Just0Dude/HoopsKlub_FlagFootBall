@@ -178,13 +178,19 @@
 .who-we-are__football-flight {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   width: 100vw;
   height: 100vh;
   overflow: visible;
   pointer-events: none;
   opacity: 0;
   transition: opacity 120ms linear;
+}
+
+.who-we-are__football-roll {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform-style: preserve-3d;
 }
 .who-we-are__football-trail {
   fill: none;
