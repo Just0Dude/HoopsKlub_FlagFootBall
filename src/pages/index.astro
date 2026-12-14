@@ -71,41 +71,38 @@ import "../styles/index.css";
         <div class="who-we-are__field" aria-label="Animated flag football player running toward the end zone">
           <svg
             class="who-we-are__field-art"
-            viewBox="0 0 260 360"
+            viewBox="0 0 420 320"
             role="img"
             aria-labelledby="who-field-title who-field-description"
           >
             <title id="who-field-title">Flag football run to the end zone</title>
             <desc id="who-field-description">A flag football player runs down an abstract field and celebrates with a small burst of confetti.</desc>
             <defs>
-              <linearGradient id="field-wash" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stop-color="#173b2b" stop-opacity="0" />
-                <stop offset=".5" stop-color="#173b2b" stop-opacity=".7" />
-                <stop offset="1" stop-color="#173b2b" stop-opacity="0" />
+              <linearGradient id="field-wash" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#214d38" />
+                <stop offset="1" stop-color="#102b20" />
               </linearGradient>
             </defs>
 
-            <!-- Abstract field markings -->
-            <rect x="18" y="8" width="224" height="344" rx="18" fill="url(#field-wash)" />
-            <path d="M42 8V352 M218 8V352" stroke="#f4f5ed" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="5 7" />
-            <path d="M18 80H242 M18 154H242 M18 228H242 M18 302H242" stroke="#f4f5ed" stroke-opacity=".18" stroke-width="1.5" />
-            <path d="M30 43H230 M30 117H230 M30 191H230 M30 265H230" stroke="#f4f5ed" stroke-opacity=".1" stroke-width="1" stroke-dasharray="3 6" />
-            <path d="M18 322H242" stroke="#ff7048" stroke-opacity=".85" stroke-width="3" />
-            <text x="130" y="341" fill="#ff7048" font-size="9" font-weight="800" letter-spacing="2" text-anchor="middle">END ZONE</text>
+            <!-- Wider abstract field with subtle turf contrast -->
+            <rect x="8" y="8" width="404" height="304" rx="18" fill="url(#field-wash)" stroke="#6d927a" stroke-opacity=".42" stroke-width="1.5" />
+            <path d="M30 8V312 M390 8V312" stroke="#f4f5ed" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="5 7" />
+            <path d="M8 72H412 M8 136H412 M8 200H412 M8 264H412" stroke="#f4f5ed" stroke-opacity=".2" stroke-width="1.5" />
+            <path d="M8 40H412 M8 104H412 M8 168H412 M8 232H412" stroke="#f4f5ed" stroke-opacity=".1" stroke-width="1" stroke-dasharray="3 7" />
+            <path d="M8 276H412" stroke="#ff7048" stroke-opacity=".95" stroke-width="3" />
+            <text x="210" y="298" fill="#ff7048" font-size="10" font-weight="800" letter-spacing="2.4" text-anchor="middle">END ZONE</text>
 
-            <!-- Local confetti burst, triggered at the finish -->
+            <!-- Confetti is only visible at the finish -->
             <g class="who-we-are__confetti" aria-hidden="true">
-              <path d="M130 293l-8 -13" stroke="#ff5425" stroke-width="4" stroke-linecap="round" />
-              <path d="M130 293l2 -17" stroke="#ffd166" stroke-width="4" stroke-linecap="round" />
-              <path d="M130 293l13 -11" stroke="#f4f5ed" stroke-width="4" stroke-linecap="round" />
-              <path d="M130 293l18 2" stroke="#ff5425" stroke-width="4" stroke-linecap="round" />
-              <path d="M130 293l-17 7" stroke="#ffd166" stroke-width="4" stroke-linecap="round" />
-              <circle cx="111" cy="281" r="3" fill="#f4f5ed" />
-              <circle cx="151" cy="278" r="3" fill="#ff7048" />
-              <circle cx="157" cy="308" r="2.5" fill="#ffd166" />
-              <circle cx="103" cy="309" r="2.5" fill="#ff7048" />
-              <rect x="116" y="267" width="5" height="8" rx="1" fill="#ffd166" transform="rotate(-25 118 271)" />
-              <rect x="143" y="265" width="5" height="8" rx="1" fill="#f4f5ed" transform="rotate(25 145 269)" />
+              <path d="M210 239l-12 -17 M210 239l2 -21 M210 239l15 -15 M210 239l22 3 M210 239l-19 9" fill="none" stroke="#ff5425" stroke-width="4" stroke-linecap="round" />
+              <path d="M210 239l2 -21" stroke="#ffd166" stroke-width="4" stroke-linecap="round" />
+              <path d="M210 239l15 -15" stroke="#f4f5ed" stroke-width="4" stroke-linecap="round" />
+              <circle cx="184" cy="222" r="3" fill="#f4f5ed" />
+              <circle cx="238" cy="219" r="3" fill="#ff7048" />
+              <circle cx="246" cy="255" r="2.5" fill="#ffd166" />
+              <circle cx="177" cy="258" r="2.5" fill="#ff7048" />
+              <rect x="192" y="208" width="5" height="8" rx="1" fill="#ffd166" transform="rotate(-25 194 212)" />
+              <rect x="226" y="205" width="5" height="8" rx="1" fill="#f4f5ed" transform="rotate(25 228 209)" />
             </g>
 
             <!-- Running player and football -->
@@ -155,6 +152,24 @@ import "../styles/index.css";
 </BaseLayout>
 
 <script>
+  const fieldAnimation = document.querySelector<HTMLElement>(".who-we-are__field");
+
+  if (fieldAnimation && "IntersectionObserver" in window) {
+    const fieldObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          fieldAnimation.classList.add("is-active");
+          fieldObserver.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    fieldObserver.observe(fieldAnimation);
+  } else {
+    fieldAnimation?.classList.add("is-active");
+  }
+
   const stats = document.querySelector<HTMLElement>(".who-we-are__stats");
   const statItems = Array.from(
     document.querySelectorAll<HTMLElement>(".who-we-are__stat"),
