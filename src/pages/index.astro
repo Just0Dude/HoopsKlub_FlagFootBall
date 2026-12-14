@@ -67,53 +67,44 @@ import "../styles/index.css";
           </div>
         </div>
 
-        <!-- FLAG FOOTBALL FIELD VISUAL -->
-        <div class="who-we-are__field" aria-label="Illustration of a flag football field">
-          <div class="who-we-are__field-topline" aria-hidden="true">
-            <span>THE FIELD</span>
-            <span>HOOPSKLUB · FLAG FOOTBALL</span>
-          </div>
-
+        <!-- ABSTRACT FLAG FOOTBALL PLAY DIAGRAM -->
+        <div class="who-we-are__field" aria-label="Abstract flag football play diagram">
           <svg
             class="who-we-are__field-art"
             viewBox="0 0 640 190"
             role="img"
             aria-labelledby="who-field-title who-field-description"
           >
-            <title id="who-field-title">Flag football field</title>
-            <desc id="who-field-description">A top-down field illustration with end zones, yard lines, hash marks, and a center circle.</desc>
+            <title id="who-field-title">Flag football play diagram</title>
+            <desc id="who-field-description">An abstract play diagram showing player positions and passing routes.</desc>
             <defs>
-              <pattern id="field-turf" width="28" height="28" patternUnits="userSpaceOnUse">
-                <path d="M0 0H14V28H0Z" fill="#ffffff" opacity=".025" />
-              </pattern>
-              <clipPath id="field-clip">
-                <rect x="8" y="8" width="624" height="174" rx="9" />
-              </clipPath>
+              <marker id="play-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0 0L6 3L0 6" fill="none" stroke="#ff7048" stroke-width="1.2" />
+              </marker>
+              <linearGradient id="play-glow" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#ff5425" stop-opacity=".13" />
+                <stop offset="1" stop-color="#ff5425" stop-opacity="0" />
+              </linearGradient>
             </defs>
-            <g clip-path="url(#field-clip)">
-              <rect x="8" y="8" width="624" height="174" fill="#173b2b" />
-              <rect x="8" y="8" width="624" height="174" fill="url(#field-turf)" />
-              <rect x="8" y="8" width="54" height="174" fill="#ff5425" opacity=".88" />
-              <rect x="578" y="8" width="54" height="174" fill="#ff5425" opacity=".88" />
-              <g class="who-we-are__field-lines" fill="none" stroke="#f4f5ed" stroke-width="2" opacity=".78">
-                <rect x="8" y="8" width="624" height="174" />
-                <path d="M62 8V182 M120 8V182 M178 8V182 M236 8V182 M294 8V182 M352 8V182 M410 8V182 M468 8V182 M526 8V182 M578 8V182" />
-                <path d="M8 95H632" opacity=".22" stroke-dasharray="5 8" />
-                <circle cx="320" cy="95" r="35" />
-                <path d="M320 60V130" opacity=".55" />
-              </g>
-              <g fill="#f4f5ed" opacity=".8">
-                <path d="M88 49h12v3H88z M88 138h12v3H88z M146 49h12v3h-12z M146 138h12v3h-12z M204 49h12v3h-12z M204 138h12v3h-12z M262 49h12v3h-12z M262 138h12v3h-12z M366 49h12v3h-12z M366 138h12v3h-12z M424 49h12v3h-12z M424 138h12v3h-12z M482 49h12v3h-12z M482 138h12v3h-12z M540 49h12v3h-12z M540 138h12v3h-12z" />
-              </g>
-              <g fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="800" text-anchor="middle" opacity=".82">
-                <text x="120" y="103">10</text>
-                <text x="236" y="103">20</text>
-                <text x="404" y="103">20</text>
-                <text x="520" y="103">10</text>
-              </g>
-              <text x="35" y="99" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="900" text-anchor="middle" letter-spacing="1" transform="rotate(-90 35 99)">HK</text>
-              <text x="605" y="99" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="900" text-anchor="middle" letter-spacing="1" transform="rotate(90 605 99)">HK</text>
-              <circle class="who-we-are__field-marker" cx="320" cy="95" r="5" fill="#ff5425" />
+            <path d="M20 154C116 25 229 17 320 95S520 166 620 35" fill="none" stroke="#ffffff" stroke-opacity=".055" stroke-width="1" stroke-dasharray="3 9" />
+            <circle cx="320" cy="95" r="82" fill="url(#play-glow)" />
+            <g class="who-we-are__field-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M320 95C270 95 258 40 186 40H108" stroke="#ff7048" stroke-width="3" marker-end="url(#play-arrow)" />
+              <path d="M320 95C370 95 386 151 464 151H535" stroke="#ff7048" stroke-width="3" marker-end="url(#play-arrow)" />
+              <path d="M320 95C320 55 355 30 410 30" stroke="#f4f5ed" stroke-opacity=".72" stroke-width="2.5" stroke-dasharray="6 7" marker-end="url(#play-arrow)" />
+              <path d="M320 95C272 130 229 158 164 158" stroke="#f4f5ed" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 8" />
+            </g>
+            <g class="who-we-are__play-marker">
+              <circle cx="320" cy="95" r="15" fill="#ff5425" />
+              <circle cx="320" cy="95" r="5" fill="#fff" />
+              <circle cx="108" cy="40" r="9" fill="#f4f5ed" />
+              <circle cx="535" cy="151" r="9" fill="#f4f5ed" />
+              <circle cx="410" cy="30" r="9" fill="#f4f5ed" />
+              <circle cx="164" cy="158" r="9" fill="#f4f5ed" />
+            </g>
+            <g fill="#ff7048" opacity=".75">
+              <circle cx="186" cy="40" r="3" />
+              <circle cx="464" cy="151" r="3" />
             </g>
           </svg>
         </div>
