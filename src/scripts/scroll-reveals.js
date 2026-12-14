@@ -84,6 +84,6 @@ if (coachTrack) {
     root: coachTrack,
     rootMargin: "0px -20% 0px 0px",
     threshold: 0.16,
-    stagger: 550,
+    stagger: 180,
   });
 }
