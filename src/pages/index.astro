@@ -106,6 +106,8 @@ import "../styles/index.css";
 
   if (whoSection && footballAnchor && footballFlight && footballTrail && football && footballRoll && !reduceFootballMotion) {
     let flightFrame = 0;
+    let flightStart: { x: number; y: number } | null = null;
+    let wasInSection = false;
 
     const updateFootballFlight = () => {
       cancelAnimationFrame(flightFrame);
@@ -116,16 +118,28 @@ import "../styles/index.css";
         const viewportHeight = window.innerHeight;
         const isInSection = sectionRect.bottom > 0 && sectionRect.top < viewportHeight;
 
+        if (isInSection && !wasInSection) flightStart = null;
+        if (!isInSection) flightStart = null;
+        wasInSection = isInSection;
+
         footballFlight.setAttribute("viewBox", `0 0 ${viewportWidth} ${viewportHeight}`);
 
         // Keep the football parked beside the "8" as soon as Who We Are
         // enters the viewport. It only launches after the user scrolls
         // slightly farther into this section.
-        const startX = Math.min(viewportWidth - 42, anchorRect.right + 38);
-        const startY = anchorRect.top + anchorRect.height * 0.5;
+        const anchorX = Math.min(viewportWidth - 42, anchorRect.right + 38);
+        const anchorY = anchorRect.top + anchorRect.height * 0.5;
         const launchLine = viewportHeight * 0.35;
         const travelDistance = viewportHeight * 1.15;
         const progress = Math.max(0, Math.min(1, (launchLine - sectionRect.top) / travelDistance));
+
+        // Lock the launch point when the ball starts moving so the path
+        // doesn't drift with the number while the user continues scrolling.
+        if (progress > 0 && !flightStart) {
+          flightStart = { x: anchorX, y: anchorY };
+        }
+        const startX = flightStart?.x ?? anchorX;
+        const startY = flightStart?.y ?? anchorY;
 
         // A 35-degree downward-left trajectory. Stop just beyond whichever
         // viewport edge the ball reaches first.
