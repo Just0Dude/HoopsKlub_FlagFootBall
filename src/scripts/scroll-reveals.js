@@ -26,7 +26,7 @@ const reveal = (elements, direction = "bottom", options = {}) => {
     element.dataset.revealDirection = itemDirection;
     element.style.setProperty(
       "--hk-reveal-delay",
-      `${index * (options.stagger ?? 200)}ms`,
+      `${index * (options.stagger ?? 280)}ms`,
     );
     element.classList.add("hk-scroll-reveal");
   });
@@ -49,9 +49,9 @@ const reveal = (elements, direction = "bottom", options = {}) => {
       });
     },
     {
-      threshold: options.threshold ?? 0.08,
+      threshold: options.threshold ?? 0.14,
       root: options.root ?? null,
-      rootMargin: options.rootMargin ?? "0px 0px -5% 0px",
+      rootMargin: options.rootMargin ?? "0px 0px -20% 0px",
     },
   );
 
@@ -73,41 +73,41 @@ reveal(
 
 /* WHO WE ARE */
 reveal(document.querySelectorAll(".who-we-are__intro"), "left", {
-  threshold: 0.08,
+  threshold: 0.14,
 });
 
 reveal(document.querySelectorAll(".who-we-are__stat"), "right", {
-  threshold: 0.08,
-  stagger: 180,
+  threshold: 0.14,
+  stagger: 260,
 });
 
 /* PROGRAMS */
 reveal(document.querySelectorAll(".programs__header"), "bottom", {
-  threshold: 0.08,
+  threshold: 0.14,
 });
 
 reveal(
   document.querySelectorAll(".program-card"),
   (_card, index) => (index % 2 === 0 ? "left" : "right"),
   {
-    threshold: 0.08,
-    stagger: 240,
+    threshold: 0.14,
+    stagger: 300,
   },
 );
 
 /* LOCATIONS */
 reveal(document.querySelectorAll(".locations__header"), "bottom", {
-  threshold: 0.08,
+  threshold: 0.14,
 });
 
 reveal(document.querySelectorAll(".location-card"), "bottom", {
-  threshold: 0.08,
+  threshold: 0.14,
   stagger: 240,
 });
 
 /* COACHES */
 reveal(document.querySelectorAll(".coaches__header"), "bottom", {
-  threshold: 0.08,
+  threshold: 0.14,
 });
 
 const coachTrack = document.querySelector(".coaches__track");
@@ -115,21 +115,21 @@ const coachTrack = document.querySelector(".coaches__track");
 if (coachTrack) {
   reveal(coachTrack.querySelectorAll(".coach-card"), "right", {
     root: coachTrack,
-    rootMargin: "0px -8% 0px 0px",
-    threshold: 0.05,
+    rootMargin: "0px -20% 0px 0px",
+    threshold: 0.12,
     stagger: 180,
   });
 }
 
 reveal(document.querySelectorAll(".coaches__empty"), "bottom", {
-  threshold: 0.08,
+  threshold: 0.14,
 });
 
 /* TESTIMONIALS */
 reveal(document.querySelectorAll(".testimonials__header"), "bottom", {
-  threshold: 0.08,
+  threshold: 0.14,
 });
 
 reveal(document.querySelectorAll(".testimonials__coming-soon"), "bottom", {
-  threshold: 0.08,
+  threshold: 0.14,
 });
