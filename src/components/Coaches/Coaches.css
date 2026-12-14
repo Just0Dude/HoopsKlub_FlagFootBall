@@ -57,6 +57,72 @@
   width: 100%;
 }
 
+.coaches__stage {
+  position: relative;
+  width: 100%;
+}
+
+.coaches__nav {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(14, 14, 14, 0.88);
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.3);
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.92);
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease,
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.coaches__nav--previous {
+  left: 14px;
+}
+
+.coaches__nav--next {
+  right: 14px;
+}
+
+.coaches__stage:hover .coaches__nav,
+.coaches__stage:focus-within .coaches__nav {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+
+.coaches__nav:hover {
+  border-color: var(--color-orange, #ff5425);
+  background: var(--color-orange, #ff5425);
+}
+
+.coaches__nav:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.coaches__nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
 /* =========================================
    CAROUSEL PROGRESS
 ========================================= */
@@ -308,30 +374,6 @@
 }
 
 /* =========================================
-   CAROUSEL INSTRUCTIONS
-========================================= */
-
-.coaches__hint {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 10px;
-
-  margin-top: 17px;
-
-  color: rgba(255, 255, 255, 0.4);
-
-  font-size: 0.67rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-}
-
-.coaches__hint span {
-  color: var(--color-orange, #ff5425);
-  font-size: 1.25rem;
-}
-
-/* =========================================
    EMPTY CMS STATE
 ========================================= */
 
@@ -439,6 +481,20 @@
     gap: 14px;
   }
 
+  .coaches__nav {
+    width: 42px;
+    height: 42px;
+    font-size: 1.8rem;
+  }
+
+  .coaches__nav--previous {
+    left: 8px;
+  }
+
+  .coaches__nav--next {
+    right: 8px;
+  }
+
   .coach-card {
     flex-basis: 86%;
     border-radius: 20px;
@@ -462,9 +518,7 @@
     line-height: 1.7;
   }
 
-  .coaches__hint {
-    font-size: 0.58rem;
-  }
+
 }
 
 /* =========================================
@@ -479,5 +533,9 @@
 
   .coaches__track {
     scroll-behavior: auto;
+  }
+
+  .coaches__nav {
+    transition: none;
   }
 }
