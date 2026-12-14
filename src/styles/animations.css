@@ -9,37 +9,27 @@
   opacity: 0;
   translate: var(--hk-reveal-x) var(--hk-reveal-y);
   transition:
-    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
-    translate 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--hk-reveal-delay, 0ms),
+    translate 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--hk-reveal-delay, 0ms);
   will-change: opacity, translate;
 }
 
 .hk-scroll-reveal[data-reveal-direction="left"] {
-  --hk-reveal-x: -56px;
+  --hk-reveal-x: -64px;
 }
 
 .hk-scroll-reveal[data-reveal-direction="right"] {
-  --hk-reveal-x: 56px;
+  --hk-reveal-x: 64px;
 }
 
 .hk-scroll-reveal[data-reveal-direction="bottom"] {
-  --hk-reveal-y: 42px;
+  --hk-reveal-y: 48px;
 }
 
 .hk-scroll-reveal.is-revealed {
   opacity: 1;
   translate: 0 0;
   will-change: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hk-scroll-reveal,
-  .hk-scroll-reveal.is-revealed {
-    opacity: 1;
-    translate: none;
-    transition: none;
-    will-change: auto;
-  }
 }
 
 /* Keep the Coaches carousel's active/inactive opacity treatment intact. */
@@ -53,4 +43,32 @@
 
 .coach-card.hk-scroll-reveal.is-revealed.is-active {
   opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .hk-scroll-reveal[data-reveal-direction="left"] {
+    --hk-reveal-x: -36px;
+  }
+
+  .hk-scroll-reveal[data-reveal-direction="right"] {
+    --hk-reveal-x: 36px;
+  }
+
+  .hk-scroll-reveal[data-reveal-direction="bottom"] {
+    --hk-reveal-y: 30px;
+  }
+
+  .hk-scroll-reveal {
+    transition-duration: 760ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-scroll-reveal,
+  .hk-scroll-reveal.is-revealed {
+    opacity: 1;
+    translate: none;
+    transition: none;
+    will-change: auto;
+  }
 }
