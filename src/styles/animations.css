@@ -40,13 +40,13 @@
   will-change: auto;
 }
 
-/* Longer, smoother entrances for the Programs, Locations, and Coaches cards. */
+/* Smooth card entrances, with Programs moving in horizontally from alternating sides. */
 .program-card.hk-scroll-reveal,
 .location-card.hk-scroll-reveal,
 .coach-card.hk-scroll-reveal {
   transition:
-    opacity 5.2s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
-    translate 5.2s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
+    opacity 4.4s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
+    translate 4.4s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
 }
 
 /* Keep the Coaches carousel's active/inactive opacity treatment intact. */
@@ -82,7 +82,7 @@
   .program-card.hk-scroll-reveal,
   .location-card.hk-scroll-reveal,
   .coach-card.hk-scroll-reveal {
-    transition-duration: 4.6s;
+    transition-duration: 4s;
   }
 }
 
