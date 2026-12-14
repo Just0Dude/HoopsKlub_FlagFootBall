@@ -67,44 +67,72 @@ import "../styles/index.css";
           </div>
         </div>
 
-        <!-- ABSTRACT FLAG FOOTBALL PLAY DIAGRAM -->
-        <div class="who-we-are__field" aria-label="Abstract flag football play diagram">
+        <!-- FLAG FOOTBALL PLAYER RUN ANIMATION -->
+        <div class="who-we-are__field" aria-label="Animated flag football player running toward the end zone">
           <svg
             class="who-we-are__field-art"
-            viewBox="0 0 640 190"
+            viewBox="0 0 260 360"
             role="img"
             aria-labelledby="who-field-title who-field-description"
           >
-            <title id="who-field-title">Flag football play diagram</title>
-            <desc id="who-field-description">An abstract play diagram showing player positions and passing routes.</desc>
+            <title id="who-field-title">Flag football run to the end zone</title>
+            <desc id="who-field-description">A flag football player runs down an abstract field and celebrates with a small burst of confetti.</desc>
             <defs>
-              <marker id="play-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0 0L6 3L0 6" fill="none" stroke="#ff7048" stroke-width="1.2" />
-              </marker>
-              <linearGradient id="play-glow" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#ff5425" stop-opacity=".13" />
-                <stop offset="1" stop-color="#ff5425" stop-opacity="0" />
+              <linearGradient id="field-wash" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#173b2b" stop-opacity="0" />
+                <stop offset=".5" stop-color="#173b2b" stop-opacity=".7" />
+                <stop offset="1" stop-color="#173b2b" stop-opacity="0" />
               </linearGradient>
             </defs>
-            <path d="M20 154C116 25 229 17 320 95S520 166 620 35" fill="none" stroke="#ffffff" stroke-opacity=".055" stroke-width="1" stroke-dasharray="3 9" />
-            <circle cx="320" cy="95" r="82" fill="url(#play-glow)" />
-            <g class="who-we-are__field-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M320 95C270 95 258 40 186 40H108" stroke="#ff7048" stroke-width="3" marker-end="url(#play-arrow)" />
-              <path d="M320 95C370 95 386 151 464 151H535" stroke="#ff7048" stroke-width="3" marker-end="url(#play-arrow)" />
-              <path d="M320 95C320 55 355 30 410 30" stroke="#f4f5ed" stroke-opacity=".72" stroke-width="2.5" stroke-dasharray="6 7" marker-end="url(#play-arrow)" />
-              <path d="M320 95C272 130 229 158 164 158" stroke="#f4f5ed" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 8" />
+
+            <!-- Abstract field markings -->
+            <rect x="18" y="8" width="224" height="344" rx="18" fill="url(#field-wash)" />
+            <path d="M42 8V352 M218 8V352" stroke="#f4f5ed" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="5 7" />
+            <path d="M18 80H242 M18 154H242 M18 228H242 M18 302H242" stroke="#f4f5ed" stroke-opacity=".18" stroke-width="1.5" />
+            <path d="M30 43H230 M30 117H230 M30 191H230 M30 265H230" stroke="#f4f5ed" stroke-opacity=".1" stroke-width="1" stroke-dasharray="3 6" />
+            <path d="M18 322H242" stroke="#ff7048" stroke-opacity=".85" stroke-width="3" />
+            <text x="130" y="341" fill="#ff7048" font-size="9" font-weight="800" letter-spacing="2" text-anchor="middle">END ZONE</text>
+
+            <!-- Local confetti burst, triggered at the finish -->
+            <g class="who-we-are__confetti" aria-hidden="true">
+              <path d="M130 293l-8 -13" stroke="#ff5425" stroke-width="4" stroke-linecap="round" />
+              <path d="M130 293l2 -17" stroke="#ffd166" stroke-width="4" stroke-linecap="round" />
+              <path d="M130 293l13 -11" stroke="#f4f5ed" stroke-width="4" stroke-linecap="round" />
+              <path d="M130 293l18 2" stroke="#ff5425" stroke-width="4" stroke-linecap="round" />
+              <path d="M130 293l-17 7" stroke="#ffd166" stroke-width="4" stroke-linecap="round" />
+              <circle cx="111" cy="281" r="3" fill="#f4f5ed" />
+              <circle cx="151" cy="278" r="3" fill="#ff7048" />
+              <circle cx="157" cy="308" r="2.5" fill="#ffd166" />
+              <circle cx="103" cy="309" r="2.5" fill="#ff7048" />
+              <rect x="116" y="267" width="5" height="8" rx="1" fill="#ffd166" transform="rotate(-25 118 271)" />
+              <rect x="143" y="265" width="5" height="8" rx="1" fill="#f4f5ed" transform="rotate(25 145 269)" />
             </g>
-            <g class="who-we-are__play-marker">
-              <circle cx="320" cy="95" r="15" fill="#ff5425" />
-              <circle cx="320" cy="95" r="5" fill="#fff" />
-              <circle cx="108" cy="40" r="9" fill="#f4f5ed" />
-              <circle cx="535" cy="151" r="9" fill="#f4f5ed" />
-              <circle cx="410" cy="30" r="9" fill="#f4f5ed" />
-              <circle cx="164" cy="158" r="9" fill="#f4f5ed" />
-            </g>
-            <g fill="#ff7048" opacity=".75">
-              <circle cx="186" cy="40" r="3" />
-              <circle cx="464" cy="151" r="3" />
+
+            <!-- Running player and football -->
+            <g class="who-we-are__runner">
+              <g class="who-we-are__runner-bob">
+                <g class="who-we-are__runner-back-leg">
+                  <path d="M-5 18L-13 34L-22 43" fill="none" stroke="#d9a47c" stroke-width="7" stroke-linecap="round" />
+                  <path d="M-23 43l-8 1" fill="none" stroke="#f4f5ed" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <g class="who-we-are__runner-front-leg">
+                  <path d="M5 18L13 32L23 35" fill="none" stroke="#d9a47c" stroke-width="7" stroke-linecap="round" />
+                  <path d="M23 35l8 -2" fill="none" stroke="#f4f5ed" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <path d="M-9 -2Q0 -8 9 -2L8 19Q0 24 -8 19Z" fill="#ff5425" />
+                <path d="M-8 4H8" stroke="#fff" stroke-opacity=".85" stroke-width="2" />
+                <circle cx="0" cy="-15" r="8" fill="#c98f68" />
+                <path d="M-8 -17Q-6 -27 4 -24Q10 -22 8 -15Q2 -19 -8 -17Z" fill="#202020" />
+                <g class="who-we-are__runner-arm">
+                  <path d="M-8 0L-17 9L-12 17" fill="none" stroke="#c98f68" stroke-width="6" stroke-linecap="round" />
+                </g>
+                <path d="M8 0L16 -8L20 -14" fill="none" stroke="#c98f68" stroke-width="6" stroke-linecap="round" />
+                <g transform="translate(23 -17) rotate(28)">
+                  <ellipse cx="0" cy="0" rx="7" ry="11" fill="#8b4b27" />
+                  <path d="M-4 0H4 M0 -5V5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+                </g>
+                <path d="M-10 8L-17 12L-20 8" fill="none" stroke="#ff5425" stroke-width="3" stroke-linecap="round" />
+              </g>
             </g>
           </svg>
         </div>
