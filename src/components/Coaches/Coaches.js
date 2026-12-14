@@ -130,22 +130,27 @@ document.querySelectorAll(".coaches__carousel").forEach((carousel) => {
     }
   };
 
-  const pauseTimer = () => {
-    if (paused) return;
+  let pointerInside = false;
+  let focusWithin = false;
 
-    paused = true;
-    stopTimer();
+  const pauseForInteraction = () => {
+    if (!paused) {
+      paused = true;
+      stopTimer();
+    }
+
+    // Every new interaction starts the next automatic advance from a
+    // full interval, rather than resuming a partially elapsed timer.
+    remaining = duration;
+    progressFill.style.transition = "none";
+    progressFill.style.width = "0%";
   };
 
-  const resumeTimer = () => {
-    if (!paused || reducedMotion) return;
+  const resumeWhenIdle = () => {
+    if (pointerInside || focusWithin || !paused || reducedMotion) return;
 
     paused = false;
-
-    if (remaining <= 0) {
-      updateActiveCard(activeIndex + 1);
-      return;
-    }
+    remaining = duration;
 
     if (cards.length > 1) {
       startProgress();
@@ -156,16 +161,27 @@ document.querySelectorAll(".coaches__carousel").forEach((carousel) => {
      PAUSE WHILE INTERACTING
   ========================================= */
 
-  carousel.addEventListener("pointerenter", pauseTimer);
-  carousel.addEventListener("pointerleave", resumeTimer);
+  carousel.addEventListener("pointerenter", () => {
+    pointerInside = true;
+    pauseForInteraction();
+  });
 
-  carousel.addEventListener("focusin", pauseTimer);
+  carousel.addEventListener("pointerleave", () => {
+    pointerInside = false;
+    resumeWhenIdle();
+  });
+
+  carousel.addEventListener("focusin", () => {
+    focusWithin = true;
+    pauseForInteraction();
+  });
 
   carousel.addEventListener("focusout", (event) => {
     const nextTarget = event.relatedTarget;
 
     if (!(nextTarget instanceof Node) || !carousel.contains(nextTarget)) {
-      resumeTimer();
+      focusWithin = false;
+      resumeWhenIdle();
     }
   });
 
