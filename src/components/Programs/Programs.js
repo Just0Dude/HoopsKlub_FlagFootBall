@@ -27,7 +27,7 @@ document.querySelectorAll(".program-dialog").forEach((dialog) => {
 });
 
 
-// Scramble the "GAME" heading letters, then settle them into the right order.
+// Scramble the "GAME" heading only when the Programs section scrolls into view.
 const gameLetters = document.querySelectorAll(
   ".programs__game-letter",
 );
@@ -42,22 +42,45 @@ if (gameLetters.length && !prefersReducedMotion) {
   );
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-  gameLetters.forEach((letter, index) => {
-    const startDelay = index * 125;
-    const scrambleDuration = 760;
-    const scrambleSpeed = 55;
-
-    window.setTimeout(() => {
-      const scramble = window.setInterval(() => {
-        letter.textContent =
-          alphabet[Math.floor(Math.random() * alphabet.length)];
-      }, scrambleSpeed);
+  const startGameScramble = () => {
+    gameLetters.forEach((letter, index) => {
+      const startDelay = index * 125;
+      const scrambleDuration = 760;
+      const scrambleSpeed = 55;
 
       window.setTimeout(() => {
-        window.clearInterval(scramble);
-        letter.textContent = finalLetters[index];
-        letter.classList.add("is-settled");
-      }, scrambleDuration);
-    }, startDelay);
-  });
+        const scramble = window.setInterval(() => {
+          letter.textContent =
+            alphabet[Math.floor(Math.random() * alphabet.length)];
+        }, scrambleSpeed);
+
+        window.setTimeout(() => {
+          window.clearInterval(scramble);
+          letter.textContent = finalLetters[index];
+          letter.classList.add("is-settled");
+        }, scrambleDuration);
+      }, startDelay);
+    });
+  };
+
+  const heading = gameLetters[0].closest(".programs__heading");
+
+  if (heading && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startGameScramble();
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.5,
+      },
+    );
+
+    observer.observe(heading);
+  } else {
+    // Fallback for browsers without IntersectionObserver support.
+    startGameScramble();
+  }
 }
