@@ -108,20 +108,30 @@ import "../styles/index.css";
             <!-- Running player and football -->
             <g class="who-we-are__runner">
               <g class="who-we-are__runner-bob">
-                <!-- Compact, unified running pose -->
-                <path d="M-5 16L-13 28L-25 34L-29 31" fill="none" stroke="#d9a47c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4 16L13 26L23 23L29 27" fill="none" stroke="#d9a47c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M-29 31L-35 32 M29 27L35 28" stroke="#f4f5ed" stroke-width="5" stroke-linecap="round" />
-                <path d="M-8 -3Q0 -8 8 -3L7 18Q0 22 -7 18Z" fill="#ff5425" />
-                <path d="M-7 4H7" stroke="#fff" stroke-opacity=".9" stroke-width="2" />
-                <circle cx="0" cy="-15" r="7.5" fill="#c98f68" />
-                <path d="M-7 -17Q-5 -25 3 -23Q9 -21 7 -15Q1 -18 -7 -17Z" fill="#202020" />
-                <path d="M-7 0L-15 8L-11 13 M7 0L14 -7L19 -11" fill="none" stroke="#c98f68" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-                <g transform="translate(22 -14) rotate(28)">
+                <!-- One connected, front-facing runner silhouette -->
+                <!-- Rear arm, bent naturally at the elbow -->
+                <path d="M-7 -1 Q-13 1 -15 8 L-10 13" fill="none" stroke="#c98f68" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Forward arm carrying the football -->
+                <path d="M7 -1 Q13 -5 16 -10 L21 -12" fill="none" stroke="#c98f68" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Head and hair -->
+                <circle cx="0" cy="-16" r="7.5" fill="#c98f68" />
+                <path d="M-7 -18 Q-5 -25 2 -24 Q9 -22 7 -16 Q1 -19 -7 -18Z" fill="#202020" />
+                <!-- Jersey, waist and shorts form one continuous body -->
+                <path d="M-7 -7 Q0 -10 7 -7 L9 11 Q7 16 5 18 L-5 18 Q-8 15 -9 11Z" fill="#ff5425" />
+                <path d="M-6 1H6" stroke="#fff" stroke-opacity=".9" stroke-width="2" />
+                <path d="M-6 16 Q0 14 6 16 L7 22 Q0 25 -7 22Z" fill="#202a35" />
+                <!-- Legs emerge directly from the shorts; knees and shoes stay connected -->
+                <path d="M-4 21 Q-8 26 -14 29 L-18 35" fill="none" stroke="#c98f68" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 21 Q10 24 12 29 L10 35" fill="none" stroke="#c98f68" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M-18 35 Q-21 37 -25 36" fill="none" stroke="#f4f5ed" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M10 35 Q13 37 17 36" fill="none" stroke="#f4f5ed" stroke-width="5.5" stroke-linecap="round" />
+                <!-- Football held close to the shoulder -->
+                <g transform="translate(23 -14) rotate(28)">
                   <ellipse cx="0" cy="0" rx="6" ry="9" fill="#8b4b27" />
                   <path d="M-3.5 0H3.5 M0 -4V4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" />
                 </g>
-                <path d="M-9 8L-15 12L-18 8" fill="none" stroke="#ff5425" stroke-width="2.5" stroke-linecap="round" />
+                <!-- Flag belt -->
+                <path d="M-7 17 L-12 23" fill="none" stroke="#ff7048" stroke-width="3" stroke-linecap="round" />
               </g>
             </g>
           </svg>
