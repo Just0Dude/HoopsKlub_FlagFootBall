@@ -37,8 +37,8 @@
 .location-card.hk-scroll-reveal,
 .coach-card.hk-scroll-reveal {
   transition:
-    opacity 3s cubic-bezier(0.4, 0, 0.2, 1) var(--hk-reveal-delay, 0ms),
-    translate 3s cubic-bezier(0.4, 0, 0.2, 1) var(--hk-reveal-delay, 0ms);
+    opacity 3.6s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms),
+    translate 3.6s cubic-bezier(0.22, 1, 0.36, 1) var(--hk-reveal-delay, 0ms);
 }
 
 /* Keep the Coaches carousel's active/inactive opacity treatment intact. */
@@ -74,7 +74,7 @@
   .program-card.hk-scroll-reveal,
   .location-card.hk-scroll-reveal,
   .coach-card.hk-scroll-reveal {
-    transition-duration: 2.6s;
+    transition-duration: 3.1s;
   }
 }
 
