@@ -1,109 +1,8 @@
 ---
 import "./Coaches.css";
+import { getCoaches } from "../../lib/cms/coaches";
 
-interface WordPressCoach {
-  id: number;
-  slug: string;
-  date: string;
-  jetpack_featured_media_url?: string;
-  title?: {
-    rendered?: string;
-  };
-  excerpt?: {
-    rendered?: string;
-  };
-  acf?: {
-    role?: string;
-  };
-  meta?: {
-    coach_role?: string;
-  };
-  _embedded?: {
-    "wp:featuredmedia"?: Array<{
-      source_url?: string;
-      alt_text?: string;
-    }>;
-  };
-}
-
-interface Coach {
-  id: number;
-  name: string;
-  role: string;
-  description: string;
-  image?: string;
-  imageAlt: string;
-}
-
-const apiUrl = "https://public-api.wordpress.com/wp/v2/sites/259596257/posts";
-
-function cleanText(value = ""): string {
-  return value
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#8217;|&#x2019;/g, "’")
-    .replace(/&#8216;|&#x2018;/g, "‘")
-    .replace(/&#8220;|&#x201C;/g, "“")
-    .replace(/&#8221;|&#x201D;/g, "”")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#038;/g, "&")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-let coaches: Coach[] = [];
-let cmsAvailable = false;
-
-if (apiUrl) {
-  try {
-    const endpoint = new URL(apiUrl);
-
-    endpoint.searchParams.set("_embed", "1");
-    endpoint.searchParams.set("per_page", "100");
-    endpoint.searchParams.set("categories", "34134");
-    endpoint.searchParams.set("orderby", "date");
-    endpoint.searchParams.set("order", "asc");
-
-    const response = await fetch(endpoint.toString(), {
-      headers: {
-        Accept: "application/json",
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(`WordPress returned ${response.status}`);
-    }
-
-    const wordpressCoaches: WordPressCoach[] = await response.json();
-
-    coaches = wordpressCoaches.map((coach) => {
-      const featuredImage = coach._embedded?.["wp:featuredmedia"]?.[0];
-
-      return {
-        id: coach.id,
-        name: cleanText(coach.title?.rendered || "Coach"),
-        role:
-          cleanText(coach.acf?.role || coach.meta?.coach_role || "") ||
-          "HOOPSKLUB COACH",
-        description: cleanText(coach.excerpt?.rendered || ""),
-        image: featuredImage?.source_url || coach.jetpack_featured_media_url,
-        imageAlt:
-          cleanText(featuredImage?.alt_text || "") ||
-          `Portrait of ${cleanText(
-            coach.title?.rendered || "HoopsKlub coach",
-          )}`,
-      };
-    });
-
-    cmsAvailable = true;
-  } catch (error) {
-    console.error(
-      "Unable to retrieve HoopsKlub coaches from WordPress:",
-      error,
-    );
-  }
-}
+const { coaches, cmsAvailable } = await getCoaches();
 ---
 
 <section class="coaches section" id="coaches">
@@ -117,7 +16,6 @@ if (apiUrl) {
         <br />
         THE GAME.
       </h2>
-
     </header>
 
     <!-- COACH CAROUSEL OR EMPTY STATE -->
@@ -181,7 +79,6 @@ if (apiUrl) {
                 <!-- COACH INFORMATION -->
                 <div class="coach-card__content">
                   <span class="coach-card__role">{coach.role}</span>
-
                   <h3 class="coach-card__name">{coach.name}</h3>
 
                   {coach.description && (
@@ -205,23 +102,15 @@ if (apiUrl) {
     ) : (
       <div class="coaches__empty">
         <span class="coaches__empty-label">COACH PROFILES</span>
-
         <h3>MEET THE SQUAD.</h3>
-
         <p>
-          Coach profiles will appear here once they're published in WordPress.
+          Coach profiles will appear here once they're published in the connected CMS.
         </p>
 
-        {!apiUrl && (
+        {!cmsAvailable && (
           <small>
-            WordPress connection pending: configure PUBLIC_WORDPRESS_API_URL.
-          </small>
-        )}
-
-        {apiUrl && !cmsAvailable && (
-          <small>
-            We couldn't retrieve the coach profiles. Check the WordPress API
-            connection.
+            We couldn't retrieve the coach profiles. Check the Coaches CMS
+            provider, endpoint, and connection settings.
           </small>
         )}
       </div>
