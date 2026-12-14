@@ -58,14 +58,14 @@ const reveal = (elements, direction = "bottom", options = {}) => {
   items.forEach((element) => observer.observe(element));
 }
 
-/* PROGRAMS */
+/* PROGRAMS — alternate cards fly/fade in from the left and right. */
 reveal(
   document.querySelectorAll(".program-card"),
   (_card, index) => (index % 2 === 0 ? "left" : "right"),
   {
     threshold: 0.18,
     rootMargin: "0px 0px -25% 0px",
-    stagger: 850,
+    stagger: 650,
   },
 );
 
@@ -73,7 +73,7 @@ reveal(
 reveal(document.querySelectorAll(".location-card"), "bottom", {
   threshold: 0.18,
   rootMargin: "0px 0px -25% 0px",
-  stagger: 800,
+  stagger: 600,
 });
 
 /* COACHES */
@@ -84,6 +84,6 @@ if (coachTrack) {
     root: coachTrack,
     rootMargin: "0px -20% 0px 0px",
     threshold: 0.16,
-    stagger: 700,
+    stagger: 550,
   });
 }
