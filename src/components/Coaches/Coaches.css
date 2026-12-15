@@ -8,24 +8,14 @@
   width: 100%;
   padding: 110px 24px;
   overflow: hidden;
-  background: #0e0e0e;
-  color: #fff;
-}
-
-/* Subtle gridiron markings give the section a playbook-like backdrop. */
-.coaches::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  opacity: 0.9;
+  /* Field markings are painted directly into the section background,
+     guaranteeing they stay behind every card and foreground element. */
+  background-color: #0e0e0e;
   background-image:
     radial-gradient(circle at 50% 58%, transparent 0 145px, rgba(255, 255, 255, 0.12) 146px 148px, transparent 149px),
     radial-gradient(circle at 50% 58%, transparent 0 265px, rgba(255, 255, 255, 0.075) 266px 268px, transparent 269px),
     repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(255, 255, 255, 0.085) calc(10% - 1px) 10%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  color: #fff;
 }
 
 .coaches__container {
