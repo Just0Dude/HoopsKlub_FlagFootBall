@@ -8,13 +8,7 @@
   width: 100%;
   padding: 110px 24px;
   overflow: hidden;
-  /* Field markings are painted directly into the section background,
-     guaranteeing they stay behind every card and foreground element. */
   background-color: #0e0e0e;
-  background-image:
-    radial-gradient(circle at 50% 58%, transparent 0 145px, rgba(255, 255, 255, 0.12) 146px 148px, transparent 149px),
-    radial-gradient(circle at 50% 58%, transparent 0 265px, rgba(255, 255, 255, 0.075) 266px 268px, transparent 269px),
-    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(255, 255, 255, 0.085) calc(10% - 1px) 10%);
   color: #fff;
 }
 
@@ -229,14 +223,17 @@
   border: 1px solid #292929;
   border-radius: 22px;
 
-  background: linear-gradient(145deg, #151515, #101010 62%);
+  background-color: #111;
+  background-image: url("/assets/football-line-art.svg"), linear-gradient(145deg, #151515, #101010 62%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center 48%, center;
+  background-size: min(94%, 390px) auto, cover;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
   scroll-snap-align: start;
 
   /* Keep the card surface opaque; inactive styling is handled by an overlay. */
   opacity: 1;
   filter: none;
-  background-color: #111;
 
   transform: scale(0.975);
   transform-origin: center bottom;
@@ -297,7 +294,7 @@
   pointer-events: none;
   background:
     linear-gradient(to top, rgba(8, 8, 8, 0.42), transparent 38%),
-    repeating-linear-gradient(90deg, transparent 0 47px, rgba(255, 255, 255, 0.035) 48px 49px, transparent 50px 96px);
+    linear-gradient(to top, rgba(8, 8, 8, 0.42), transparent 38%);
   opacity: 0.72;
 }
 
