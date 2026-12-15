@@ -191,9 +191,9 @@
 .who-we-are__football-trail {
   fill: none;
   stroke: #929292;
-  stroke-width: 2.5;
+  stroke-width: 5;
   stroke-linecap: round;
-  stroke-dasharray: 3 9;
+  stroke-dasharray: 12 10;
   opacity: 1;
 }
 .who-we-are__football {
