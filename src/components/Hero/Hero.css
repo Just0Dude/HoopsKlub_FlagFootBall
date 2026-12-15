@@ -31,23 +31,6 @@
   object-fit: cover;
 }
 
-/* Orange glow sits above the dark overlay, but below the hero content. */
-.hero--home::after {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse at 76% 66%,
-      rgba(255, 84, 37, 0.24) 0%,
-      rgba(255, 84, 37, 0.13) 24%,
-      rgba(255, 84, 37, 0.045) 46%,
-      transparent 68%
-    );
-}
-
 .hero__overlay {
   position: absolute;
   inset: 0;
@@ -175,6 +158,11 @@
 .hero--home {
   display: flex;
   align-items: flex-end;
+
+  /* Soft orange aura radiates outward from the hero's outer border. */
+  box-shadow:
+    0 0 16px 2px rgba(255, 84, 37, 0.2),
+    0 0 38px 7px rgba(255, 84, 37, 0.11);
 
   min-height: 560px;
   height: calc(100svh - var(--navbar-height, 72px) - 24px);
