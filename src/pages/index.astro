@@ -119,18 +119,17 @@ import "../styles/index.css";
         // The trail is layered under the text in CSS, so it stays visible
         // through the section while the text itself renders cleanly above it.
 
-        // The word "and" is the fixed waypoint. The starting point sits
-        // on the right edge, 450px above the target.
+        // Keep the starting point fixed while raising the flight path.
         const targetX = targetRect.left + targetRect.width / 2 - sectionRect.left;
         const targetY = targetRect.top + targetRect.height / 2 - sectionRect.top;
         const startX = sectionWidth + 28;
         const startY = Math.max(18, Math.min(sectionHeight - 18, targetY - 450));
+        const trajectoryY = targetY - 80;
 
-        // Calculate one straight trajectory through the target and beyond
-        // the opposite edge. Its angle adapts to the section's dimensions.
-        const slope = (targetY - startY) / (startX - targetX);
+        // Calculate a higher straight trajectory without moving its start.
+        const slope = (trajectoryY - startY) / (startX - targetX);
         const endX = -72;
-        const endY = targetY + (targetX - endX) * slope;
+        const endY = trajectoryY + (targetX - endX) * slope;
 
         // The football travels from the section's right edge to its far edge
         // as the section scrolls through the viewport.
