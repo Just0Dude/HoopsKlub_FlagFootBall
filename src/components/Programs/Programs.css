@@ -174,7 +174,8 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 20px 42px rgba(0, 0, 0, 0.3),
     0 0 28px rgba(255, 84, 37, 0.07);
-  transform: translateY(-6px);
+  /* Keep the card's hit area stationary so hover cannot flicker near its edges. */
+  transform: none;
 }
 
 .program-card:hover::before {
