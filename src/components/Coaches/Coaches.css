@@ -224,10 +224,9 @@
   border-radius: 22px;
 
   background-color: #111;
-  background-image: url("/assets/football-line-art.svg"), linear-gradient(145deg, #151515, #101010 62%);
-  background-repeat: no-repeat, no-repeat;
-  background-position: center 48%, center;
-  background-size: min(94%, 390px) auto, cover;
+  background-image: linear-gradient(145deg, #151515, #101010 62%);
+  background-repeat: no-repeat;
+  background-size: cover;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
   scroll-snap-align: start;
 
@@ -361,6 +360,7 @@
 ========================================= */
 
 .coach-card__content {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -368,6 +368,12 @@
 
   min-height: 205px;
   padding: 25px 24px 29px;
+
+  /* Keep the football artwork below the portrait, tucked beyond the card's right edge. */
+  background-image: url("/assets/football-line-art.svg");
+  background-repeat: no-repeat;
+  background-position: right -76px bottom -48px;
+  background-size: 250px auto;
 }
 
 .coach-card__role {
@@ -555,6 +561,8 @@
   .coach-card__content {
     min-height: 190px;
     padding: 23px 20px 26px;
+    background-position: right -82px bottom -48px;
+    background-size: 225px auto;
   }
 
   .coach-card__name {
