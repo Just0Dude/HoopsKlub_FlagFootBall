@@ -217,7 +217,9 @@
    COACH CARD
 ========================================= */
 
-.coach-card {
+ .coach-card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex: 0 0 clamp(300px, 32%, 370px);
   flex-direction: column;
@@ -231,7 +233,7 @@
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
   scroll-snap-align: start;
 
-  /* The card shell stays fully opaque in both states. Only its contents dim. */
+  /* Keep the card surface opaque; inactive styling is handled by an overlay. */
   opacity: 1;
   filter: none;
   background-color: #111;
@@ -258,15 +260,21 @@
 }
 
 
-/* Dim the portrait and copy, never the opaque card surface itself. */
-.coach-card__image,
-.coach-card__content {
-  transition: filter 0.55s ease;
+/* A card-level overlay dims the complete card without revealing the section behind it. */
+.coach-card::after {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.42);
+  content: "";
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
 }
 
-.coach-card:not(.is-active) .coach-card__image,
-.coach-card:not(.is-active) .coach-card__content {
-  filter: brightness(0.58);
+.coach-card.is-active::after {
+  opacity: 0;
 }
 
 /* =========================================
