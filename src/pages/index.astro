@@ -71,10 +71,8 @@ import "../styles/index.css";
         <svg class="who-we-are__football-flight" aria-hidden="true" focusable="false">
           <path class="who-we-are__football-trail" />
           <g class="who-we-are__football">
-            <g class="who-we-are__football-roll">
-              <path d="M-17 0 C-12-9 12-9 17 0 C12 9-12 9-17 0Z" fill="#9b542d" stroke="#f4e6d8" stroke-width="1.2" />
-              <path d="M-10 0H10 M-3-4V4 M3-4V4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" />
-            </g>
+            <!-- Replace /images/football.svg with your own image, keeping this path or updating href. -->
+            <image href="/images/football.svg" x="-24" y="-15" width="48" height="30" preserveAspectRatio="xMidYMid meet" />
           </g>
         </svg>
       </div>
@@ -101,62 +99,55 @@ import "../styles/index.css";
   const footballFlight = whoSection?.querySelector<SVGSVGElement>(".who-we-are__football-flight");
   const footballTrail = footballFlight?.querySelector<SVGPathElement>(".who-we-are__football-trail");
   const football = footballFlight?.querySelector<SVGGElement>(".who-we-are__football");
-  const footballRoll = footballFlight?.querySelector<SVGGElement>(".who-we-are__football-roll");
   const reduceFootballMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (whoSection && footballTarget && footballFlight && footballTrail && football && footballRoll && !reduceFootballMotion) {
+  if (whoSection && footballTarget && footballFlight && footballTrail && football && !reduceFootballMotion) {
     let flightFrame = 0;
 
     const updateFootballFlight = () => {
       cancelAnimationFrame(flightFrame);
       flightFrame = requestAnimationFrame(() => {
-        const targetRect = footballTarget.getBoundingClientRect();
         const sectionRect = whoSection.getBoundingClientRect();
-        const viewportWidth = window.innerWidth;
+        const targetRect = footballTarget.getBoundingClientRect();
+        const sectionWidth = whoSection.clientWidth;
+        const sectionHeight = whoSection.clientHeight;
         const viewportHeight = window.innerHeight;
         const isInSection = sectionRect.bottom > 0 && sectionRect.top < viewportHeight;
 
-        footballFlight.setAttribute("viewBox", `0 0 ${viewportWidth} ${viewportHeight}`);
+        footballFlight.setAttribute("viewBox", `0 0 ${sectionWidth} ${sectionHeight}`);
 
-        // The line passes directly through the "and" in "both on and off the field."
-        // It enters from the upper/right edge and continues down-left beyond the opposite edge.
-        const targetX = targetRect.left + targetRect.width / 2;
-        const targetY = targetRect.top + targetRect.height / 2;
-        const angle = (35 * Math.PI) / 180;
-        const dx = Math.cos(angle);
-        const dy = Math.sin(angle);
+        // The word "and" is the fixed waypoint. The starting point sits
+        // on the right edge, approximately 150px below the previous entry point.
+        const targetX = targetRect.left + targetRect.width / 2 - sectionRect.left;
+        const targetY = targetRect.top + targetRect.height / 2 - sectionRect.top;
+        const startX = sectionWidth + 28;
+        const startY = Math.max(18, Math.min(sectionHeight - 18, targetY - 150));
 
-        // Find where the backwards ray reaches the viewport edge.
-        const distanceToTop = targetY / dy;
-        const distanceToRight = (viewportWidth - targetX) / dx;
-        const startDistance = Math.min(distanceToTop, distanceToRight);
-        const startX = targetX + dx * startDistance;
-        const startY = targetY - dy * startDistance;
+        // Calculate one straight trajectory through the target and beyond
+        // the opposite edge. Its angle adapts to the section's dimensions.
+        const slope = (targetY - startY) / (startX - targetX);
+        const endX = -72;
+        const endY = targetY + (targetX - endX) * slope;
 
-        // Extend the far end beyond the viewport so the football fully exits.
-        const distanceToLeft = targetX / dx;
-        const distanceToBottom = (viewportHeight - targetY) / dy;
-        const edgeDistance = Math.min(distanceToLeft, distanceToBottom);
-        const endDistance = edgeDistance + 72;
-        const endX = targetX - dx * endDistance;
-        const endY = targetY + dy * endDistance;
-
-        // Scroll moves the ball along the complete edge-to-edge trajectory.
-        const pathLength = startDistance + endDistance;
-        const launchLine = viewportHeight * 0.35;
-        const progress = Math.max(0, Math.min(1, (launchLine - sectionRect.top) / pathLength));
+        // The football travels from the section's right edge to its far edge
+        // as the section scrolls through the viewport.
+        const progress = Math.max(
+          0,
+          Math.min(1, (viewportHeight - sectionRect.top) / (sectionHeight + viewportHeight)),
+        );
         const ballX = startX + (endX - startX) * progress;
         const ballY = startY + (endY - startY) * progress;
 
-        // Keep the full trail behind the ball, including after it exits the viewport.
         footballFlight.style.opacity = isInSection ? "1" : "0";
         football.setAttribute("transform", `translate(${ballX} ${ballY})`);
-        footballTrail.setAttribute("d", `M ${startX} ${startY} L ${ballX} ${ballY}`);
-        footballTrail.style.opacity = progress > 0 ? "0.9" : "0";
 
-        // Roll around the X axis as it travels.
-        const sidewaysSpin = progress * 1440;
-        footballRoll.style.transform = `perspective(180px) rotateX(${sidewaysSpin}deg) scale(2.25)`;
+        // Keep the trail anchored to the section edge and let it remain
+        // fully drawn after the football has travelled beyond the far edge.
+        footballTrail.setAttribute(
+          "d",
+          progress > 0 ? `M ${startX} ${startY} L ${ballX} ${ballY}` : "",
+        );
+        footballTrail.style.opacity = progress > 0 ? "1" : "0";
       });
     };
 
