@@ -272,28 +272,66 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 22px;
   color: #fff;
+  position: fixed;
+  isolation: isolate;
   background:
     radial-gradient(
       ellipse at 92% 8%,
-      rgba(255, 84, 37, 0.075) 0%,
-      transparent 38%
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 47px,
-      rgba(255, 255, 255, 0.035) 48px,
-      transparent 49px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0,
-      transparent 95px,
-      rgba(255, 255, 255, 0.018) 96px,
-      transparent 97px
+      rgba(255, 84, 37, 0.11) 0%,
+      transparent 42%
     ),
     #111;
   box-shadow: 0 25px 100px rgba(0, 0, 0, 0.65);
+}
+
+.program-dialog::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background:
+    /* Paired hash marks between the yard lines. */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 29px,
+      rgba(255, 255, 255, 0.16) 30px,
+      rgba(255, 255, 255, 0.16) 33px,
+      transparent 34px,
+      transparent 68px
+    ) 31% 0 / 7px 68px repeat-y,
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 29px,
+      rgba(255, 255, 255, 0.16) 30px,
+      rgba(255, 255, 255, 0.16) 33px,
+      transparent 34px,
+      transparent 68px
+    ) 69% 0 / 7px 68px repeat-y,
+    /* Full-width yard lines, with a stronger sideline at each edge. */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 66px,
+      rgba(255, 255, 255, 0.095) 67px,
+      rgba(255, 255, 255, 0.095) 69px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.12),
+      transparent 3%,
+      transparent 97%,
+      rgba(255, 255, 255, 0.12)
+    );
+  opacity: 0.9;
+}
+
+.program-dialog__content {
+  position: relative;
+  z-index: 1;
 }
 
 .program-dialog::backdrop {
