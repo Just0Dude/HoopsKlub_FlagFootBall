@@ -103,11 +103,6 @@
   border-radius: 22px;
   background:
     radial-gradient(
-      ellipse at 88% 92%,
-      rgba(255, 84, 37, 0.09) 0%,
-      transparent 43%
-    ),
-    radial-gradient(
       circle at 92% 10%,
       rgba(255, 84, 37, 0.15),
       transparent 34%
@@ -169,11 +164,6 @@
 .program-card:hover {
   border-color: rgba(255, 84, 37, 0.62);
   background:
-    radial-gradient(
-      ellipse at 88% 92%,
-      rgba(255, 84, 37, 0.14) 0%,
-      transparent 46%
-    ),
     radial-gradient(
       circle at 92% 10%,
       rgba(255, 84, 37, 0.22),
@@ -364,6 +354,11 @@
   position: fixed;
   isolation: isolate;
   background:
+    radial-gradient(
+      ellipse at 88% 100%,
+      rgba(255, 84, 37, 0.14) 0%,
+      transparent 46%
+    ),
     radial-gradient(
       ellipse at 92% 8%,
       rgba(255, 84, 37, 0.11) 0%,
