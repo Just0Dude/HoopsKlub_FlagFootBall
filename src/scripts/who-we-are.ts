@@ -54,7 +54,7 @@ const whoSection = document.querySelector<HTMLElement>(".who-we-are");
         footballFlight.style.opacity = isInSection && progress > 0 ? "1" : "0";
         // Rotate the ball to match the dashed trajectory at every responsive angle.
         // The SVG image is centered on the group origin, so rotation keeps it on-path.
-        const trajectoryAngle = Math.atan2(endY - startY, endX - startX) * (180 / Math.PI) + 38;
+        const trajectoryAngle = Math.atan2(endY - startY, endX - startX) * (180 / Math.PI) + 41;
         football.setAttribute(
           "transform",
           `translate(${ballX} ${ballY}) rotate(${trajectoryAngle})`,
