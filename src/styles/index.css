@@ -226,16 +226,22 @@
 
 .testimonials__decoration-quote {
   position: absolute;
-  top: 17%;
-  right: clamp(28px, 11vw, 180px);
-  color: rgba(255, 84, 37, 0.055);
+  top: 8%;
+  right: clamp(24px, 8vw, 140px);
+  color: rgba(255, 84, 37, 0.16);
   font-family: Georgia, serif;
-  font-size: clamp(18rem, 34vw, 34rem);
+  font-size: clamp(22rem, 40vw, 40rem);
   font-weight: 700;
   line-height: 0.8;
   opacity: 0;
-  text-shadow: 0 0 65px rgba(255, 84, 37, 0.08);
+  text-shadow: 0 0 85px rgba(255, 84, 37, 0.16);
   transform: translateY(28px) scale(0.94);
+}
+
+/* Keep the section content above the decorative layer. */
+.testimonials > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .testimonials__decoration-line {
