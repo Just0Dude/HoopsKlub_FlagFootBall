@@ -69,7 +69,14 @@ import "../styles/index.css";
 
         <!-- Scroll-linked football flight -->
         <svg class="who-we-are__football-flight" aria-hidden="true" focusable="false">
-          <path class="who-we-are__football-trail" />
+          <defs>
+            <mask id="who-we-are-trail-mask" maskUnits="userSpaceOnUse">
+              <rect class="who-we-are__trail-mask-base" fill="white" />
+              <rect class="who-we-are__trail-mask-intro" fill="black" />
+              <rect class="who-we-are__trail-mask-stats" fill="black" />
+            </mask>
+          </defs>
+          <path class="who-we-are__football-trail" mask="url(#who-we-are-trail-mask)" />
           <g class="who-we-are__football">
             <!-- Replace /images/football.svg with your own image, keeping this path or updating href. -->
             <image href="/images/football.svg" x="-24" y="-15" width="48" height="30" preserveAspectRatio="xMidYMid meet" />
@@ -98,10 +105,13 @@ import "../styles/index.css";
   const footballTarget = whoSection?.querySelector<HTMLElement>(".who-we-are__football-target");
   const footballFlight = whoSection?.querySelector<SVGSVGElement>(".who-we-are__football-flight");
   const footballTrail = footballFlight?.querySelector<SVGPathElement>(".who-we-are__football-trail");
+  const trailMaskBase = footballFlight?.querySelector<SVGRectElement>(".who-we-are__trail-mask-base");
+  const trailMaskIntro = footballFlight?.querySelector<SVGRectElement>(".who-we-are__trail-mask-intro");
+  const trailMaskStats = footballFlight?.querySelector<SVGRectElement>(".who-we-are__trail-mask-stats");
   const football = footballFlight?.querySelector<SVGGElement>(".who-we-are__football");
   const reduceFootballMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (whoSection && footballTarget && footballFlight && footballTrail && football && !reduceFootballMotion) {
+  if (whoSection && footballTarget && footballFlight && footballTrail && trailMaskBase && trailMaskIntro && trailMaskStats && football && !reduceFootballMotion) {
     let flightFrame = 0;
 
     const updateFootballFlight = () => {
@@ -115,6 +125,24 @@ import "../styles/index.css";
         const isInSection = sectionRect.bottom > 0 && sectionRect.top < viewportHeight;
 
         footballFlight.setAttribute("viewBox", `0 0 ${sectionWidth} ${sectionHeight}`);
+
+        // Mask the trail behind the intro and stats so no dashes cross text.
+        trailMaskBase.setAttribute("x", "0");
+        trailMaskBase.setAttribute("y", "0");
+        trailMaskBase.setAttribute("width", String(sectionWidth));
+        trailMaskBase.setAttribute("height", String(sectionHeight));
+        const updateTrailMask = (element: HTMLElement, maskRect: SVGRectElement) => {
+          const rect = element.getBoundingClientRect();
+          const padding = 14;
+          maskRect.setAttribute("x", String(rect.left - sectionRect.left - padding));
+          maskRect.setAttribute("y", String(rect.top - sectionRect.top - padding));
+          maskRect.setAttribute("width", String(rect.width + padding * 2));
+          maskRect.setAttribute("height", String(rect.height + padding * 2));
+        };
+        const intro = whoSection.querySelector<HTMLElement>(".who-we-are__intro");
+        const stats = whoSection.querySelector<HTMLElement>(".who-we-are__stats");
+        if (intro) updateTrailMask(intro, trailMaskIntro);
+        if (stats) updateTrailMask(stats, trailMaskStats);
 
         // The word "and" is the fixed waypoint. The starting point sits
         // on the right edge, 450px above the target.
