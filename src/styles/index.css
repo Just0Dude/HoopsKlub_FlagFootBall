@@ -211,6 +211,127 @@
 ========================================= */
 
 .testimonials {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.testimonials__decoration {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.testimonials__decoration-quote {
+  position: absolute;
+  top: 17%;
+  right: clamp(28px, 11vw, 180px);
+  color: rgba(255, 84, 37, 0.055);
+  font-family: Georgia, serif;
+  font-size: clamp(18rem, 34vw, 34rem);
+  font-weight: 700;
+  line-height: 0.8;
+  opacity: 0;
+  text-shadow: 0 0 65px rgba(255, 84, 37, 0.08);
+  transform: translateY(28px) scale(0.94);
+}
+
+.testimonials__decoration-line {
+  position: absolute;
+  left: 8%;
+  bottom: 12%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 84, 37, 0),
+    rgba(255, 84, 37, 0.58) 18%,
+    rgba(255, 84, 37, 0.2) 78%,
+    rgba(255, 84, 37, 0)
+  );
+  box-shadow: 0 0 18px rgba(255, 84, 37, 0.18);
+  opacity: 0;
+}
+
+.testimonials__decoration-line::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 72px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ff7048;
+  box-shadow: 0 0 12px 2px rgba(255, 84, 37, 0.45);
+  content: "";
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.testimonials.is-visible .testimonials__decoration-quote {
+  animation:
+    testimonials-quote-enter 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both,
+    testimonials-quote-drift 8s ease-in-out 1.3s infinite;
+}
+
+.testimonials.is-visible .testimonials__decoration-line {
+  animation: testimonials-line-draw 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 380ms both;
+}
+
+.testimonials.is-visible .testimonials__decoration-line::after {
+  animation: testimonials-line-glide 4.2s ease-in-out 1.9s infinite;
+}
+
+@keyframes testimonials-quote-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes testimonials-quote-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+@keyframes testimonials-line-draw {
+  to {
+    width: 84%;
+    opacity: 1;
+  }
+}
+
+@keyframes testimonials-line-glide {
+  0%, 12% {
+    left: 0;
+    opacity: 0;
+  }
+  22% { opacity: 1; }
+  78% { opacity: 1; }
+  90%, 100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials__decoration-quote {
+    opacity: 0.75;
+    transform: none;
+  }
+
+  .testimonials__decoration-line {
+    width: 84%;
+    opacity: 1;
+  }
+
+  .testimonials__decoration-line::after {
+    display: none;
+  }
+}
+
+.testimonials {
   width: 100%;
   padding: 110px 24px;
 
