@@ -386,6 +386,12 @@
    03. TESTIMONIAL CARDS
 ========================================= */
 
+@property --testimonial-card-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .testimonials__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -423,7 +429,7 @@
   padding: 1px;
   border-radius: inherit;
   background: conic-gradient(
-    from 0deg,
+    from var(--testimonial-card-angle),
     transparent 0deg 245deg,
     rgba(255, 84, 37, 0.08) 275deg,
     rgba(255, 112, 72, 0.72) 302deg,
@@ -461,7 +467,7 @@
 
 @keyframes testimonial-card-light-orbit {
   to {
-    transform: rotate(360deg);
+    --testimonial-card-angle: 360deg;
   }
 }
 
