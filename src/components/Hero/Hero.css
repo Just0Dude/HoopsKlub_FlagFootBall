@@ -31,6 +31,22 @@
   object-fit: cover;
 }
 
+/* A restrained orange wash adds depth behind the homepage hero image. */
+.hero--home .hero__background::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 78% 78%,
+      rgba(255, 84, 37, 0.2) 0%,
+      rgba(255, 84, 37, 0.09) 28%,
+      transparent 62%
+    );
+  mix-blend-mode: screen;
+}
+
 .hero__overlay {
   position: absolute;
   inset: 0;
