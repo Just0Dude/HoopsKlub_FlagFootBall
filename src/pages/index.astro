@@ -117,11 +117,11 @@ import "../styles/index.css";
         footballFlight.setAttribute("viewBox", `0 0 ${sectionWidth} ${sectionHeight}`);
 
         // The word "and" is the fixed waypoint. The starting point sits
-        // on the right edge, 370px above the target.
+        // on the right edge, 450px above the target.
         const targetX = targetRect.left + targetRect.width / 2 - sectionRect.left;
         const targetY = targetRect.top + targetRect.height / 2 - sectionRect.top;
         const startX = sectionWidth + 28;
-        const startY = Math.max(18, Math.min(sectionHeight - 18, targetY - 370));
+        const startY = Math.max(18, Math.min(sectionHeight - 18, targetY - 450));
 
         // Calculate one straight trajectory through the target and beyond
         // the opposite edge. Its angle adapts to the section's dimensions.
