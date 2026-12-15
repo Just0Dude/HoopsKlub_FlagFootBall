@@ -477,6 +477,11 @@
   z-index: 1;
 }
 
+.testimonial-card > .testimonial-card__artwork {
+  position: absolute;
+  z-index: 0;
+}
+
 .testimonial-card:hover {
   border-color: rgba(255, 84, 37, 0.4);
   box-shadow:
