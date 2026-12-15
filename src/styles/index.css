@@ -287,13 +287,6 @@
     testimonials-quote-drift 8s ease-in-out 1.3s infinite;
 }
 
-.testimonials.is-visible .testimonials__decoration-line {
-  animation: testimonials-line-draw 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 380ms both;
-}
-
-.testimonials.is-visible .testimonials__decoration-line::after {
-  animation: testimonials-line-glide 4.2s ease-in-out 1.9s infinite;
-}
 
 @keyframes testimonials-quote-enter {
   to {
@@ -307,25 +300,6 @@
   50% { translate: 0 -12px; }
 }
 
-@keyframes testimonials-line-draw {
-  to {
-    width: 84%;
-    opacity: 1;
-  }
-}
-
-@keyframes testimonials-line-glide {
-  0%, 12% {
-    left: 0;
-    opacity: 0;
-  }
-  22% { opacity: 1; }
-  78% { opacity: 1; }
-  90%, 100% {
-    left: 100%;
-    opacity: 0;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .testimonials__decoration-quote {
@@ -333,14 +307,6 @@
     transform: none;
   }
 
-  .testimonials__decoration-line {
-    width: 84%;
-    opacity: 1;
-  }
-
-  .testimonials__decoration-line::after {
-    display: none;
-  }
 }
 
 .testimonials {
@@ -428,6 +394,9 @@
 }
 
 .testimonial-card {
+  position: relative;
+  isolation: isolate;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -442,12 +411,71 @@
 
   transition:
     border-color 0.25s ease,
-    transform 0.25s ease;
+    transform 0.25s ease,
+    box-shadow 0.45s ease;
+}
+
+/* A small orange highlight travels around each card's perimeter. */
+.testimonial-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 245deg,
+    rgba(255, 84, 37, 0.08) 275deg,
+    rgba(255, 112, 72, 0.72) 302deg,
+    rgba(255, 84, 37, 0.2) 320deg,
+    transparent 345deg 360deg
+  );
+  content: "";
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.45s ease;
+  animation: testimonial-card-light-orbit 8s linear infinite;
+}
+
+.testimonial-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .testimonial-card:hover {
-  border-color: rgba(255, 84, 37, 0.55);
+  border-color: rgba(255, 84, 37, 0.4);
+  box-shadow:
+    0 0 18px rgba(255, 84, 37, 0.07),
+    0 0 38px rgba(255, 84, 37, 0.035);
   transform: translateY(-4px);
+}
+
+.testimonials.is-visible .testimonial-card::before {
+  opacity: 0.78;
+}
+
+@keyframes testimonial-card-light-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card::before {
+    animation: none;
+    opacity: 0.28;
+  }
+
+  .testimonial-card,
+  .testimonial-card:hover {
+    transition: none;
+    transform: none;
+  }
 }
 
 .testimonial-card__rating {
