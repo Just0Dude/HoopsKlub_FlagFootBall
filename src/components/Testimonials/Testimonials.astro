@@ -28,8 +28,12 @@ const { testimonials, cmsAvailable } = await getTestimonials();
 
     {testimonials.length > 0 ? (
       <div class="testimonials__grid">
-        {testimonials.map((testimonial) => (
-          <article class="testimonial-card" data-testimonial-id={testimonial.id}>
+        {testimonials.map((testimonial, index) => (
+          <article
+            class="testimonial-card"
+            data-testimonial-id={testimonial.id}
+            style={`--testimonial-card-index: ${index};`}
+          >
             <div
               class="testimonial-card__rating"
               aria-label={`${testimonial.rating} out of 5 stars`}
