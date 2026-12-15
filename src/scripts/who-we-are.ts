@@ -52,7 +52,13 @@ const whoSection = document.querySelector<HTMLElement>(".who-we-are");
         const ballY = startY + (endY - startY) * progress;
 
         footballFlight.style.opacity = isInSection && progress > 0 ? "1" : "0";
-        football.setAttribute("transform", `translate(${ballX} ${ballY})`);
+        // Rotate the ball to match the dashed trajectory at every responsive angle.
+        // The SVG image is centered on the group origin, so rotation keeps it on-path.
+        const trajectoryAngle = Math.atan2(endY - startY, endX - startX) * (180 / Math.PI);
+        football.setAttribute(
+          "transform",
+          `translate(${ballX} ${ballY}) rotate(${trajectoryAngle})`,
+        );
 
         // Keep the trail anchored to the section edge and let it remain
         // fully drawn after the football has travelled beyond the far edge.
