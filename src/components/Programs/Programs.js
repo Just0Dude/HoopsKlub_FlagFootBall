@@ -43,35 +43,54 @@ if (gameLetters.length && !prefersReducedMotion) {
   // Use uppercase alphabetic characters only—never digits or symbols.
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
+  let scrambleTimeouts = [];
+  let scrambleIntervals = [];
+  let gameObserver;
+  let gameHasPlayed = false;
+
+  const clearGameScramble = () => {
+    scrambleTimeouts.forEach(window.clearTimeout);
+    scrambleIntervals.forEach(window.clearInterval);
+    scrambleTimeouts = [];
+    scrambleIntervals = [];
+  };
+
   const startGameScramble = () => {
+    if (gameHasPlayed) return;
+    gameHasPlayed = true;
+
     gameLetters.forEach((letter, index) => {
       const startDelay = index * 70;
       const scrambleDuration = 360;
       const scrambleSpeed = 45;
 
-      window.setTimeout(() => {
+      const startTimeout = window.setTimeout(() => {
         const scramble = window.setInterval(() => {
           letter.textContent =
             alphabet[Math.floor(Math.random() * alphabet.length)];
         }, scrambleSpeed);
+        scrambleIntervals.push(scramble);
 
-        window.setTimeout(() => {
+        const finishTimeout = window.setTimeout(() => {
           window.clearInterval(scramble);
           letter.textContent = finalLetters[index];
           letter.classList.add("is-settled");
         }, scrambleDuration);
+        scrambleTimeouts.push(finishTimeout);
       }, startDelay);
+
+      scrambleTimeouts.push(startTimeout);
     });
   };
 
   const heading = gameLetters[0].closest(".programs__heading");
 
   if (heading && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
+    gameObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && entry.intersectionRatio >= 0.999) {
           startGameScramble();
-          observer.disconnect();
+          gameObserver.unobserve(heading);
         }
       },
       {
@@ -79,9 +98,23 @@ if (gameLetters.length && !prefersReducedMotion) {
       },
     );
 
-    observer.observe(heading);
+    gameObserver.observe(heading);
   } else {
     // Fallback for browsers without IntersectionObserver support.
     startGameScramble();
   }
+
+  window.addEventListener("hk:reset-section-animations", () => {
+    clearGameScramble();
+    gameHasPlayed = false;
+    gameLetters.forEach((letter, index) => {
+      letter.textContent = finalLetters[index];
+      letter.classList.remove("is-settled");
+    });
+
+    if (heading && gameObserver) {
+      gameObserver.unobserve(heading);
+      requestAnimationFrame(() => gameObserver.observe(heading));
+    }
+  });
 }
