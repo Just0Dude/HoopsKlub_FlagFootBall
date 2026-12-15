@@ -227,18 +227,21 @@
 .testimonials__decoration-quote {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: 0;
+  display: block;
+  width: 100%;
   color: rgba(255, 84, 37, 0.075);
   font-family: Georgia, serif;
-  font-size: clamp(30rem, 78vw, 82rem);
+  font-size: clamp(34rem, 92vw, 105rem);
   font-weight: 700;
   line-height: 0.8;
   opacity: 0;
+  text-align: center;
   white-space: nowrap;
   text-shadow:
     0 0 55px rgba(255, 84, 37, 0.12),
     0 0 120px rgba(255, 84, 37, 0.075);
-  transform: translate(-50%, -50%) scale(0.94);
+  transform: translateY(-50%) scale(0.94);
 }
 
 /* Keep the section content above the decorative layer. */
@@ -295,7 +298,7 @@
 @keyframes testimonials-quote-enter {
   to {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translateY(-50%) scale(1);
   }
 }
 
