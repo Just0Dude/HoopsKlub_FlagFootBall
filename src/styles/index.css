@@ -226,13 +226,13 @@
 
 .testimonials__decoration-quote {
   position: absolute;
-  top: 68%;
+  top: 73%;
   left: 0;
   display: block;
   width: 100%;
   color: rgba(255, 84, 37, 0.075);
   font-family: Georgia, serif;
-  font-size: clamp(34rem, 92vw, 105rem);
+  font-size: clamp(36rem, 96vw, 110rem);
   font-weight: 700;
   line-height: 0.8;
   opacity: 0;
