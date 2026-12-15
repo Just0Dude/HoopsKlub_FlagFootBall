@@ -124,7 +124,7 @@ import "../styles/index.css";
         const targetY = targetRect.top + targetRect.height / 2 - sectionRect.top;
         const startX = sectionWidth + 28;
         const startY = Math.max(18, Math.min(sectionHeight - 18, targetY - 450));
-        const trajectoryY = targetY - 120;
+        const trajectoryY = targetY - 140;
 
         // Calculate a higher straight trajectory without moving its start.
         const slope = (trajectoryY - startY) / (startX - targetX);
