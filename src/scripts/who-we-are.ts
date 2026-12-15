@@ -1,17 +1,19 @@
 const whoSection = document.querySelector<HTMLElement>(".who-we-are");
+  const whoIntro = whoSection?.querySelector<HTMLElement>(".who-we-are__intro");
   const footballTarget = whoSection?.querySelector<HTMLElement>(".who-we-are__football-target");
   const footballFlight = whoSection?.querySelector<SVGSVGElement>(".who-we-are__football-flight");
   const footballTrail = footballFlight?.querySelector<SVGPathElement>(".who-we-are__football-trail");
   const football = footballFlight?.querySelector<SVGGElement>(".who-we-are__football");
   const reduceFootballMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (whoSection && footballTarget && footballFlight && footballTrail && football && !reduceFootballMotion) {
+  if (whoSection && whoIntro && footballTarget && footballFlight && footballTrail && football && !reduceFootballMotion) {
     let flightFrame = 0;
 
     const updateFootballFlight = () => {
       cancelAnimationFrame(flightFrame);
       flightFrame = requestAnimationFrame(() => {
         const sectionRect = whoSection.getBoundingClientRect();
+        const introRect = whoIntro.getBoundingClientRect();
         const targetRect = footballTarget.getBoundingClientRect();
         const sectionWidth = whoSection.clientWidth;
         const sectionHeight = whoSection.clientHeight;
@@ -37,14 +39,19 @@ const whoSection = document.querySelector<HTMLElement>(".who-we-are");
 
         // The football travels from the section's right edge to its far edge
         // as the section scrolls through the viewport.
+        // Begin only when the Who We Are intro enters the viewport.
+        // The starting position stays fixed; the full flight finishes as the
+        // section leaves the viewport.
+        const introOffset = introRect.top - sectionRect.top;
+        const flightDistance = sectionHeight + viewportHeight - introOffset;
         const progress = Math.max(
           0,
-          Math.min(1, (viewportHeight - sectionRect.top) / (sectionHeight + viewportHeight)),
+          Math.min(1, (viewportHeight - introRect.top) / flightDistance),
         );
         const ballX = startX + (endX - startX) * progress;
         const ballY = startY + (endY - startY) * progress;
 
-        footballFlight.style.opacity = isInSection ? "1" : "0";
+        footballFlight.style.opacity = isInSection && progress > 0 ? "1" : "0";
         football.setAttribute("transform", `translate(${ballX} ${ballY})`);
 
         // Keep the trail anchored to the section edge and let it remain
