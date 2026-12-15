@@ -10,6 +10,7 @@ const reduceMotion = window.matchMedia(
 ).matches;
 
 const supportsObserver = "IntersectionObserver" in window;
+const revealGroups = [];
 
 const reveal = (elements, direction = "bottom", options = {}) => {
   const items = Array.from(elements);
@@ -56,6 +57,7 @@ const reveal = (elements, direction = "bottom", options = {}) => {
   );
 
   items.forEach((element) => observer.observe(element));
+  revealGroups.push({ items, observer });
 }
 
 /* PROGRAMS — alternate cards fly/fade in from the left and right. */
@@ -91,3 +93,57 @@ if (coachTrack) {
     stagger: 180,
   });
 }
+
+
+/*
+ * Back-to-top: wait until the smooth scroll has actually reached the top
+ * before resetting. This prevents currently visible cards from immediately
+ * revealing again while the page is still travelling upward.
+ */
+let returningToTop = false;
+let topScrollHandler = null;
+
+document.querySelector(".hk-footer__back-to-top")?.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  if (window.scrollY <= 2) {
+    window.dispatchEvent(new CustomEvent("hk:reset-section-animations"));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    return;
+  }
+
+  if (returningToTop) return;
+  returningToTop = true;
+
+  topScrollHandler = () => {
+    if (window.scrollY > 2) return;
+
+    window.removeEventListener("scroll", topScrollHandler);
+    topScrollHandler = null;
+    returningToTop = false;
+
+    // Let the browser finish the final scroll/layout frame before observers
+    // are re-armed, so off-screen sections wait for the next downward scroll.
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new CustomEvent("hk:reset-section-animations"));
+    });
+  };
+
+  window.addEventListener("scroll", topScrollHandler, { passive: true });
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+window.addEventListener("hk:reset-section-animations", () => {
+  revealGroups.forEach(({ items, observer }) => {
+    items.forEach((element) => {
+      element.classList.remove("is-revealed");
+      observer.unobserve(element);
+    });
+
+    // Re-arm all cards. IntersectionObserver will reveal each one again
+    // only when it enters the viewport on the next downward scroll.
+    requestAnimationFrame(() => {
+      items.forEach((element) => observer.observe(element));
+    });
+  });
+});
