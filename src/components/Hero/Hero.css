@@ -31,20 +31,21 @@
   object-fit: cover;
 }
 
-/* A restrained orange wash adds depth behind the homepage hero image. */
-.hero--home .hero__background::after {
+/* Orange glow sits above the dark overlay, but below the hero content. */
+.hero--home::after {
   position: absolute;
+  z-index: 0;
   inset: 0;
   content: "";
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse at 78% 78%,
-      rgba(255, 84, 37, 0.2) 0%,
-      rgba(255, 84, 37, 0.09) 28%,
-      transparent 62%
+      ellipse at 76% 66%,
+      rgba(255, 84, 37, 0.24) 0%,
+      rgba(255, 84, 37, 0.13) 24%,
+      rgba(255, 84, 37, 0.045) 46%,
+      transparent 68%
     );
-  mix-blend-mode: screen;
 }
 
 .hero__overlay {
