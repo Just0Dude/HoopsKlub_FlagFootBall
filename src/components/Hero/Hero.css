@@ -161,8 +161,8 @@
 
   /* Soft orange aura radiates outward from the hero's outer border. */
   box-shadow:
-    0 0 16px 2px rgba(255, 84, 37, 0.2),
-    0 0 38px 7px rgba(255, 84, 37, 0.11);
+    0 0 28px 8px rgba(255, 84, 37, 0.09),
+    0 0 72px 20px rgba(255, 84, 37, 0.045);
 
   min-height: 560px;
   height: calc(100svh - var(--navbar-height, 72px) - 24px);
