@@ -137,19 +137,35 @@ const whoSection = document.querySelector<HTMLElement>(".who-we-are");
       });
     };
 
+    let statsObserver;
+
     if (reducedMotion || !("IntersectionObserver" in window)) {
       revealStats();
     } else {
-      const observer = new IntersectionObserver(
+      statsObserver = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
             revealStats();
-            observer.disconnect();
+            statsObserver.unobserve(stats);
           }
         },
         { threshold: 0.3 },
       );
 
-      observer.observe(stats);
+      statsObserver.observe(stats);
     }
+
+    window.addEventListener("hk:reset-section-animations", () => {
+      if (reducedMotion) return;
+
+      statItems.forEach((item) => {
+        item.classList.remove("is-visible");
+        const number = item.querySelector<HTMLElement>(".who-we-are__number");
+        if (number) number.textContent = "0";
+      });
+
+      // Re-observe the stats group so its count-up entrance can play again.
+      statsObserver?.unobserve(stats);
+      requestAnimationFrame(() => statsObserver?.observe(stats));
+    });
   }
