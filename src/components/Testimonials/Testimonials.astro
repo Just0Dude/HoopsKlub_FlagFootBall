@@ -34,23 +34,6 @@ const { testimonials, cmsAvailable } = await getTestimonials();
             data-testimonial-id={testimonial.id}
             style={`--testimonial-card-index: ${index};`}
           >
-            <svg
-              class="testimonial-card__artwork"
-              viewBox="0 0 360 240"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <g fill="none" stroke="#ff7048" stroke-linecap="round" stroke-linejoin="round">
-                <path class="testimonial-card__ball-outline" d="M28 177 C57 104 122 47 188 25 C220 14 250 18 275 36 C300 54 317 83 319 111 C322 145 291 179 252 201 C187 238 105 238 56 215 C31 203 20 190 28 177Z" />
-                <path class="testimonial-card__ball-seam" d="M43 190 C93 147 154 103 214 65 C237 51 257 42 275 36" />
-                <path class="testimonial-card__ball-seam" d="M28 177 C52 190 77 206 97 229" />
-                <path class="testimonial-card__ball-seam" d="M252 201 C246 171 241 137 237 103" />
-                <path class="testimonial-card__laces-panel" d="M87 153 C123 116 163 82 205 57" />
-                <path class="testimonial-card__laces" d="M106 138 l-11 -12 M125 121 l-11 -13 M145 104 l-11 -13 M165 88 l-11 -13 M185 72 l-11 -12 M204 58 l-10 -11" />
-                <path class="testimonial-card__lace-rail" d="M99 146 C132 112 169 81 208 55" />
-                <path class="testimonial-card__texture" d="M65 171 C111 129 166 91 223 57 M80 193 C137 157 194 124 267 89 M115 215 C169 190 225 164 290 128" />
-              </g>
-            </svg>
             <div
               class="testimonial-card__rating"
               aria-label={`${testimonial.rating} out of 5 stars`}
