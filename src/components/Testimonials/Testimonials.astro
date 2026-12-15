@@ -6,6 +6,11 @@ const { testimonials, cmsAvailable } = await getTestimonials();
 
 
 <section class="testimonials section" id="testimonials">
+  <div class="testimonials__decoration" aria-hidden="true">
+    <span class="testimonials__decoration-quote">“</span>
+    <span class="testimonials__decoration-line"></span>
+  </div>
+
   <div class="container">
     <div class="testimonials__header">
       <span class="testimonials__eyebrow hk-eyebrow">
@@ -70,3 +75,26 @@ const { testimonials, cmsAvailable } = await getTestimonials();
     )}
   </div>
 </section>
+
+
+<script>
+  const testimonialsSection = document.querySelector("#testimonials");
+
+  if (testimonialsSection) {
+    if ("IntersectionObserver" in window) {
+      const testimonialsObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            testimonialsSection.classList.add("is-visible");
+            testimonialsObserver.disconnect();
+          }
+        },
+        { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+      );
+
+      testimonialsObserver.observe(testimonialsSection);
+    } else {
+      testimonialsSection.classList.add("is-visible");
+    }
+  }
+</script>
