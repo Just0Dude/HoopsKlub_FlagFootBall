@@ -170,38 +170,34 @@
 .who-we-are {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
 }
 .who-we-are__stats {
   position: relative;
   z-index: 2;
 }
 .who-we-are__football-flight {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 3;
-  width: 100vw;
-  height: 100vh;
-  overflow: visible;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   pointer-events: none;
   opacity: 0;
   transition: opacity 120ms linear;
 }
-
-.who-we-are__football-roll {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform-style: preserve-3d;
-}
 .who-we-are__football-trail {
   fill: none;
-  stroke: #ff5425;
+  stroke: #929292;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 3 9;
-  opacity: .9;
+  opacity: 1;
 }
 .who-we-are__football {
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35));
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .2));
 }
 @media (prefers-reduced-motion: reduce) {
   .who-we-are__football-flight {
