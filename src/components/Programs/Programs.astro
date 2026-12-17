@@ -28,7 +28,6 @@ const programs = await getPrograms();
       {programs.map((program) => (
         <article
           class="program-card"
-          style={program.cardImage ? `--program-card-image: url("${program.cardImage}")` : undefined}
         >
           <div class="program-card__top">
             <span class="program-card__location">{program.location}</span>
