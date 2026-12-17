@@ -224,9 +224,9 @@ async function fetchJson<T>(url: URL): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-async function wordpressCategoryId(category: string): Promise<number | null> {
+async function wordpressCategoryId(category: string, endpoint = config.endpoint): Promise<number | null> {
   if (/^\d+$/.test(category)) return Number(category);
-  const url = new URL(`${config.endpoint}/categories`);
+  const url = new URL(`${endpoint}/categories`);
   url.searchParams.set("slug", category);
   url.searchParams.set("per_page", "1");
   const categories = await fetchJson<Array<{ id: number }>>(url);
@@ -337,11 +337,11 @@ export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: bo
     // Preserve the original Coaches-specific WordPress connection while allowing
     // the other homepage sections to use the shared CMS provider.
     const provider = (
-      import.meta.env.COACHES_CMS_PROVIDER || config.provider
+      import.meta.env.COACHES_CMS_PROVIDER || "wordpress"
     ).trim().toLowerCase();
     const endpoint = (
-      import.meta.env.COACHES_CMS_ENDPOINT || config.endpoint
-    ).replace(/\\/$/, "");
+      import.meta.env.COACHES_CMS_ENDPOINT || WORDPRESS_ENDPOINT
+    ).replace(/\/$/, "");
     const category =
       import.meta.env.COACHES_CMS_CATEGORY ||
       import.meta.env.CMS_COACHES_CATEGORY ||
