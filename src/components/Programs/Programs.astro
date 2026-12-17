@@ -1,39 +1,9 @@
 ---
 import "./Programs.css";
 import Button from "../Button/Button.astro";
+import { getPrograms } from "../../lib/cms/content";
 
-const programs = [
-  {
-    id: "fort-greene",
-    location: "Fort Greene",
-    day: "Thursdays",
-    price: "$550",
-    classes: "11 classes",
-    grades: "Grades 3–5",
-    registerUrl: "https://minosrec.com/hoops-klub/camp/76",
-    schools: "PS 11, PS 20, Community Roots",
-    dates: "Jan 7 – Mar 25",
-    exclusions: "Feb 18 – Midwinter Recess",
-    address: "28 Cumberland St., Brooklyn, NY",
-    mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=28+Cumberland+Street+Brooklyn+NY",
-  },
-  {
-    id: "greenpoint",
-    location: "Greenpoint",
-    day: "Mondays",
-    price: "$500",
-    classes: "10 classes",
-    grades: "Grades 3–5",
-    registerUrl: "https://minosrec.com/hoops-klub-2/camp/79",
-    schools: "PS 31, PS 34, PS 110",
-    dates: "Jan 4 – Mar 22",
-    exclusions: "Jan 18 – MLK Day; Feb 15 – Midwinter Recess",
-    address: "237 Russell St., Brooklyn, NY 11222",
-    mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=237+Russell+Street+Brooklyn+NY",
-  },
-];
+const programs = await getPrograms();
 ---
 
 <section class="programs" id="program">
@@ -48,7 +18,6 @@ const programs = [
           </span>
         </h2>
       </div>
-
       <p class="programs__intro">
         Give your child the opportunity to learn, compete, and grow through our
         Flag Football after-school programs.
@@ -57,156 +26,88 @@ const programs = [
 
     <div class="programs__grid">
       {programs.map((program) => (
-        <article class="program-card">
+        <article
+          class="program-card"
+          style={program.cardImage ? `--program-card-image: url("${program.cardImage}")` : undefined}
+        >
           <div class="program-card__top">
             <span class="program-card__location">{program.location}</span>
-
             <span class="program-card__day">{program.day}</span>
           </div>
 
-          <h3 class="program-card__title">FLAG FOOTBALL</h3>
+          <h3 class="program-card__title">{program.title}</h3>
 
           <div class="program-card__details">
-            <div>
-              <span>PROGRAM PRICE</span>
-              <strong>{program.price}</strong>
-            </div>
-
-            <div>
-              <span>CLASSES</span>
-              <strong>{program.classes}</strong>
-            </div>
-
-            <div>
-              <span>ELIGIBILITY</span>
-              <strong>{program.grades}</strong>
-            </div>
+            <div><span>PROGRAM PRICE</span><strong>{program.price}</strong></div>
+            <div><span>CLASSES</span><strong>{program.classes}</strong></div>
+            <div><span>ELIGIBILITY</span><strong>{program.grades}</strong></div>
           </div>
 
           <div class="program-card__actions">
-            <Button
-              href={program.registerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="primary"
-              size="medium"
-              arrow
-              class="program-card__register"
-            >
+            <Button href={program.registerUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="medium" arrow class="program-card__register">
               REGISTER
             </Button>
-
-            <Button
-              type="button"
-              variant="secondary"
-              size="medium"
-              class="program-card__learn"
-              data-dialog-target={`program-dialog-${program.id}`}
-            >
+            <Button type="button" variant="secondary" size="medium" class="program-card__learn" data-dialog-target={`program-dialog-${program.id}`}>
               <span>LEARN MORE</span>
               <span class="program-card__plus" aria-hidden="true">+</span>
             </Button>
           </div>
 
-          <!-- Program information modal -->
-          <dialog
-            class="program-dialog"
-            id={`program-dialog-${program.id}`}
-            aria-labelledby={`dialog-title-${program.id}`}
-          >
+          <dialog class="program-dialog" id={`program-dialog-${program.id}`} aria-labelledby={`dialog-title-${program.id}`}>
             <div class="program-dialog__content">
               <div class="program-dialog__field">
                 <div class="program-dialog__header">
-                <div>
-                  <span class="section-eyebrow">
-                    FLAG FOOTBALL / AFTER-SCHOOL
-                  </span>
-
-                  <h3 id={`dialog-title-${program.id}`}>{program.location}</h3>
+                  <div>
+                    <span class="section-eyebrow">FLAG FOOTBALL / AFTER-SCHOOL</span>
+                    <h3 id={`dialog-title-${program.id}`}>{program.location}</h3>
+                  </div>
+                  <Button type="button" variant="secondary" size="small" class="program-dialog__close" data-dialog-close aria-label="Close program details">×</Button>
                 </div>
 
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="small"
-                  class="program-dialog__close"
-                  data-dialog-close
-                  aria-label="Close program details"
-                >
-                  ×
-                </Button>
-              </div>
-
-              <div class="program-dialog__price">
-                <div>
-                  <span>TOTAL PROGRAM PRICE</span>
-                  <strong>{program.price}</strong>
-                  <small>$50 per class · Jersey included</small>
-                </div>
-                <span class="program-dialog__badge">{program.classes}</span>
-              </div>
-
-              <div class="program-dialog__details">
-                <div class="program-dialog__item">
-                  <span>DAY</span>
-                  <p>{program.day}</p>
+                <div class="program-dialog__price">
+                  <div>
+                    <span>TOTAL PROGRAM PRICE</span>
+                    <strong>{program.price}</strong>
+                    <small>
+                      {program.perClassNote}
+                      {program.jerseyIncluded ? " · Jersey included" : ""}
+                    </small>
+                  </div>
+                  <span class="program-dialog__badge">{program.classes}</span>
                 </div>
 
-                <div class="program-dialog__item">
-                  <span>SCHEDULE</span>
-                  <p>School dismissal – 4:45 PM</p>
-                  <small>All kids picked up by 5:00 PM.</small>
-                </div>
-
-                <div class="program-dialog__item">
-                  <span>SCHOOL PICK-UP</span>
-                  <p>{program.schools}</p>
-                  <small>
-                    We provide school pick-up! Children attending other schools
-                    can be dropped off at the Klub by 3:00 PM.
-                  </small>
-                </div>
-
-                <div class="program-dialog__item">
-                  <span>ELIGIBILITY</span>
-                  <p>Grades 3–5 · Boys & Girls</p>
-                </div>
-
-                <div class="program-dialog__item">
-                  <span>PROGRAM DATES</span>
-                  <p>{program.dates}</p>
-                  <small>No class: {program.exclusions}.</small>
-                </div>
-
-                <div class="program-dialog__item">
-                  <span>LOCATION</span>
-                  <p>Hoops Klub – {program.location}</p>
-                  <a
-                    href={program.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {program.address} ↗
-                  </a>
-                </div>
-
-                <div class="program-dialog__item">
-                  <span>PAYMENT PLAN</span>
-                  <p>3 payments</p>
-                  <small>At signup, February 1, and March 1.</small>
+                <div class="program-dialog__details">
+                  <div class="program-dialog__item"><span>DAY</span><p>{program.day}</p></div>
+                  <div class="program-dialog__item">
+                    <span>SCHEDULE</span>
+                    <p>{program.schedule}</p>
+                    {program.scheduleNote && <small>{program.scheduleNote}</small>}
+                  </div>
+                  <div class="program-dialog__item">
+                    <span>SCHOOL PICK-UP</span>
+                    <p>{program.schools}</p>
+                    {program.pickupNote && <small>{program.pickupNote}</small>}
+                  </div>
+                  <div class="program-dialog__item"><span>ELIGIBILITY</span><p>{program.eligibility}</p></div>
+                  <div class="program-dialog__item">
+                    <span>PROGRAM DATES</span>
+                    <p>{program.dates}</p>
+                    {program.exclusions && <small>No class: {program.exclusions}.</small>}
+                  </div>
+                  <div class="program-dialog__item">
+                    <span>LOCATION</span>
+                    <p>Hoops Klub – {program.location}</p>
+                    <a href={program.mapUrl} target="_blank" rel="noopener noreferrer">{program.address} ↗</a>
+                  </div>
+                  <div class="program-dialog__item">
+                    <span>PAYMENT PLAN</span>
+                    <p>{program.paymentTitle}</p>
+                    <small>{program.paymentDetails}</small>
+                  </div>
                 </div>
               </div>
-              </div>
 
-              <Button
-                href={program.registerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="primary"
-                size="medium"
-                arrow
-                class="program-dialog__register"
-              >
+              <Button href={program.registerUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="medium" arrow class="program-dialog__register">
                 REGISTER NOW
               </Button>
             </div>
@@ -216,6 +117,7 @@ const programs = [
     </div>
   </div>
 </section>
+
 <script>
   import "./Programs.js";
 </script>

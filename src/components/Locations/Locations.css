@@ -52,7 +52,9 @@
 
 .locations__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Auto-fit adds rows as records grow, and adds columns only when cards can
+     retain a comfortable minimum width. No fixed card count or overflow. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 24px;
 }
 
@@ -79,7 +81,7 @@
 
 .location-card__image {
   position: relative;
-  height: clamp(230px, 27vw, 380px);
+  height: clamp(190px, 24vw, 340px);
   overflow: hidden;
   background: #252525;
 }

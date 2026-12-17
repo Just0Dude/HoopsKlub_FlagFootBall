@@ -5,6 +5,9 @@ import Programs from "../components/Programs/Programs.astro";
 import Locations from "../components/Locations/Locations.astro";
 import Coaches from "../components/Coaches/Coaches.astro";
 import Testimonials from "../components/Testimonials/Testimonials.astro";
+import { getHeroContent } from "../lib/cms/content";
+
+const heroContent = await getHeroContent();
 
 import "../styles/index.css";
 
@@ -20,9 +23,9 @@ import "../styles/index.css";
     <Hero
       title="Flag Football"
       description="SNAP • SPRINT • DEFEND • SCORE"
-      image="/images/Flag_Football.webp"
-      imageAlt="Flag football players competing on the field"
-      imagePosition="center"
+      image={heroContent.image}
+      imageAlt={heroContent.imageAlt}
+      imagePosition={heroContent.imagePosition}
       ctaLabel="EXPLORE THE PROGRAM"
       ctaHref="#program"
     />

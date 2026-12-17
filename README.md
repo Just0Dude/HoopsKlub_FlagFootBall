@@ -41,3 +41,9 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+
+## CMS content management
+
+Homepage content is loaded through a shared provider adapter. See [docs/CMS-CONTENT.md](docs/CMS-CONTENT.md) for the WordPress setup, editable Programs and Locations record formats, Hero image workflow, generic REST contract, and deployment notes.
+

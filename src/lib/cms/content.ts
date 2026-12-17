@@ -1,0 +1,388 @@
+/**
+ * CMS-agnostic content layer.
+ *
+ * Components consume these normalized models and never need to know which CMS
+ * supplied the records. The first adapter is WordPress.com; any CMS exposing
+ * the same JSON shapes can use the REST adapter.
+ */
+
+export interface HeroContent {
+  image: string;
+  imageAlt: string;
+  imagePosition: string;
+}
+
+export interface Program {
+  id: string;
+  location: string;
+  title: string;
+  day: string;
+  price: string;
+  classes: string;
+  grades: string;
+  registerUrl: string;
+  cardImage?: string;
+  cardImageAlt?: string;
+  perClassNote: string;
+  schedule: string;
+  scheduleNote: string;
+  schools: string;
+  pickupNote: string;
+  eligibility: string;
+  dates: string;
+  exclusions: string;
+  address: string;
+  mapUrl: string;
+  paymentTitle: string;
+  paymentDetails: string;
+  jerseyIncluded: boolean;
+}
+
+export interface Location {
+  id: string;
+  name: string;
+  label: string;
+  address: string;
+  city: string;
+  phone: string;
+  phoneLink: string;
+  image: string;
+  imageAlt: string;
+  mapUrl: string;
+}
+
+export interface Coach {
+  id: string | number;
+  name: string;
+  role: string;
+  description: string;
+  image?: string;
+  imageAlt: string;
+}
+
+export interface Testimonial {
+  id: string | number;
+  name: string;
+  quote: string;
+  rating?: number;
+  role?: string;
+  source: string;
+}
+
+interface CmsPost {
+  id: number;
+  slug?: string;
+  date?: string;
+  title?: { rendered?: string };
+  content?: { rendered?: string };
+  excerpt?: { rendered?: string };
+  jetpack_featured_media_url?: string;
+  _embedded?: {
+    "wp:featuredmedia"?: Array<{ source_url?: string; alt_text?: string }>;
+  };
+  acf?: Record<string, unknown>;
+  meta?: Record<string, unknown>;
+}
+
+interface CmsConfig {
+  provider: string;
+  endpoint: string;
+}
+
+const WORDPRESS_ENDPOINT =
+  "https://public-api.wordpress.com/wp/v2/sites/259596257";
+
+const config: CmsConfig = {
+  provider: (
+    import.meta.env.CMS_PROVIDER ||
+    import.meta.env.COACHES_CMS_PROVIDER ||
+    import.meta.env.TESTIMONIALS_CMS_PROVIDER ||
+    "wordpress"
+  ).trim().toLowerCase(),
+  endpoint: (
+    import.meta.env.CMS_ENDPOINT ||
+    import.meta.env.COACHES_CMS_ENDPOINT ||
+    import.meta.env.TESTIMONIALS_CMS_ENDPOINT ||
+    WORDPRESS_ENDPOINT
+  ).replace(/\/$/, ""),
+};
+
+export const defaultHero: HeroContent = {
+  image: "/images/Flag_Football.webp",
+  imageAlt: "Flag football players competing on the field",
+  imagePosition: "center",
+};
+
+export const defaultPrograms: Program[] = [
+  {
+    id: "fort-greene",
+    location: "Fort Greene",
+    title: "FLAG FOOTBALL",
+    day: "Thursdays",
+    price: "$550",
+    classes: "11 classes",
+    grades: "Grades 3–5",
+    registerUrl: "https://minosrec.com/hoops-klub/camp/76",
+    perClassNote: "$50 per class",
+    schedule: "School dismissal – 4:45 PM",
+    scheduleNote: "All kids picked up by 5:00 PM.",
+    schools: "PS 11, PS 20, Community Roots",
+    pickupNote: "We provide school pick-up! Children attending other schools can be dropped off at the Klub by 3:00 PM.",
+    eligibility: "Grades 3–5 · Boys & Girls",
+    dates: "Jan 7 – Mar 25",
+    exclusions: "Feb 18 – Midwinter Recess",
+    address: "28 Cumberland St., Brooklyn, NY",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=28+Cumberland+Street+Brooklyn+NY",
+    paymentTitle: "3 payments",
+    paymentDetails: "At signup, February 1, and March 1.",
+    jerseyIncluded: true,
+  },
+  {
+    id: "greenpoint",
+    location: "Greenpoint",
+    title: "FLAG FOOTBALL",
+    day: "Mondays",
+    price: "$500",
+    classes: "10 classes",
+    grades: "Grades 3–5",
+    registerUrl: "https://minosrec.com/hoops-klub-2/camp/79",
+    perClassNote: "$50 per class",
+    schedule: "School dismissal – 4:45 PM",
+    scheduleNote: "All kids picked up by 5:00 PM.",
+    schools: "PS 31, PS 34, PS 110",
+    pickupNote: "We provide school pick-up! Children attending other schools can be dropped off at the Klub by 3:00 PM.",
+    eligibility: "Grades 3–5 · Boys & Girls",
+    dates: "Jan 4 – Mar 22",
+    exclusions: "Jan 18 – MLK Day; Feb 15 – Midwinter Recess",
+    address: "237 Russell St., Brooklyn, NY 11222",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=237+Russell+Street+Brooklyn+NY",
+    paymentTitle: "3 payments",
+    paymentDetails: "At signup, February 1, and March 1.",
+    jerseyIncluded: true,
+  },
+];
+
+export const defaultLocations: Location[] = [
+  {
+    id: "fort-greene",
+    name: "Fort Greene",
+    label: "FLAGSHIP LOCATION",
+    address: "28 Cumberland Street",
+    city: "Brooklyn, NY 11205",
+    phone: "(347) 947-5115",
+    phoneLink: "+13479475115",
+    image: "/images/HoopsKlub_Downtown_Fort_Greene_Location.webp",
+    imageAlt: "Hoops Klub's Fort Greene location",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=28+Cumberland+Street+Brooklyn+NY",
+  },
+  {
+    id: "greenpoint",
+    name: "Greenpoint",
+    label: "NORTH BROOKLYN",
+    address: "237 Russell Street",
+    city: "Brooklyn, NY 11222",
+    phone: "(347) 745-1141",
+    phoneLink: "+13477451141",
+    image: "/images/HoopsKlub_Greenpoint_locations.webp",
+    imageAlt: "Hoops Klub's Greenpoint location",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=237+Russell+Street+Brooklyn+NY",
+  },
+];
+
+function cleanText(value = ""): string {
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#8217;|&#x2019;/g, "’")
+    .replace(/&#8216;|&#x2018;/g, "‘")
+    .replace(/&#8220;|&#x201C;/g, "“")
+    .replace(/&#8221;|&#x201D;/g, "”")
+    .replace(/&amp;|&#038;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;|&apos;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseJsonContent<T>(content = ""): T | null {
+  const plain = cleanText(content);
+  const candidates = [plain, content.match(/<pre[^>]*>([\s\S]*?)<\/pre>/i)?.[1] ?? ""];
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    try {
+      return JSON.parse(candidate.replace(/&quot;/g, '"').replace(/&amp;/g, "&")) as T;
+    } catch {
+      // Try the next supported WordPress content representation.
+    }
+  }
+  return null;
+}
+
+async function fetchJson<T>(url: URL): Promise<T> {
+  const response = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!response.ok) throw new Error(`CMS request failed (${response.status}): ${url}`);
+  return response.json() as Promise<T>;
+}
+
+async function wordpressCategoryId(category: string): Promise<number | null> {
+  if (/^\d+$/.test(category)) return Number(category);
+  const url = new URL(`${config.endpoint}/categories`);
+  url.searchParams.set("slug", category);
+  url.searchParams.set("per_page", "1");
+  const categories = await fetchJson<Array<{ id: number }>>(url);
+  return categories[0]?.id ?? null;
+}
+
+async function fetchWordPressPosts(category: string): Promise<CmsPost[] | null> {
+  const categoryId = await wordpressCategoryId(category);
+  if (!categoryId) return null;
+  const url = new URL(`${config.endpoint}/posts`);
+  url.searchParams.set("categories", String(categoryId));
+  url.searchParams.set("per_page", "100");
+  url.searchParams.set("orderby", "date");
+  url.searchParams.set("order", "asc");
+  url.searchParams.set("_embed", "1");
+  return fetchJson<CmsPost[]>(url);
+}
+
+async function fetchCollection<T>(collection: string): Promise<T[] | null> {
+  if (config.provider === "wordpress") {
+    const posts = await fetchWordPressPosts(collection);
+    if (posts === null) return null;
+    return posts
+      .map((post) => parseJsonContent<T>(post.content?.rendered ?? ""))
+      .filter((item): item is T => item !== null);
+  }
+
+  if (config.provider === "rest") {
+    const url = new URL(`${config.endpoint}/${collection}`);
+    const response = await fetchJson<T[] | { items?: T[]; [key: string]: unknown }>(url);
+    if (Array.isArray(response)) return response;
+    return Array.isArray(response.items) ? response.items : [];
+  }
+
+  throw new Error(`Unsupported CMS provider "${config.provider}". Use "wordpress" or "rest".`);
+}
+
+export async function getHeroContent(): Promise<HeroContent> {
+  try {
+    if (config.provider === "wordpress") {
+      const url = new URL(`${config.endpoint}/pages`);
+      url.searchParams.set("slug", "home-hero");
+      url.searchParams.set("_embed", "1");
+      const pages = await fetchJson<CmsPost[]>(url);
+      const page = pages[0];
+      const media = page?._embedded?.["wp:featuredmedia"]?.[0];
+      if (media?.source_url) {
+        return {
+          image: media.source_url,
+          imageAlt: cleanText(media.alt_text ?? "") || defaultHero.imageAlt,
+          imagePosition: cleanText(String(page?.acf?.image_position ?? "")) || defaultHero.imagePosition,
+        };
+      }
+      return defaultHero;
+    }
+    const items = await fetchCollection<HeroContent>("hero");
+    return items?.[0] ? { ...defaultHero, ...items[0] } : defaultHero;
+  } catch (error) {
+    console.error("Unable to load hero content from CMS:", error);
+    return defaultHero;
+  }
+}
+
+export async function getPrograms(): Promise<Program[]> {
+  try {
+    const records = await fetchCollection<Partial<Program>>(
+      import.meta.env.CMS_PROGRAMS_CATEGORY || "programs",
+    );
+    if (records === null) return defaultPrograms;
+    return records.map((record, index) => ({
+      ...(defaultPrograms.find((item) =>
+        item.id === record.id ||
+        item.location.toLowerCase() === String(record.location || "").toLowerCase()
+      ) ?? defaultPrograms[0]),
+      ...record,
+      id: String(record.id || `program-${index + 1}`),
+      location: String(record.location || ""),
+    })).filter((record) => record.location);
+  } catch (error) {
+    console.error("Unable to load programs from CMS:", error);
+    return defaultPrograms;
+  }
+}
+
+export async function getLocations(): Promise<Location[]> {
+  try {
+    const records = await fetchCollection<Partial<Location>>(
+      import.meta.env.CMS_LOCATIONS_CATEGORY || "locations",
+    );
+    if (records === null) return defaultLocations;
+    return records.map((record, index) => ({
+      ...(defaultLocations.find((item) =>
+        item.id === record.id ||
+        item.name.toLowerCase() === String(record.name || "").toLowerCase()
+      ) ?? defaultLocations[0]),
+      ...record,
+      id: String(record.id || `location-${index + 1}`),
+      name: String(record.name || ""),
+    })).filter((record) => record.name);
+  } catch (error) {
+    console.error("Unable to load locations from CMS:", error);
+    return defaultLocations;
+  }
+}
+
+export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: boolean }> {
+  try {
+    const category = import.meta.env.CMS_COACHES_CATEGORY || "34134";
+    let posts: CmsPost[] | null;
+    if (config.provider === "wordpress") {
+      posts = await fetchWordPressPosts(category);
+      if (posts === null) return { coaches: [], cmsAvailable: true };
+      const coaches = posts.map((post) => {
+        const media = post._embedded?.["wp:featuredmedia"]?.[0];
+        const name = cleanText(post.title?.rendered ?? "");
+        return {
+          id: post.id,
+          name,
+          role: cleanText(String(post.acf?.role || post.meta?.coach_role || "")) || "HOOPSKLUB COACH",
+          description: cleanText(post.excerpt?.rendered ?? ""),
+          image: media?.source_url || post.jetpack_featured_media_url || undefined,
+          imageAlt: cleanText(media?.alt_text ?? "") || `Portrait of ${name}`,
+        };
+      }).filter((coach) => coach.name);
+      return { coaches, cmsAvailable: true };
+    }
+    const records = await fetchCollection<Coach>("coaches");
+    return { coaches: records ?? [], cmsAvailable: true };
+  } catch (error) {
+    console.error("Unable to load coaches from CMS:", error);
+    return { coaches: [], cmsAvailable: false };
+  }
+}
+
+export async function getTestimonials(): Promise<{ testimonials: Testimonial[]; cmsAvailable: boolean }> {
+  try {
+    const category = import.meta.env.CMS_TESTIMONIALS_CATEGORY || "testimonials";
+    if (config.provider === "wordpress") {
+      const posts = await fetchWordPressPosts(category);
+      if (posts === null) return { testimonials: [], cmsAvailable: true };
+      const testimonials = [...posts].reverse().map((post) => ({
+        id: post.id,
+        name: cleanText(post.title?.rendered ?? ""),
+        quote: cleanText(post.content?.rendered ?? ""),
+        role: cleanText(post.excerpt?.rendered ?? ""),
+        source: cleanText(String(post.acf?.source || post.meta?.testimonial_source || "HOOPSKLUB")),
+        ...(post.acf?.rating || post.meta?.testimonial_rating
+          ? { rating: Math.min(5, Math.max(1, Math.round(Number(post.acf?.rating || post.meta?.testimonial_rating)))) }
+          : {}),
+      })).filter((item) => item.name && item.quote);
+      return { testimonials, cmsAvailable: true };
+    }
+    const records = await fetchCollection<Testimonial>("testimonials");
+    return { testimonials: records ?? [], cmsAvailable: true };
+  } catch (error) {
+    console.error("Unable to load testimonials from CMS:", error);
+    return { testimonials: [], cmsAvailable: false };
+  }
+}

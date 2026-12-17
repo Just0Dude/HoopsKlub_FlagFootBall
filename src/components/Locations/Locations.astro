@@ -1,35 +1,9 @@
 ---
 import "./Locations.css";
 import Button from "../Button/Button.astro";
+import { getLocations } from "../../lib/cms/content";
 
-const locations = [
-  {
-    id: "fort-greene",
-    name: "Fort Greene",
-    label: "FLAGSHIP LOCATION",
-    address: "28 Cumberland Street",
-    city: "Brooklyn, NY 11205",
-    phone: "(347) 947-5115",
-    phoneLink: "+13479475115",
-    image: "/images/HoopsKlub_Downtown_Fort_Greene_Location.webp",
-    imageAlt: "Hoops Klub's Fort Greene location",
-    mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=28+Cumberland+Street+Brooklyn+NY",
-  },
-  {
-    id: "greenpoint",
-    name: "Greenpoint",
-    label: "NORTH BROOKLYN",
-    address: "237 Russell Street",
-    city: "Brooklyn, NY 11222",
-    phone: "(347) 745-1141",
-    phoneLink: "+13477451141",
-    image: "/images/HoopsKlub_Greenpoint_locations.webp",
-    imageAlt: "Hoops Klub's Greenpoint location",
-    mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=237+Russell+Street+Brooklyn+NY",
-  },
-];
+const locations = await getLocations();
 ---
 
 <section class="locations" id="locations">
@@ -37,12 +11,8 @@ const locations = [
     <div class="locations__header">
       <div>
         <span class="section-eyebrow hk-eyebrow"> FIND YOUR KLUB</span>
-
-        <h2 class="locations__heading">
-          TWO BROOKLYN <span>HOMES.</span>
-        </h2>
+        <h2 class="locations__heading">TWO BROOKLYN <span>HOMES.</span></h2>
       </div>
-
       <p class="locations__intro">
         Same Klub, two locations. Find the one closest to you and join us on the
         court.
@@ -53,19 +23,9 @@ const locations = [
       {locations.map((location) => (
         <article class="location-card">
           <div class="location-card__image">
-            <img src={location.image} alt={location.imageAlt} loading="lazy" />
-
+            {location.image && <img src={location.image} alt={location.imageAlt} loading="lazy" />}
             <span class="location-card__label">{location.label}</span>
-
-            <Button
-              href={location.mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="dark"
-              size="small"
-              class="location-card__map"
-              aria-label={`View ${location.name} on Google Maps`}
-            >
+            <Button href={location.mapUrl} target="_blank" rel="noopener noreferrer" variant="dark" size="small" class="location-card__map" aria-label={`View ${location.name} on Google Maps`}>
               ↗
             </Button>
           </div>
@@ -75,45 +35,23 @@ const locations = [
               <h3>{location.name}</h3>
               <span>HOOPS KLUB</span>
             </div>
-
             <div class="location-card__information">
               <div class="location-card__info">
                 <span>ADDRESS</span>
-                <p>
-                  {location.address}
-                  <br />
-                  {location.city}
-                </p>
+                <p>{location.address}<br />{location.city}</p>
               </div>
-
-              <div class="location-card__info">
-                <span>PHONE</span>
-                <a href={`tel:${location.phoneLink}`}>{location.phone}</a>
-              </div>
+              {location.phone && (
+                <div class="location-card__info">
+                  <span>PHONE</span>
+                  <a href={`tel:${location.phoneLink || location.phone}`}>{location.phone}</a>
+                </div>
+              )}
             </div>
-
             <div class="location-card__actions">
-              <Button
-                href={location.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="primary"
-                size="medium"
-                arrow
-                class="location-card__directions"
-              >
+              <Button href={location.mapUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="medium" arrow class="location-card__directions">
                 GET DIRECTIONS
               </Button>
-
-              <Button
-                type="button"
-                variant="secondary"
-                size="medium"
-                arrow
-                disabled
-                class="location-card__programs"
-                title="Program links coming soon"
-              >
+              <Button type="button" variant="secondary" size="medium" arrow disabled class="location-card__programs" title="Program links coming soon">
                 SEE PROGRAMS
               </Button>
             </div>
