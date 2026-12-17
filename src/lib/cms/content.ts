@@ -233,10 +233,10 @@ async function wordpressCategoryId(category: string): Promise<number | null> {
   return categories[0]?.id ?? null;
 }
 
-async function fetchWordPressPosts(category: string): Promise<CmsPost[] | null> {
-  const categoryId = await wordpressCategoryId(category);
+async function fetchWordPressPosts(category: string, endpoint = config.endpoint): Promise<CmsPost[] | null> {
+  const categoryId = await wordpressCategoryId(category, endpoint);
   if (!categoryId) return null;
-  const url = new URL(`${config.endpoint}/posts`);
+  const url = new URL(`${endpoint}/posts`);
   url.searchParams.set("categories", String(categoryId));
   url.searchParams.set("per_page", "100");
   url.searchParams.set("orderby", "date");
@@ -334,10 +334,21 @@ export async function getLocations(): Promise<Location[]> {
 
 export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: boolean }> {
   try {
-    const category = import.meta.env.CMS_COACHES_CATEGORY || "34134";
-    let posts: CmsPost[] | null;
-    if (config.provider === "wordpress") {
-      posts = await fetchWordPressPosts(category);
+    // Preserve the original Coaches-specific WordPress connection while allowing
+    // the other homepage sections to use the shared CMS provider.
+    const provider = (
+      import.meta.env.COACHES_CMS_PROVIDER || config.provider
+    ).trim().toLowerCase();
+    const endpoint = (
+      import.meta.env.COACHES_CMS_ENDPOINT || config.endpoint
+    ).replace(/\\/$/, "");
+    const category =
+      import.meta.env.COACHES_CMS_CATEGORY ||
+      import.meta.env.CMS_COACHES_CATEGORY ||
+      "34134";
+
+    if (provider === "wordpress") {
+      const posts = await fetchWordPressPosts(category, endpoint);
       if (posts === null) return { coaches: [], cmsAvailable: true };
       const coaches = posts.map((post) => {
         const media = post._embedded?.["wp:featuredmedia"]?.[0];
@@ -353,8 +364,18 @@ export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: bo
       }).filter((coach) => coach.name);
       return { coaches, cmsAvailable: true };
     }
-    const records = await fetchCollection<Coach>("coaches");
-    return { coaches: records ?? [], cmsAvailable: true };
+
+    if (provider === "rest") {
+      const response = await fetchJson<Coach[] | { items?: Coach[] }>(
+        new URL(`${endpoint}/coaches`),
+      );
+      const coaches = Array.isArray(response)
+        ? response
+        : Array.isArray(response.items) ? response.items : [];
+      return { coaches, cmsAvailable: true };
+    }
+
+    throw new Error(`Unsupported Coaches CMS provider "${provider}". Use "wordpress" or "rest".`);
   } catch (error) {
     console.error("Unable to load coaches from CMS:", error);
     return { coaches: [], cmsAvailable: false };
