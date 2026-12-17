@@ -107,31 +107,37 @@
     box-shadow 0.35s ease;
 }
 
-/* A soft orange highlight orbits the card's perimeter. */
+@property --contact-card-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Same traveling perimeter highlight used by the testimonial cards. */
 .contact-form-card::before {
-  content: "";
   position: absolute;
   z-index: 0;
   inset: -1px;
-  padding: 1.5px;
+  padding: 1px;
   border-radius: inherit;
   background: conic-gradient(
-    from 0deg,
-    transparent 0deg 255deg,
-    rgba(255, 87, 34, 0.12) 285deg,
-    rgba(255, 87, 34, 0.9) 315deg,
-    rgba(255, 155, 112, 0.55) 330deg,
-    transparent 350deg 360deg
+    from var(--contact-card-angle),
+    transparent 0deg 245deg,
+    rgba(255, 84, 37, 0.08) 275deg,
+    rgba(255, 112, 72, 0.72) 302deg,
+    rgba(255, 84, 37, 0.2) 320deg,
+    transparent 345deg 360deg
   );
+  content: "";
+  pointer-events: none;
+  opacity: 0.78;
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0.72;
-  pointer-events: none;
-  animation: contact-card-border-orbit 5s linear infinite;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.45s ease;
+  animation: contact-card-light-orbit 8s linear infinite;
 }
 
 .contact-form-card > * {
@@ -151,9 +157,9 @@
   opacity: 1;
 }
 
-@keyframes contact-card-border-orbit {
+@keyframes contact-card-light-orbit {
   to {
-    transform: rotate(360deg);
+    --contact-card-angle: 360deg;
   }
 }
 
@@ -317,9 +323,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-form-card,
+  .contact-form-card {
+    transition: none;
+  }
+
   .contact-form-card::before {
     animation: none;
+    opacity: 0.28;
     transition: none;
   }
 
