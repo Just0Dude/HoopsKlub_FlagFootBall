@@ -374,7 +374,7 @@ function validateProgramRecord(record: unknown, requireComplete: boolean): strin
   for (const field of ["id", ...PROGRAM_STRING_FIELDS]) {
     const value = candidate[field];
     const required = field === "id" ||
-      (requireComplete && PROGRAM_STRING_FIELDS.includes(field as typeof PROGRAM_STRING_FIELDS[number]));
+      (requireComplete && field !== "cardImage" && field !== "cardImageAlt" && PROGRAM_STRING_FIELDS.includes(field as typeof PROGRAM_STRING_FIELDS[number]));
 
     if (value === undefined || value === null) {
       if (required) errors.push(`missing "${field}"`);
