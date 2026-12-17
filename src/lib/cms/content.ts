@@ -189,28 +189,53 @@ export const defaultLocations: Location[] = [
   },
 ];
 
+function decodeHtmlEntities(value = ""): string {
+  return value.replace(
+    /&(#x[\da-f]+|#\d+|quot|apos|amp|lt|gt|nbsp);/gi,
+    (entity, code: string) => {
+      if (code[0] === "#") {
+        const isHex = code[1]?.toLowerCase() === "x";
+        const point = Number.parseInt(code.slice(isHex ? 2 : 1), isHex ? 16 : 10);
+        try {
+          return Number.isFinite(point) ? String.fromCodePoint(point) : entity;
+        } catch {
+          return entity;
+        }
+      }
+
+      const named: Record<string, string> = {
+        quot: '"',
+        apos: "'",
+        amp: "&",
+        lt: "<",
+        gt: ">",
+        nbsp: " ",
+      };
+      return named[code.toLowerCase()] ?? entity;
+    },
+  );
+}
+
 function cleanText(value = ""): string {
-  return value
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#8217;|&#x2019;/g, "’")
-    .replace(/&#8216;|&#x2018;/g, "‘")
-    .replace(/&#8220;|&#x201C;/g, "“")
-    .replace(/&#8221;|&#x201D;/g, "”")
-    .replace(/&amp;|&#038;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;|&apos;/g, "'")
+  return decodeHtmlEntities(value.replace(/<[^>]*>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
 }
 
 function parseJsonContent<T>(content = ""): T | null {
-  const plain = cleanText(content);
-  const candidates = [plain, content.match(/<pre[^>]*>([\s\S]*?)<\/pre>/i)?.[1] ?? ""];
+  // WordPress may wrap Code blocks in <pre><code> and encode quotation marks
+  // as decimal/hex HTML entities (for example, &#034; or &#x22;).
+  const codeBlock =
+    content.match(/<code[^>]*>([\s\S]*?)<\/code>/i)?.[1] ??
+    content.match(/<pre[^>]*>([\s\S]*?)<\/pre>/i)?.[1] ??
+    "";
+
+  const candidates = [codeBlock, content];
   for (const candidate of candidates) {
     if (!candidate) continue;
+    const normalized = decodeHtmlEntities(candidate.replace(/<[^>]*>/g, "").trim());
     try {
-      return JSON.parse(candidate.replace(/&quot;/g, '"').replace(/&amp;/g, "&")) as T;
+      return JSON.parse(normalized) as T;
     } catch {
       // Try the next supported WordPress content representation.
     }
@@ -295,8 +320,8 @@ export async function getPrograms(): Promise<Program[]> {
     const records = await fetchCollection<Partial<Program>>(
       import.meta.env.CMS_PROGRAMS_CATEGORY || "programs",
     );
-    if (records === null) return defaultPrograms;
-    return records.map((record, index) => ({
+    if (!records?.length) return defaultPrograms;
+    const programs = records.map((record, index) => ({
       ...(defaultPrograms.find((item) =>
         item.id === record.id ||
         item.location.toLowerCase() === String(record.location || "").toLowerCase()
@@ -305,6 +330,8 @@ export async function getPrograms(): Promise<Program[]> {
       id: String(record.id || `program-${index + 1}`),
       location: String(record.location || ""),
     })).filter((record) => record.location);
+    // An empty or entirely invalid CMS response must never erase the built-in cards.
+    return programs.length ? programs : defaultPrograms;
   } catch (error) {
     console.error("Unable to load programs from CMS:", error);
     return defaultPrograms;
@@ -316,8 +343,8 @@ export async function getLocations(): Promise<Location[]> {
     const records = await fetchCollection<Partial<Location>>(
       import.meta.env.CMS_LOCATIONS_CATEGORY || "locations",
     );
-    if (records === null) return defaultLocations;
-    return records.map((record, index) => ({
+    if (!records?.length) return defaultLocations;
+    const locations = records.map((record, index) => ({
       ...(defaultLocations.find((item) =>
         item.id === record.id ||
         item.name.toLowerCase() === String(record.name || "").toLowerCase()
@@ -326,6 +353,8 @@ export async function getLocations(): Promise<Location[]> {
       id: String(record.id || `location-${index + 1}`),
       name: String(record.name || ""),
     })).filter((record) => record.name);
+    // An empty or entirely invalid CMS response must never erase the built-in cards.
+    return locations.length ? locations : defaultLocations;
   } catch (error) {
     console.error("Unable to load locations from CMS:", error);
     return defaultLocations;
