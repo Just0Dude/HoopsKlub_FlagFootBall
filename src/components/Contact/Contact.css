@@ -95,11 +95,66 @@
 
 .contact-form-card {
   position: relative;
+  isolation: isolate;
   padding: clamp(28px, 4vw, 46px);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 18px;
   background: #1c1c1c;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* A soft orange highlight orbits the card's perimeter. */
+.contact-form-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 255deg,
+    rgba(255, 87, 34, 0.12) 285deg,
+    rgba(255, 87, 34, 0.9) 315deg,
+    rgba(255, 155, 112, 0.55) 330deg,
+    transparent 350deg 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  pointer-events: none;
+  animation: contact-card-border-orbit 5s linear infinite;
+  transition: opacity 0.35s ease;
+}
+
+.contact-form-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-form-card:hover {
+  transform: translateY(-6px) scale(1.008);
+  border-color: rgba(255, 87, 34, 0.42);
+  box-shadow:
+    0 30px 85px rgba(0, 0, 0, 0.34),
+    0 0 28px rgba(255, 87, 34, 0.09);
+}
+
+.contact-form-card:hover::before {
+  opacity: 1;
+}
+
+@keyframes contact-card-border-orbit {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .contact-form-card__header {
@@ -259,6 +314,18 @@
   line-height: 1;
   pointer-events: none;
   user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form-card,
+  .contact-form-card::before {
+    animation: none;
+    transition: none;
+  }
+
+  .contact-form-card:hover {
+    transform: none;
+  }
 }
 
 /* Responsive */
