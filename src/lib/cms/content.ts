@@ -338,7 +338,11 @@ function validateLocationRecord(record: unknown, requireComplete: boolean): stri
 function validateCoachRecord(record: unknown): string[] {
   if (!isRecord(record)) return ["record must be an object"];
   const errors: string[] = [];
-  if (typeof record.id !== "string" && typeof record.id !== "number") errors.push('"id" must be a string or number');
+  if ((typeof record.id !== "string" && typeof record.id !== "number") ||
+      (typeof record.id === "string" && !record.id.trim()) ||
+      (typeof record.id === "number" && !Number.isFinite(record.id))) {
+    errors.push('"id" must be a non-empty string or finite number');
+  }
   for (const field of ["name", "role", "description", "imageAlt"]) {
     if (typeof record[field] !== "string") errors.push(`"${field}" must be a string`);
   }
@@ -354,7 +358,11 @@ function validateCoachRecord(record: unknown): string[] {
 function validateTestimonialRecord(record: unknown): string[] {
   if (!isRecord(record)) return ["record must be an object"];
   const errors: string[] = [];
-  if (typeof record.id !== "string" && typeof record.id !== "number") errors.push('"id" must be a string or number');
+  if ((typeof record.id !== "string" && typeof record.id !== "number") ||
+      (typeof record.id === "string" && !record.id.trim()) ||
+      (typeof record.id === "number" && !Number.isFinite(record.id))) {
+    errors.push('"id" must be a non-empty string or finite number');
+  }
   for (const field of ["name", "quote", "source"]) {
     if (typeof record[field] !== "string") errors.push(`"${field}" must be a string`);
     else if (!record[field].trim()) errors.push(`"${field}" must not be empty`);
