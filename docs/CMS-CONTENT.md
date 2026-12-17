@@ -4,18 +4,24 @@ The homepage sections use normalized content models from `src/lib/cms/content.ts
 
 ## Shared configuration
 
-Copy `.env.example` to `.env` for local development, or configure the same variables in the deployment platform:
+All five CMS-managed homepage sections use the same provider and base endpoint. Set these variables in a local `.env` file for development, or in the hosting platform's build environment for production:
 
 ```dotenv
 CMS_PROVIDER=wordpress
-CMS_ENDPOINT=https://public-api.wordpress.com/wp/v2/sites/259596257
+CMS_ENDPOINT=https://your-domain.com/wp-json/wp/v2
 CMS_PROGRAMS_CATEGORY=programs
 CMS_LOCATIONS_CATEGORY=locations
-CMS_COACHES_CATEGORY=34134
+CMS_COACHES_CATEGORY=coaches
 CMS_TESTIMONIALS_CATEGORY=testimonials
 ```
 
-The WordPress endpoint is the base REST API URL. Category values can be category IDs or slugs. The existing Coaches category ID (`34134`) and Testimonials category slug (`testimonials`) are retained. The original Coaches connection can be kept independent of the shared provider with `COACHES_CMS_PROVIDER`, `COACHES_CMS_ENDPOINT`, and `COACHES_CMS_CATEGORY` overrides. This is useful when the other homepage sections use a different CMS. Legacy Testimonials provider/endpoint settings remain supported when shared settings are absent.
+For a self-hosted WordPress site (including a typical GoDaddy-hosted WordPress installation), use the site's REST API base URL, usually `https://your-domain.com/wp-json/wp/v2`. For WordPress.com, use `https://public-api.wordpress.com/wp/v2/sites/YOUR_SITE_ID`. The endpoint is the API base, not an individual `/posts` or `/pages` URL.
+
+Category values may be WordPress category slugs or numeric category IDs. Prefer slugs because numeric IDs can differ between WordPress installations. The categories must exist on the selected WordPress site.
+
+There are no hardcoded CMS account IDs, personal-account endpoints, or section-specific provider/endpoint overrides in the application. If `CMS_PROVIDER` or `CMS_ENDPOINT` is missing or invalid, the build does not silently connect to another account: the page uses its built-in fallback content (Programs, Locations, and Hero) and the existing empty states for Coaches and Testimonials.
+
+These environment variables are read by Astro during the build. Changing the CMS endpoint means rebuilding/redeploying the site. The client does not need to edit code or environment variables to update ordinary CMS content; they publish posts/pages in their WordPress dashboard. Because this site currently uses static generation, new CMS content appears after the next successful site build/deployment.
 
 ## Hero image
 
@@ -84,7 +90,7 @@ To add, edit, remove, or reorder locations, use the same post workflow described
 
 ## Coaches
 
-The current Coaches category remains unchanged (`34134`). Coaches now defaults directly to its original WordPress.com connection and this category, so no additional local `.env` edits are required. If needed, `COACHES_CMS_PROVIDER`, `COACHES_CMS_ENDPOINT`, and `COACHES_CMS_CATEGORY` can still override those defaults independently of the shared CMS settings. Continue creating/editing regular WordPress posts in that category:
+Coaches uses the shared `CMS_PROVIDER` and `CMS_ENDPOINT` settings like every other section. Set `CMS_COACHES_CATEGORY` to the category slug or ID on the selected WordPress site (default: `coaches`). Continue creating/editing regular WordPress posts in that category:
 - Post title → coach name
 - Post excerpt → coach description
 - Featured image → coach photo
@@ -95,7 +101,7 @@ The existing coach carousel and its interactions remain in the presentation comp
 
 ## Testimonials
 
-The Testimonials category remains unchanged (`CMS_TESTIMONIALS_CATEGORY=testimonials`). Continue creating/editing regular WordPress posts in that category:
+Testimonials uses the shared `CMS_PROVIDER` and `CMS_ENDPOINT` settings. Set `CMS_TESTIMONIALS_CATEGORY` to the category slug or ID on the selected WordPress site (default: `testimonials`). Continue creating/editing regular WordPress posts in that category:
 - Post title → reviewer name
 - Post content → testimonial quote
 - Post excerpt → role / relationship
@@ -119,8 +125,8 @@ Each route may return a raw JSON array or an object with an `items` array. The C
 ## Publishing, fallback, and security
 
 - Astro currently retrieves this content during the site build. After editing CMS content, trigger a new build/redeployment to publish the changes.
-- The existing Fort Greene and Greenpoint program/location records remain the local fallback if the CMS connection fails or the relevant WordPress category has not been created yet.
-- Once a category exists, its published posts are authoritative. An existing category with no published posts intentionally produces an empty section, allowing the client to remove all cards.
+- The existing Fort Greene and Greenpoint program/location records remain the local fallback if the CMS is not configured, the connection fails, or the relevant WordPress category has not been created yet. The built-in hero image is used under the same conditions. Coaches and Testimonials retain their existing empty-state presentation when no records can be loaded.
+- Once a category exists and the CMS request succeeds, its published posts are authoritative. An existing category with no published posts intentionally produces an empty section, allowing the client to remove all cards.
 - A WordPress collection post with invalid JSON is skipped. Validate the JSON carefully before publishing.
 - Never put API tokens, passwords, or private keys in public CMS content or client-side JavaScript. Keep private credentials in server-side deployment environment variables.
 - Only publish coach profiles and testimonials with permission, and avoid exposing private customer information.
