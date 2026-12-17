@@ -371,6 +371,7 @@
 .testimonial-card {
   position: relative;
   isolation: isolate;
+  text-align: center;
 
   /* Cards wait below their final position until the section enters view. */
   opacity: 0;
@@ -499,8 +500,9 @@
 
 .testimonial-card__footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
+  text-align: center;
 
   gap: 16px;
 
