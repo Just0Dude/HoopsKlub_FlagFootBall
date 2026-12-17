@@ -376,8 +376,13 @@ function validateProgramRecord(record: unknown, requireComplete: boolean): strin
     const required = field === "id" ||
       (requireComplete && field !== "cardImage" && field !== "cardImageAlt" && PROGRAM_STRING_FIELDS.includes(field as typeof PROGRAM_STRING_FIELDS[number]));
 
-    if (value === undefined || value === null) {
+    if (value === undefined) {
       if (required) errors.push(`missing "${field}"`);
+      continue;
+    }
+
+    if (value === null) {
+      errors.push(`"${field}" must not be null`);
       continue;
     }
 
@@ -406,9 +411,9 @@ function validateProgramRecord(record: unknown, requireComplete: boolean): strin
     }
   }
 
-  if (candidate.jerseyIncluded === undefined || candidate.jerseyIncluded === null) {
+  if (candidate.jerseyIncluded === undefined) {
     if (requireComplete) errors.push('missing "jerseyIncluded"');
-  } else if (typeof candidate.jerseyIncluded !== "boolean") {
+  } else if (candidate.jerseyIncluded === null || typeof candidate.jerseyIncluded !== "boolean") {
     errors.push('"jerseyIncluded" must be a boolean');
   }
 
