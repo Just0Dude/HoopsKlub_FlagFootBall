@@ -14,14 +14,6 @@
   will-change: opacity, translate;
 }
 
-/* Hide homepage cards before first paint without overriding their per-card
-   reveal direction. The reveal script supplies the horizontal/vertical offset. */
-.hk-scroll-reveals-enabled .program-card,
-.hk-scroll-reveals-enabled .location-card,
-.hk-scroll-reveals-enabled .coach-card {
-  opacity: 0;
-}
-
 .hk-scroll-reveal[data-reveal-direction="left"] {
   --hk-reveal-x: -48px;
 }
@@ -109,10 +101,4 @@
     will-change: auto;
   }
 
-  .hk-scroll-reveals-enabled .program-card,
-  .hk-scroll-reveals-enabled .location-card,
-  .hk-scroll-reveals-enabled .coach-card {
-    opacity: 1;
-    translate: none;
-  }
 }
