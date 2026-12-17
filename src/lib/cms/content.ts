@@ -315,7 +315,8 @@ function validateLocationRecord(record: unknown, requireComplete: boolean): stri
 
   for (const field of stringFields) {
     const value = record[field];
-    const required = requiredFields.includes(field) && (requireComplete || field === "id");
+    const required = field === "id" || field === "name" ||
+      (requireComplete && requiredFields.includes(field));
     if (value === undefined) {
       if (required) errors.push(`missing "${field}"`);
       continue;
