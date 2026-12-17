@@ -2,7 +2,7 @@
 
 Coach records now use the shared CMS adapter in `src/lib/cms/content.ts`. The existing WordPress content workflow is preserved:
 
-- Keep using the existing Coaches category (ID `34134` by default; configurable with `CMS_COACHES_CATEGORY`).
+- Use the Coaches category on the WordPress site selected by the shared `CMS_ENDPOINT` (slug `coaches` by default; configurable with `CMS_COACHES_CATEGORY`).
 - Post title → coach name.
 - Post excerpt → short coach description.
 - Featured image → coach photo and image alt text.
