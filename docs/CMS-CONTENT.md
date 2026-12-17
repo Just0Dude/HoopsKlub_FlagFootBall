@@ -65,7 +65,7 @@ Example:
 
 All program popup values are part of this record: price, per-class note, jersey inclusion, day, schedule, schedule note, school pickup, schools, eligibility, dates, exclusions, address, map link, payment plan, and registration link. `cardImage` is optional; leave it empty for the existing card background treatment.
 
-To add a program, publish another post in the Programs category. To edit one, edit its JSON block. To remove one, move its post to Draft or remove it from the category. The order follows the posts' publication dates from oldest to newest; adjust the dates to reorder cards. Use unique `id` values.
+To add a program, publish another post in the Programs category. To update one of the built-in programs, use its existing `id`; partial records can update that fallback record. New program IDs must include the complete model. Additional programs are separate cards even when they share a location. The order follows the posts' publication dates from oldest to newest; adjust the dates to reorder CMS records. Use unique `id` values. Drafting a CMS post removes that CMS record, but built-in fallback programs are retained while the category contains other records.
 
 ## Locations
 
@@ -86,7 +86,7 @@ Create a WordPress category with the slug configured by `CMS_LOCATIONS_CATEGORY`
 }
 ```
 
-To add, edit, remove, or reorder locations, use the same post workflow described for Programs. Location cards use a responsive auto-fit grid: additional cards form new rows, and the number of columns adjusts to the available width.
+To add a location, publish another post in the Locations category. Use an existing `id` or matching name to partially update a built-in location; new locations need a unique ID and the required fields. Location cards use a responsive auto-fit grid: additional cards form new rows, and the number of columns adjusts to the available width. Drafting a CMS post removes that CMS record, but built-in fallback locations are retained while the category contains other records.
 
 ## Coaches
 
@@ -126,7 +126,7 @@ Each route may return a raw JSON array or an object with an `items` array. The C
 
 - Astro currently retrieves this content during the site build. After editing CMS content, trigger a new build/redeployment to publish the changes.
 - The existing Fort Greene and Greenpoint program/location records remain the local fallback if the CMS is not configured, the connection fails, or the relevant WordPress category has not been created yet. The built-in hero image is used under the same conditions. Coaches and Testimonials retain their existing empty-state presentation when no records can be loaded.
-- Once a category exists and the CMS request succeeds, its published posts are authoritative. An existing category with no published posts intentionally produces an empty section, allowing the client to remove all cards.
+- If a category exists but contains no published posts, the corresponding Programs or Locations collection is empty. When posts are returned, records update matching built-in entries by ID/name and new unique records are added; built-in entries not represented in the CMS remain as fallbacks.
 - A WordPress collection post with invalid JSON is skipped. Validate the JSON carefully before publishing.
 - Never put API tokens, passwords, or private keys in public CMS content or client-side JavaScript. Keep private credentials in server-side deployment environment variables.
 - Only publish coach profiles and testimonials with permission, and avoid exposing private customer information.
