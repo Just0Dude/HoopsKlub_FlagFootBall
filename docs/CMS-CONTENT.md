@@ -15,7 +15,7 @@ CMS_COACHES_CATEGORY=34134
 CMS_TESTIMONIALS_CATEGORY=testimonials
 ```
 
-The WordPress endpoint is the base REST API URL. Category values can be category IDs or slugs. The existing Coaches category ID (`34134`) and Testimonials category slug (`testimonials`) are retained. The previous `COACHES_CMS_*` and `TESTIMONIALS_CMS_*` environment names remain recognized for compatibility.
+The WordPress endpoint is the base REST API URL. Category values can be category IDs or slugs. The existing Coaches category ID (`34134`) and Testimonials category slug (`testimonials`) are retained. The original Coaches connection can be kept independent of the shared provider with `COACHES_CMS_PROVIDER`, `COACHES_CMS_ENDPOINT`, and `COACHES_CMS_CATEGORY` overrides. This is useful when the other homepage sections use a different CMS. Legacy Testimonials provider/endpoint settings remain supported when shared settings are absent.
 
 ## Hero image
 
@@ -84,7 +84,7 @@ To add, edit, remove, or reorder locations, use the same post workflow described
 
 ## Coaches
 
-The current Coaches category remains unchanged (`CMS_COACHES_CATEGORY=34134`). Continue creating/editing regular WordPress posts in that category:
+The current Coaches category remains unchanged (`CMS_COACHES_CATEGORY=34134`, or the legacy `COACHES_CMS_CATEGORY=34134`). Coaches also supports its original section-specific provider and endpoint settings (`COACHES_CMS_PROVIDER=wordpress` and `COACHES_CMS_ENDPOINT=https://public-api.wordpress.com/wp/v2/sites/259596257`), which take precedence over the shared provider settings. Continue creating/editing regular WordPress posts in that category:
 - Post title → coach name
 - Post excerpt → coach description
 - Featured image → coach photo
