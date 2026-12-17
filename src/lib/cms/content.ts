@@ -1,4 +1,4 @@
-/**
+/** 
  * CMS-agnostic content layer.
  *
  * Components consume these normalized models and never need to know which CMS
@@ -184,7 +184,7 @@ export const defaultLocations: Location[] = [
     phone: "(347) 745-1141",
     phoneLink: "+13477451141",
     image: "/images/HoopsKlub_Greenpoint_locations.webp",
-    imageAlt: "Hoops Klub's Greenpoint location",
+    imageAlt: "HoopsKlub's Greenpoint location",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=237+Russell+Street+Brooklyn+NY",
   },
 ];
@@ -322,21 +322,28 @@ export async function getPrograms(): Promise<Program[]> {
     );
     if (!records?.length) return defaultPrograms;
 
-    // Keep built-in cards that have not yet been replaced by a CMS post.
+    // Program identity is determined only by its unique ID, never by location.
+    // This allows multiple programs at the same venue to render as separate cards.
     const programs = [...defaultPrograms];
     records.forEach((record, index) => {
-      const matchingIndex = programs.findIndex((item) =>
-        item.id === record.id ||
-        item.location.toLowerCase() === String(record.location || "").toLowerCase()
-      );
+      const id = String(record.id ?? "").trim();
+      const location = String(record.location ?? "").trim();
+
+      // Every CMS program must have a stable ID and a location to be displayed.
+      if (!id || !location) {
+        console.warn("Skipping CMS program without a valid ID or location:", record);
+        return;
+      }
+
+      const matchingIndex = programs.findIndex((item) => item.id === id);
       const fallback = matchingIndex >= 0 ? programs[matchingIndex] : defaultPrograms[0];
       const normalized = {
         ...fallback,
         ...record,
-        id: String(record.id || `program-${index + 1}`),
-        location: String(record.location || ""),
+        id,
+        location,
       };
-      if (!normalized.location) return;
+
       if (matchingIndex >= 0) programs[matchingIndex] = normalized;
       else programs.push(normalized);
     });
