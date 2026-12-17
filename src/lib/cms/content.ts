@@ -560,7 +560,8 @@ export async function getPrograms(): Promise<Program[]> {
     const records = await fetchCollection<Partial<Program>>(
       import.meta.env.CMS_PROGRAMS_CATEGORY || "programs",
     );
-    if (!records?.length) return defaultPrograms;
+    if (records === null) return defaultPrograms;
+    if (records.length === 0) return [];
 
     // Program identity is determined only by its unique ID, never by location.
     // This allows multiple programs at the same venue to render as separate cards.
@@ -628,7 +629,8 @@ export async function getLocations(): Promise<Location[]> {
     const records = await fetchCollection<unknown>(
       import.meta.env.CMS_LOCATIONS_CATEGORY || "locations",
     );
-    if (!records?.length) return defaultLocations;
+    if (records === null) return defaultLocations;
+    if (records.length === 0) return [];
 
     const locations = [...defaultLocations];
     const seenIds = new Set<string>();
@@ -710,7 +712,7 @@ export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: bo
       );
       candidates = Array.isArray(response) ? response : Array.isArray(response.items) ? response.items : [];
     } else {
-      throw new Error(`Unsupported Coaches CMS provider "${provider}". Use "wordpress" or "rest".`);
+      throw new Error(`Unsupported Coaches CMS provider "${config.provider}". Use "wordpress" or "rest".`);
     }
 
     const coaches: Coach[] = [];
