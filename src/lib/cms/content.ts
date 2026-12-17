@@ -258,10 +258,70 @@ function parseJsonContent<T>(content = ""): T | null {
   return null;
 }
 
+// Cache successful GET responses briefly and share in-flight requests. Astro can
+// evaluate several homepage components during one render, and all sections may
+// resolve the same WordPress category more than once.
+const CMS_CACHE_TTL_MS = 30_000;
+const CMS_MAX_RETRIES = 1;
+const cmsResponseCache = new Map<string, { expiresAt: number; value: unknown }>();
+const cmsInFlight = new Map<string, Promise<unknown>>();
+
+function getRetryDelay(response: Response, attempt: number): number {
+  const retryAfter = response.headers.get("Retry-After");
+  if (retryAfter) {
+    const seconds = Number(retryAfter);
+    if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
+    const retryDate = Date.parse(retryAfter);
+    if (Number.isFinite(retryDate)) return Math.max(0, retryDate - Date.now());
+  }
+  return response.status === 429 ? 500 * (attempt + 1) : 250 * (attempt + 1);
+}
+
 async function fetchJson<T>(url: URL): Promise<T> {
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!response.ok) throw new Error(`CMS request failed (${response.status}): ${url}`);
-  return response.json() as Promise<T>;
+  const key = url.toString();
+  const cached = cmsResponseCache.get(key);
+  if (cached && cached.expiresAt > Date.now()) return cached.value as T;
+  if (cached) cmsResponseCache.delete(key);
+
+  const existingRequest = cmsInFlight.get(key);
+  if (existingRequest) return existingRequest as Promise<T>;
+
+  const request = (async (): Promise<T> => {
+    for (let attempt = 0; ; attempt += 1) {
+      const response = await fetch(url, { headers: { Accept: "application/json" } });
+      if (response.ok) {
+        const value = await response.json() as T;
+        cmsResponseCache.set(key, { expiresAt: Date.now() + CMS_CACHE_TTL_MS, value });
+        return value;
+      }
+
+      const retryable = response.status === 429 || response.status >= 500;
+      if (retryable && attempt < CMS_MAX_RETRIES) {
+        const delay = getRetryDelay(response, attempt);
+        // Do not hold an Astro render for a long server-specified cooldown.
+        // The normal section fallback is safer than amplifying a rate limit.
+        if (delay <= 2_000) {
+          await new Promise((resolve) => setTimeout(resolve, delay));
+          continue;
+        }
+      }
+
+      const retryAfter = response.headers.get("Retry-After");
+      const rateLimit = response.headers.get("X-RateLimit-Remaining");
+      throw new Error(
+        `CMS request failed (${response.status}): ${url}` +
+        (retryAfter ? `; Retry-After: ${retryAfter}` : "") +
+        (rateLimit ? `; X-RateLimit-Remaining: ${rateLimit}` : ""),
+      );
+    }
+  })();
+
+  cmsInFlight.set(key, request);
+  try {
+    return await request;
+  } finally {
+    if (cmsInFlight.get(key) === request) cmsInFlight.delete(key);
+  }
 }
 
 async function wordpressCategoryId(category: string, endpoint = config.endpoint): Promise<number | null> {
@@ -279,7 +339,7 @@ async function fetchWordPressPosts(category: string, endpoint = config.endpoint)
   if (!categoryId) return null;
   const url = new URL(`${endpoint}/posts`);
   url.searchParams.set("categories", String(categoryId));
-  url.searchParams.set("per_page", "100");
+  url.searchParams.set("per_page", "25");
   url.searchParams.set("orderby", "date");
   url.searchParams.set("order", "asc");
   url.searchParams.set("_embed", "1");
@@ -561,7 +621,7 @@ export async function getPrograms(): Promise<Program[]> {
       import.meta.env.CMS_PROGRAMS_CATEGORY || "programs",
     );
     if (records === null) return defaultPrograms;
-    if (records.length === 0) return [];
+    if (records.length === 0) return defaultPrograms;
 
     // Program identity is determined only by its unique ID, never by location.
     // This allows multiple programs at the same venue to render as separate cards.
@@ -630,7 +690,7 @@ export async function getLocations(): Promise<Location[]> {
       import.meta.env.CMS_LOCATIONS_CATEGORY || "locations",
     );
     if (records === null) return defaultLocations;
-    if (records.length === 0) return [];
+    if (records.length === 0) return defaultLocations;
 
     const locations = [...defaultLocations];
     const seenIds = new Set<string>();
