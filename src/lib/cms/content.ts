@@ -315,6 +315,106 @@ export async function getHeroContent(): Promise<HeroContent> {
   }
 }
 
+const PROGRAM_STRING_FIELDS = [
+  "location",
+  "title",
+  "day",
+  "price",
+  "classes",
+  "grades",
+  "registerUrl",
+  "cardImage",
+  "cardImageAlt",
+  "perClassNote",
+  "schedule",
+  "scheduleNote",
+  "schools",
+  "pickupNote",
+  "eligibility",
+  "dates",
+  "exclusions",
+  "address",
+  "mapUrl",
+  "paymentTitle",
+  "paymentDetails",
+] as const;
+
+const REQUIRED_PROGRAM_TEXT_FIELDS = [
+  "id",
+  "location",
+  "title",
+  "day",
+  "price",
+  "classes",
+  "grades",
+  "registerUrl",
+  "schedule",
+  "eligibility",
+  "dates",
+  "address",
+  "mapUrl",
+  "paymentTitle",
+] as const;
+
+const PROGRAM_URL_FIELDS = ["registerUrl", "mapUrl"] as const;
+
+/**
+ * Validate untrusted CMS data before it is merged into the program collection.
+ * Existing built-in programs may be partially updated; new programs must
+ * provide the complete model so they never inherit another location's details.
+ */
+function validateProgramRecord(record: unknown, requireComplete: boolean): string[] {
+  if (!record || typeof record !== "object" || Array.isArray(record)) {
+    return ["record must be a JSON object"];
+  }
+
+  const candidate = record as Record<string, unknown>;
+  const errors: string[] = [];
+
+  for (const field of ["id", ...PROGRAM_STRING_FIELDS]) {
+    const value = candidate[field];
+    const required = field === "id" ||
+      (requireComplete && PROGRAM_STRING_FIELDS.includes(field as typeof PROGRAM_STRING_FIELDS[number]));
+
+    if (value === undefined || value === null) {
+      if (required) errors.push(`missing "${field}"`);
+      continue;
+    }
+
+    if (typeof value !== "string") {
+      errors.push(`"${field}" must be a string`);
+      continue;
+    }
+
+    const mustBeNonEmpty = field === "id" ||
+      REQUIRED_PROGRAM_TEXT_FIELDS.includes(field as typeof REQUIRED_PROGRAM_TEXT_FIELDS[number]);
+
+    if (mustBeNonEmpty && !value.trim()) {
+      errors.push(`"${field}" must not be empty`);
+      continue;
+    }
+
+    if (PROGRAM_URL_FIELDS.includes(field as typeof PROGRAM_URL_FIELDS[number]) && value.trim()) {
+      try {
+        const url = new URL(value);
+        if (url.protocol !== "http:" && url.protocol !== "https:") {
+          errors.push(`"${field}" must use http or https`);
+        }
+      } catch {
+        errors.push(`"${field}" must be a valid absolute URL`);
+      }
+    }
+  }
+
+  if (candidate.jerseyIncluded === undefined || candidate.jerseyIncluded === null) {
+    if (requireComplete) errors.push('missing "jerseyIncluded"');
+  } else if (typeof candidate.jerseyIncluded !== "boolean") {
+    errors.push('"jerseyIncluded" must be a boolean');
+  }
+
+  return errors;
+}
+
 export async function getPrograms(): Promise<Program[]> {
   try {
     const records = await fetchCollection<Partial<Program>>(
@@ -325,30 +425,57 @@ export async function getPrograms(): Promise<Program[]> {
     // Program identity is determined only by its unique ID, never by location.
     // This allows multiple programs at the same venue to render as separate cards.
     const programs = [...defaultPrograms];
-    records.forEach((record, index) => {
-      const id = String(record.id ?? "").trim();
-      const location = String(record.location ?? "").trim();
+    const seenIds = new Set<string>();
 
-      // Every CMS program must have a stable ID and a location to be displayed.
-      if (!id || !location) {
-        console.warn("Skipping CMS program without a valid ID or location:", record);
+    records.forEach((record) => {
+      const id = record && typeof record.id === "string" ? record.id.trim() : "";
+      const location = record && typeof record.location === "string"
+        ? record.location.trim()
+        : "";
+
+      if (!id) {
+        console.warn("Skipping CMS program with a missing or invalid ID:", record);
+        return;
+      }
+
+      // One CMS response should contain only one record for each program ID.
+      if (seenIds.has(id)) {
+        console.warn(`Skipping duplicate CMS program ID "${id}":`, record);
         return;
       }
 
       const matchingIndex = programs.findIndex((item) => item.id === id);
-      const fallback = matchingIndex >= 0 ? programs[matchingIndex] : defaultPrograms[0];
-      const normalized = {
-        ...fallback,
-        ...record,
-        id,
-        location,
-      };
+      const errors = validateProgramRecord(record, matchingIndex < 0);
 
-      if (matchingIndex >= 0) programs[matchingIndex] = normalized;
-      else programs.push(normalized);
+      if (!location && !errors.includes('"location" must not be empty')) {
+        errors.push('missing or invalid "location"');
+      }
+
+      if (errors.length) {
+        console.warn(
+          `Skipping invalid CMS program "${id}": ${errors.join(", ")}.`,
+          record,
+        );
+        return;
+      }
+
+      seenIds.add(id);
+
+      if (matchingIndex >= 0) {
+        // Partial CMS records can update an existing built-in program without
+        // removing fields that the CMS post does not intend to change.
+        programs[matchingIndex] = {
+          ...programs[matchingIndex],
+          ...record,
+          id,
+          location,
+        };
+      } else {
+        // New programs must be complete; never borrow Fort Greene's values.
+        programs.push(record as Program);
+      }
     });
 
-    // If every CMS record is invalid, retain the complete built-in collection.
     return programs.length ? programs : defaultPrograms;
   } catch (error) {
     console.error("Unable to load programs from CMS:", error);
