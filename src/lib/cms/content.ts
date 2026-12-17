@@ -321,16 +321,27 @@ export async function getPrograms(): Promise<Program[]> {
       import.meta.env.CMS_PROGRAMS_CATEGORY || "programs",
     );
     if (!records?.length) return defaultPrograms;
-    const programs = records.map((record, index) => ({
-      ...(defaultPrograms.find((item) =>
+
+    // Keep built-in cards that have not yet been replaced by a CMS post.
+    const programs = [...defaultPrograms];
+    records.forEach((record, index) => {
+      const matchingIndex = programs.findIndex((item) =>
         item.id === record.id ||
         item.location.toLowerCase() === String(record.location || "").toLowerCase()
-      ) ?? defaultPrograms[0]),
-      ...record,
-      id: String(record.id || `program-${index + 1}`),
-      location: String(record.location || ""),
-    })).filter((record) => record.location);
-    // An empty or entirely invalid CMS response must never erase the built-in cards.
+      );
+      const fallback = matchingIndex >= 0 ? programs[matchingIndex] : defaultPrograms[0];
+      const normalized = {
+        ...fallback,
+        ...record,
+        id: String(record.id || `program-${index + 1}`),
+        location: String(record.location || ""),
+      };
+      if (!normalized.location) return;
+      if (matchingIndex >= 0) programs[matchingIndex] = normalized;
+      else programs.push(normalized);
+    });
+
+    // If every CMS record is invalid, retain the complete built-in collection.
     return programs.length ? programs : defaultPrograms;
   } catch (error) {
     console.error("Unable to load programs from CMS:", error);
@@ -344,16 +355,27 @@ export async function getLocations(): Promise<Location[]> {
       import.meta.env.CMS_LOCATIONS_CATEGORY || "locations",
     );
     if (!records?.length) return defaultLocations;
-    const locations = records.map((record, index) => ({
-      ...(defaultLocations.find((item) =>
+
+    // Keep built-in cards that have not yet been replaced by a CMS post.
+    const locations = [...defaultLocations];
+    records.forEach((record, index) => {
+      const matchingIndex = locations.findIndex((item) =>
         item.id === record.id ||
         item.name.toLowerCase() === String(record.name || "").toLowerCase()
-      ) ?? defaultLocations[0]),
-      ...record,
-      id: String(record.id || `location-${index + 1}`),
-      name: String(record.name || ""),
-    })).filter((record) => record.name);
-    // An empty or entirely invalid CMS response must never erase the built-in cards.
+      );
+      const fallback = matchingIndex >= 0 ? locations[matchingIndex] : defaultLocations[0];
+      const normalized = {
+        ...fallback,
+        ...record,
+        id: String(record.id || `location-${index + 1}`),
+        name: String(record.name || ""),
+      };
+      if (!normalized.name) return;
+      if (matchingIndex >= 0) locations[matchingIndex] = normalized;
+      else locations.push(normalized);
+    });
+
+    // If every CMS record is invalid, retain the complete built-in collection.
     return locations.length ? locations : defaultLocations;
   } catch (error) {
     console.error("Unable to load locations from CMS:", error);
