@@ -289,6 +289,83 @@ async function fetchCollection<T>(collection: string): Promise<T[] | null> {
   throw new Error(`Unsupported CMS provider "${config.provider}". Use "wordpress" or "rest".`);
 }
 
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function isValidUrl(value: string, allowRelative = false): boolean {
+  if (allowRelative && value.startsWith("/") && !value.startsWith("//")) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function validateLocationRecord(record: unknown, requireComplete: boolean): string[] {
+  if (!isRecord(record)) return ["record must be a JSON object"];
+  const errors: string[] = [];
+  const requiredFields = ["id", "name", "label", "address", "city", "mapUrl"];
+  const stringFields = [
+    "id", "name", "label", "address", "city", "phone",
+    "phoneLink", "image", "imageAlt", "mapUrl",
+  ];
+
+  for (const field of stringFields) {
+    const value = record[field];
+    const required = requiredFields.includes(field) && (requireComplete || field === "id");
+    if (value === undefined) {
+      if (required) errors.push(`missing "${field}"`);
+      continue;
+    }
+    if (typeof value !== "string") {
+      errors.push(`"${field}" must be a string`);
+      continue;
+    }
+    if (requiredFields.includes(field) && !value.trim()) {
+      errors.push(`"${field}" must not be empty`);
+    }
+    if ((field === "mapUrl" || field === "image") && value.trim() && !isValidUrl(value, field === "image")) {
+      errors.push(`"${field}" must be a valid http(s) URL${field === "image" ? " or root-relative path" : ""}`);
+    }
+  }
+  return errors;
+}
+
+function validateCoachRecord(record: unknown): string[] {
+  if (!isRecord(record)) return ["record must be an object"];
+  const errors: string[] = [];
+  if (typeof record.id !== "string" && typeof record.id !== "number") errors.push('"id" must be a string or number');
+  for (const field of ["name", "role", "description", "imageAlt"]) {
+    if (typeof record[field] !== "string") errors.push(`"${field}" must be a string`);
+  }
+  if (typeof record.name === "string" && !record.name.trim()) errors.push('"name" must not be empty');
+  if (record.image !== undefined && record.image !== null) {
+    if (typeof record.image !== "string" || (record.image.trim() && !isValidUrl(record.image, true))) {
+      errors.push('"image" must be a valid http(s) URL or root-relative path');
+    }
+  }
+  return errors;
+}
+
+function validateTestimonialRecord(record: unknown): string[] {
+  if (!isRecord(record)) return ["record must be an object"];
+  const errors: string[] = [];
+  if (typeof record.id !== "string" && typeof record.id !== "number") errors.push('"id" must be a string or number');
+  for (const field of ["name", "quote", "source"]) {
+    if (typeof record[field] !== "string") errors.push(`"${field}" must be a string`);
+    else if (!record[field].trim()) errors.push(`"${field}" must not be empty`);
+  }
+  if (record.role !== undefined && typeof record.role !== "string") errors.push('"role" must be a string');
+  if (record.rating !== undefined &&
+      (typeof record.rating !== "number" || !Number.isInteger(record.rating) || record.rating < 1 || record.rating > 5)) {
+    errors.push('"rating" must be a whole number from 1 to 5');
+  }
+  return errors;
+}
+
 export async function getHeroContent(): Promise<HeroContent> {
   try {
     if (config.provider === "wordpress") {
@@ -298,17 +375,40 @@ export async function getHeroContent(): Promise<HeroContent> {
       const pages = await fetchJson<CmsPost[]>(url);
       const page = pages[0];
       const media = page?._embedded?.["wp:featuredmedia"]?.[0];
-      if (media?.source_url) {
-        return {
-          image: media.source_url,
-          imageAlt: cleanText(media.alt_text ?? "") || defaultHero.imageAlt,
-          imagePosition: cleanText(String(page?.acf?.image_position ?? "")) || defaultHero.imagePosition,
-        };
+      if (!media?.source_url || !isValidUrl(media.source_url)) {
+        if (page) console.warn("Ignoring invalid CMS hero image; using the built-in hero instead.", page);
+        return defaultHero;
       }
+      const imageAlt = cleanText(media.alt_text ?? "") || defaultHero.imageAlt;
+      const rawPosition = page?.acf?.image_position;
+      const imagePosition = typeof rawPosition === "string" && rawPosition.trim()
+        ? rawPosition.trim()
+        : defaultHero.imagePosition;
+      return { image: media.source_url, imageAlt, imagePosition };
+    }
+
+    const items = await fetchCollection<unknown>("hero");
+    if (!items?.length) return defaultHero;
+    const candidate = items[0];
+    if (!isRecord(candidate)) {
+      console.warn("Ignoring invalid CMS hero record; using the built-in hero instead.", candidate);
       return defaultHero;
     }
-    const items = await fetchCollection<HeroContent>("hero");
-    return items?.[0] ? { ...defaultHero, ...items[0] } : defaultHero;
+
+    const errors: string[] = [];
+    for (const field of ["image", "imageAlt", "imagePosition"]) {
+      if (typeof candidate[field] !== "string" || !candidate[field].trim()) {
+        errors.push(`"${field}" must be a non-empty string`);
+      }
+    }
+    if (typeof candidate.image === "string" && !isValidUrl(candidate.image, true)) {
+      errors.push('"image" must be a valid http(s) URL or root-relative path');
+    }
+    if (errors.length) {
+      console.warn(`Ignoring invalid CMS hero record: ${errors.join(", ")}.`, candidate);
+      return defaultHero;
+    }
+    return candidate as unknown as HeroContent;
   } catch (error) {
     console.error("Unable to load hero content from CMS:", error);
     return defaultHero;
@@ -490,31 +590,57 @@ export async function getPrograms(): Promise<Program[]> {
 
 export async function getLocations(): Promise<Location[]> {
   try {
-    const records = await fetchCollection<Partial<Location>>(
+    const records = await fetchCollection<unknown>(
       import.meta.env.CMS_LOCATIONS_CATEGORY || "locations",
     );
     if (!records?.length) return defaultLocations;
 
-    // Keep built-in cards that have not yet been replaced by a CMS post.
     const locations = [...defaultLocations];
-    records.forEach((record, index) => {
+    const seenIds = new Set<string>();
+
+    records.forEach((record) => {
+      if (!isRecord(record)) {
+        console.warn("Skipping invalid CMS location: record must be a JSON object.", record);
+        return;
+      }
+
+      const rawId = typeof record.id === "string" ? record.id.trim() : "";
+      const rawName = typeof record.name === "string" ? record.name.trim() : "";
       const matchingIndex = locations.findIndex((item) =>
-        item.id === record.id ||
-        item.name.toLowerCase() === String(record.name || "").toLowerCase()
+        (rawId && item.id === rawId) ||
+        (rawName && item.name.toLowerCase() === rawName.toLowerCase())
       );
-      const fallback = matchingIndex >= 0 ? locations[matchingIndex] : defaultLocations[0];
-      const normalized = {
-        ...fallback,
-        ...record,
-        id: String(record.id || `location-${index + 1}`),
-        name: String(record.name || ""),
+      const id = rawId || (matchingIndex >= 0 ? locations[matchingIndex].id : "");
+      const normalizedRecord = { ...record, id, name: rawName };
+      const errors = validateLocationRecord(normalizedRecord, matchingIndex < 0);
+
+      if (!id) errors.push('new location requires a unique non-empty "id"');
+      if (id && seenIds.has(id)) errors.push(`duplicate location ID "${id}"`);
+
+      if (errors.length) {
+        console.warn(`Skipping invalid CMS location: ${errors.join(", ")}.`, record);
+        return;
+      }
+
+      seenIds.add(id);
+      const fallback = matchingIndex >= 0 ? locations[matchingIndex] : undefined;
+      const normalized: Location = {
+        id,
+        name: rawName,
+        label: typeof record.label === "string" ? record.label : fallback?.label ?? "",
+        address: typeof record.address === "string" ? record.address : fallback?.address ?? "",
+        city: typeof record.city === "string" ? record.city : fallback?.city ?? "",
+        phone: typeof record.phone === "string" ? record.phone : fallback?.phone ?? "",
+        phoneLink: typeof record.phoneLink === "string" ? record.phoneLink : fallback?.phoneLink ?? "",
+        image: typeof record.image === "string" ? record.image : fallback?.image ?? "",
+        imageAlt: typeof record.imageAlt === "string" ? record.imageAlt : fallback?.imageAlt ?? "",
+        mapUrl: typeof record.mapUrl === "string" ? record.mapUrl : fallback?.mapUrl ?? "",
       };
-      if (!normalized.name) return;
+
       if (matchingIndex >= 0) locations[matchingIndex] = normalized;
       else locations.push(normalized);
     });
 
-    // If every CMS record is invalid, retain the complete built-in collection.
     return locations.length ? locations : defaultLocations;
   } catch (error) {
     console.error("Unable to load locations from CMS:", error);
@@ -524,48 +650,56 @@ export async function getLocations(): Promise<Location[]> {
 
 export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: boolean }> {
   try {
-    // Preserve the original Coaches-specific WordPress connection while allowing
-    // the other homepage sections to use the shared CMS provider.
-    const provider = (
-      import.meta.env.COACHES_CMS_PROVIDER || "wordpress"
-    ).trim().toLowerCase();
-    const endpoint = (
-      import.meta.env.COACHES_CMS_ENDPOINT || WORDPRESS_ENDPOINT
-    ).replace(/\/$/, "");
+    const provider = (import.meta.env.COACHES_CMS_PROVIDER || "wordpress").trim().toLowerCase();
+    const endpoint = (import.meta.env.COACHES_CMS_ENDPOINT || WORDPRESS_ENDPOINT).replace(/\/$/, "");
     const category =
       import.meta.env.COACHES_CMS_CATEGORY ||
       import.meta.env.CMS_COACHES_CATEGORY ||
       "34134";
 
+    let candidates: unknown[];
     if (provider === "wordpress") {
       const posts = await fetchWordPressPosts(category, endpoint);
       if (posts === null) return { coaches: [], cmsAvailable: true };
-      const coaches = posts.map((post) => {
+      candidates = posts.map((post) => {
         const media = post._embedded?.["wp:featuredmedia"]?.[0];
         const name = cleanText(post.title?.rendered ?? "");
         return {
           id: post.id,
           name,
-          role: cleanText(String(post.acf?.role || post.meta?.coach_role || "")) || "HOOPSKLUB COACH",
+          role: cleanText(typeof post.acf?.role === "string" ? post.acf.role : String(post.meta?.coach_role ?? "")) || "HOOPSKLUB COACH",
           description: cleanText(post.excerpt?.rendered ?? ""),
           image: media?.source_url || post.jetpack_featured_media_url || undefined,
           imageAlt: cleanText(media?.alt_text ?? "") || `Portrait of ${name}`,
         };
-      }).filter((coach) => coach.name);
-      return { coaches, cmsAvailable: true };
-    }
-
-    if (provider === "rest") {
+      });
+    } else if (provider === "rest") {
       const response = await fetchJson<Coach[] | { items?: Coach[] }>(
         new URL(`${endpoint}/coaches`),
       );
-      const coaches = Array.isArray(response)
-        ? response
-        : Array.isArray(response.items) ? response.items : [];
-      return { coaches, cmsAvailable: true };
+      candidates = Array.isArray(response) ? response : Array.isArray(response.items) ? response.items : [];
+    } else {
+      throw new Error(`Unsupported Coaches CMS provider "${provider}". Use "wordpress" or "rest".`);
     }
 
-    throw new Error(`Unsupported Coaches CMS provider "${provider}". Use "wordpress" or "rest".`);
+    const coaches: Coach[] = [];
+    const seenIds = new Set<string>();
+    for (const candidate of candidates) {
+      const errors = validateCoachRecord(candidate);
+      if (errors.length) {
+        console.warn(`Skipping invalid CMS coach: ${errors.join(", ")}.`, candidate);
+        continue;
+      }
+      const coach = candidate as Coach;
+      const id = String(coach.id);
+      if (seenIds.has(id)) {
+        console.warn(`Skipping duplicate CMS coach ID "${id}".`, candidate);
+        continue;
+      }
+      seenIds.add(id);
+      coaches.push(coach);
+    }
+    return { coaches, cmsAvailable: true };
   } catch (error) {
     console.error("Unable to load coaches from CMS:", error);
     return { coaches: [], cmsAvailable: false };
@@ -575,23 +709,47 @@ export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: bo
 export async function getTestimonials(): Promise<{ testimonials: Testimonial[]; cmsAvailable: boolean }> {
   try {
     const category = import.meta.env.CMS_TESTIMONIALS_CATEGORY || "testimonials";
+    let candidates: unknown[];
+
     if (config.provider === "wordpress") {
       const posts = await fetchWordPressPosts(category);
       if (posts === null) return { testimonials: [], cmsAvailable: true };
-      const testimonials = [...posts].reverse().map((post) => ({
-        id: post.id,
-        name: cleanText(post.title?.rendered ?? ""),
-        quote: cleanText(post.content?.rendered ?? ""),
-        role: cleanText(post.excerpt?.rendered ?? ""),
-        source: cleanText(String(post.acf?.source || post.meta?.testimonial_source || "HOOPSKLUB")),
-        ...(post.acf?.rating || post.meta?.testimonial_rating
-          ? { rating: Math.min(5, Math.max(1, Math.round(Number(post.acf?.rating || post.meta?.testimonial_rating)))) }
-          : {}),
-      })).filter((item) => item.name && item.quote);
-      return { testimonials, cmsAvailable: true };
+      candidates = [...posts].reverse().map((post) => {
+        const rawRating = post.acf?.rating ?? post.meta?.testimonial_rating;
+        const rating = rawRating === undefined || rawRating === null || rawRating === ""
+          ? undefined
+          : Number(rawRating);
+        return {
+          id: post.id,
+          name: cleanText(post.title?.rendered ?? ""),
+          quote: cleanText(post.content?.rendered ?? ""),
+          role: cleanText(post.excerpt?.rendered ?? ""),
+          source: cleanText(String(post.acf?.source || post.meta?.testimonial_source || "HOOPSKLUB")),
+          ...(rating === undefined ? {} : { rating }),
+        };
+      });
+    } else {
+      candidates = await fetchCollection<unknown>("testimonials") ?? [];
     }
-    const records = await fetchCollection<Testimonial>("testimonials");
-    return { testimonials: records ?? [], cmsAvailable: true };
+
+    const testimonials: Testimonial[] = [];
+    const seenIds = new Set<string>();
+    for (const candidate of candidates) {
+      const errors = validateTestimonialRecord(candidate);
+      if (errors.length) {
+        console.warn(`Skipping invalid CMS testimonial: ${errors.join(", ")}.`, candidate);
+        continue;
+      }
+      const testimonial = candidate as Testimonial;
+      const id = String(testimonial.id);
+      if (seenIds.has(id)) {
+        console.warn(`Skipping duplicate CMS testimonial ID "${id}".`, candidate);
+        continue;
+      }
+      seenIds.add(id);
+      testimonials.push(testimonial);
+    }
+    return { testimonials, cmsAvailable: true };
   } catch (error) {
     console.error("Unable to load testimonials from CMS:", error);
     return { testimonials: [], cmsAvailable: false };
