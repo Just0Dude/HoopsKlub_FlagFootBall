@@ -274,9 +274,17 @@ async function fetchCollection<T>(collection: string): Promise<T[] | null> {
   if (config.provider === "wordpress") {
     const posts = await fetchWordPressPosts(collection);
     if (posts === null) return null;
-    return posts
-      .map((post) => parseJsonContent<T>(post.content?.rendered ?? ""))
-      .filter((item): item is T => item !== null);
+    return posts.flatMap((post) => {
+      const item = parseJsonContent<T>(post.content?.rendered ?? "");
+      if (item === null) {
+        console.warn(
+          `Skipping CMS post ${post.id} because its Code block does not contain valid JSON.`,
+          { id: post.id, slug: post.slug },
+        );
+        return [];
+      }
+      return [item];
+    });
   }
 
   if (config.provider === "rest") {
