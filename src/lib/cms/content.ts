@@ -337,13 +337,24 @@ async function fetchWordPressPosts(category: string, endpoint = config.endpoint)
   assertCmsConfig();
   const categoryId = await wordpressCategoryId(category, endpoint);
   if (!categoryId) return null;
-  const url = new URL(`${endpoint}/posts`);
-  url.searchParams.set("categories", String(categoryId));
-  url.searchParams.set("per_page", "25");
-  url.searchParams.set("orderby", "date");
-  url.searchParams.set("order", "asc");
-  url.searchParams.set("_embed", "1");
-  return fetchJson<CmsPost[]>(url);
+  const posts: CmsPost[] = [];
+  const pageSize = 25;
+  // Fetch in smaller pages to keep responses light without silently dropping
+  // CMS records when a client has more than 25 entries in a category.
+  for (let page = 1; page <= 20; page += 1) {
+    const url = new URL(`${endpoint}/posts`);
+    url.searchParams.set("categories", String(categoryId));
+    url.searchParams.set("per_page", String(pageSize));
+    url.searchParams.set("page", String(page));
+    url.searchParams.set("orderby", "date");
+    url.searchParams.set("order", "asc");
+    url.searchParams.set("_embed", "1");
+
+    const pagePosts = await fetchJson<CmsPost[]>(url);
+    posts.push(...pagePosts);
+    if (pagePosts.length < pageSize) break;
+  }
+  return posts;
 }
 
 async function fetchCollection<T>(collection: string): Promise<T[] | null> {
