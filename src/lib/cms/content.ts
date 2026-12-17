@@ -89,23 +89,38 @@ interface CmsConfig {
   endpoint: string;
 }
 
-const WORDPRESS_ENDPOINT =
-  "https://public-api.wordpress.com/wp/v2/sites/259596257";
-
+// All homepage sections use this one build-time CMS configuration.
+// Deliberately do not provide a default endpoint: an unconfigured build must
+// use local fallback content rather than silently reading a developer's CMS.
 const config: CmsConfig = {
-  provider: (
-    import.meta.env.CMS_PROVIDER ||
-    import.meta.env.COACHES_CMS_PROVIDER ||
-    import.meta.env.TESTIMONIALS_CMS_PROVIDER ||
-    "wordpress"
-  ).trim().toLowerCase(),
-  endpoint: (
-    import.meta.env.CMS_ENDPOINT ||
-    import.meta.env.COACHES_CMS_ENDPOINT ||
-    import.meta.env.TESTIMONIALS_CMS_ENDPOINT ||
-    WORDPRESS_ENDPOINT
-  ).replace(/\/$/, ""),
+  provider: (import.meta.env.CMS_PROVIDER || "").trim().toLowerCase(),
+  endpoint: (import.meta.env.CMS_ENDPOINT || "").trim().replace(/\/+$/, ""),
 };
+
+function assertCmsConfig(): void {
+  if (!config.provider || !config.endpoint) {
+    throw new Error(
+      "CMS is not configured. Set CMS_PROVIDER and CMS_ENDPOINT in the build environment.",
+    );
+  }
+
+  if (config.provider !== "wordpress" && config.provider !== "rest") {
+    throw new Error(
+      `Unsupported CMS provider "${config.provider}". Use "wordpress" or "rest".`,
+    );
+  }
+
+  let endpoint: URL;
+  try {
+    endpoint = new URL(config.endpoint);
+  } catch {
+    throw new Error("CMS_ENDPOINT must be a valid absolute URL.");
+  }
+
+  if (endpoint.protocol !== "http:" && endpoint.protocol !== "https:") {
+    throw new Error("CMS_ENDPOINT must use http or https.");
+  }
+}
 
 export const defaultHero: HeroContent = {
   image: "/images/Flag_Football.webp",
@@ -259,6 +274,7 @@ async function wordpressCategoryId(category: string, endpoint = config.endpoint)
 }
 
 async function fetchWordPressPosts(category: string, endpoint = config.endpoint): Promise<CmsPost[] | null> {
+  assertCmsConfig();
   const categoryId = await wordpressCategoryId(category, endpoint);
   if (!categoryId) return null;
   const url = new URL(`${endpoint}/posts`);
@@ -271,6 +287,7 @@ async function fetchWordPressPosts(category: string, endpoint = config.endpoint)
 }
 
 async function fetchCollection<T>(collection: string): Promise<T[] | null> {
+  assertCmsConfig();
   if (config.provider === "wordpress") {
     const posts = await fetchWordPressPosts(collection);
     if (posts === null) return null;
@@ -385,6 +402,7 @@ function validateTestimonialRecord(record: unknown): string[] {
 
 export async function getHeroContent(): Promise<HeroContent> {
   try {
+    assertCmsConfig();
     if (config.provider === "wordpress") {
       const url = new URL(`${config.endpoint}/pages`);
       url.searchParams.set("slug", "home-hero");
@@ -667,16 +685,12 @@ export async function getLocations(): Promise<Location[]> {
 
 export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: boolean }> {
   try {
-    const provider = (import.meta.env.COACHES_CMS_PROVIDER || "wordpress").trim().toLowerCase();
-    const endpoint = (import.meta.env.COACHES_CMS_ENDPOINT || WORDPRESS_ENDPOINT).replace(/\/$/, "");
-    const category =
-      import.meta.env.COACHES_CMS_CATEGORY ||
-      import.meta.env.CMS_COACHES_CATEGORY ||
-      "34134";
+    assertCmsConfig();
+    const category = import.meta.env.CMS_COACHES_CATEGORY || "coaches";
 
     let candidates: unknown[];
-    if (provider === "wordpress") {
-      const posts = await fetchWordPressPosts(category, endpoint);
+    if (config.provider === "wordpress") {
+      const posts = await fetchWordPressPosts(category);
       if (posts === null) return { coaches: [], cmsAvailable: true };
       candidates = posts.map((post) => {
         const media = post._embedded?.["wp:featuredmedia"]?.[0];
@@ -690,9 +704,9 @@ export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: bo
           imageAlt: cleanText(media?.alt_text ?? "") || `Portrait of ${name}`,
         };
       });
-    } else if (provider === "rest") {
+    } else if (config.provider === "rest") {
       const response = await fetchJson<Coach[] | { items?: Coach[] }>(
-        new URL(`${endpoint}/coaches`),
+        new URL(`${config.endpoint}/coaches`),
       );
       candidates = Array.isArray(response) ? response : Array.isArray(response.items) ? response.items : [];
     } else {
@@ -725,6 +739,7 @@ export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: bo
 
 export async function getTestimonials(): Promise<{ testimonials: Testimonial[]; cmsAvailable: boolean }> {
   try {
+    assertCmsConfig();
     const category = import.meta.env.CMS_TESTIMONIALS_CATEGORY || "testimonials";
     let candidates: unknown[];
 
