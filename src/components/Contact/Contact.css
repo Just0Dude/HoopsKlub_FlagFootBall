@@ -122,11 +122,13 @@
   border-radius: inherit;
   background: conic-gradient(
     from var(--contact-card-angle),
-    transparent 0deg 245deg,
-    rgba(255, 84, 37, 0.22) 270deg,
-    rgba(255, 112, 72, 1) 300deg,
-    rgba(255, 84, 37, 0.72) 320deg,
-    transparent 345deg 360deg
+    transparent 0deg 225deg,
+    rgba(255, 84, 37, 0.48) 265deg,
+    rgba(255, 112, 72, 1) 292deg,
+    rgba(255, 205, 178, 1) 300deg,
+    rgba(255, 84, 37, 1) 310deg,
+    rgba(255, 84, 37, 0.55) 332deg,
+    transparent 355deg 360deg
   );
   content: "";
   pointer-events: none;
@@ -150,7 +152,9 @@
   border-color: rgba(255, 87, 34, 0.42);
   box-shadow:
     0 30px 85px rgba(0, 0, 0, 0.34),
-    0 0 34px rgba(255, 87, 34, 0.18);
+    0 0 24px rgba(255, 87, 34, 0.28),
+    0 0 55px rgba(255, 87, 34, 0.38),
+    0 0 95px rgba(255, 87, 34, 0.2);
 }
 
 .contact-form-card:hover::before {
