@@ -84,7 +84,7 @@ To add, edit, remove, or reorder locations, use the same post workflow described
 
 ## Coaches
 
-The current Coaches category remains unchanged (`CMS_COACHES_CATEGORY=34134`, or the legacy `COACHES_CMS_CATEGORY=34134`). Coaches also supports its original section-specific provider and endpoint settings (`COACHES_CMS_PROVIDER=wordpress` and `COACHES_CMS_ENDPOINT=https://public-api.wordpress.com/wp/v2/sites/259596257`), which take precedence over the shared provider settings. Continue creating/editing regular WordPress posts in that category:
+The current Coaches category remains unchanged (`34134`). Coaches now defaults directly to its original WordPress.com connection and this category, so no additional local `.env` edits are required. If needed, `COACHES_CMS_PROVIDER`, `COACHES_CMS_ENDPOINT`, and `COACHES_CMS_CATEGORY` can still override those defaults independently of the shared CMS settings. Continue creating/editing regular WordPress posts in that category:
 - Post title → coach name
 - Post excerpt → coach description
 - Featured image → coach photo
