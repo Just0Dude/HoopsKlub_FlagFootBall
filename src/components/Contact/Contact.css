@@ -123,21 +123,21 @@
   background: conic-gradient(
     from var(--contact-card-angle),
     transparent 0deg 245deg,
-    rgba(255, 84, 37, 0.08) 275deg,
-    rgba(255, 112, 72, 0.72) 302deg,
-    rgba(255, 84, 37, 0.2) 320deg,
+    rgba(255, 84, 37, 0.22) 270deg,
+    rgba(255, 112, 72, 1) 300deg,
+    rgba(255, 84, 37, 0.72) 320deg,
     transparent 345deg 360deg
   );
   content: "";
   pointer-events: none;
-  opacity: 0.78;
+  opacity: 0;
+  animation: contact-card-light-orbit 8s linear infinite paused;
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  transition: opacity 0.45s ease;
-  animation: contact-card-light-orbit 8s linear infinite;
+  transition: opacity 0.3s ease;
 }
 
 .contact-form-card > * {
@@ -150,11 +150,12 @@
   border-color: rgba(255, 87, 34, 0.42);
   box-shadow:
     0 30px 85px rgba(0, 0, 0, 0.34),
-    0 0 28px rgba(255, 87, 34, 0.09);
+    0 0 34px rgba(255, 87, 34, 0.18);
 }
 
 .contact-form-card:hover::before {
   opacity: 1;
+  animation-play-state: running;
 }
 
 @keyframes contact-card-light-orbit {
@@ -329,8 +330,13 @@
 
   .contact-form-card::before {
     animation: none;
-    opacity: 0.28;
+    opacity: 0;
     transition: none;
+  }
+
+  .contact-form-card:hover::before,
+  .contact-form-card:focus-within::before {
+    opacity: 1;
   }
 
   .contact-form-card:hover {
