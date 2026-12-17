@@ -29,9 +29,10 @@ const reveal = (elements, direction = "bottom", options = {}) => {
       "--hk-reveal-delay",
       `${index * (options.stagger ?? 280)}ms`,
     );
-    element.classList.add("hk-scroll-reveal");
   });
 
+  // Construct the observer before hiding anything. If observer creation fails,
+  // the cards remain visible instead of being stranded in a hidden state.
   const observer = new IntersectionObserver(
     (entries, activeObserver) => {
       entries.forEach((entry) => {
@@ -56,7 +57,10 @@ const reveal = (elements, direction = "bottom", options = {}) => {
     },
   );
 
-  items.forEach((element) => observer.observe(element));
+  items.forEach((element) => {
+    element.classList.add("hk-scroll-reveal");
+    observer.observe(element);
+  });
   revealGroups.push({ items, observer });
 }
 
