@@ -220,28 +220,28 @@
   position: absolute;
   z-index: 0;
   inset: 0;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   pointer-events: none;
 }
 
 .testimonials__decoration-quote {
-  position: absolute;
-  top: 73%;
-  left: 0;
+  position: relative;
   display: block;
   width: 100%;
   color: rgba(255, 84, 37, 0.075);
   font-family: Georgia, serif;
   font-size: clamp(36rem, 96vw, 110rem);
   font-weight: 700;
-  line-height: 0.8;
+  line-height: 1;
   opacity: 0;
   text-align: center;
   white-space: nowrap;
   text-shadow:
     0 0 55px rgba(255, 84, 37, 0.12),
     0 0 120px rgba(255, 84, 37, 0.075);
-  transform: translateY(-50%) scale(0.94);
+  transform: scale(0.94);
 }
 
 /* Keep the section content above the decorative layer. */
@@ -260,7 +260,7 @@
 @keyframes testimonials-quote-enter {
   to {
     opacity: 1;
-    transform: translateY(-50%) scale(1);
+    transform: scale(1);
   }
 }
 
