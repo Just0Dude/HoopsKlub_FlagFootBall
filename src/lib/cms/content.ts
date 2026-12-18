@@ -12,6 +12,17 @@ export interface HeroContent {
   imagePosition: string;
 }
 
+export interface WhoWeAreStat {
+  value: string;
+  label: string;
+}
+
+export interface WhoWeAreContent {
+  eyebrow: string;
+  description: string;
+  stats: WhoWeAreStat[];
+}
+
 export interface Program {
   id: string;
   location: string;
@@ -126,6 +137,18 @@ export const defaultHero: HeroContent = {
   image: "/images/Flag_Football.webp",
   imageAlt: "Flag football players competing on the field",
   imagePosition: "center",
+};
+
+export const defaultWhoWeAre: WhoWeAreContent = {
+  eyebrow: "BY HOOPERS, FOR THE HOOPERS!",
+  description:
+    "At HoopsKlub, we believe sports are about more than just competition. They're an opportunity to grow, build confidence, develop new skills, and create lasting connections. Through our Flag Football program, we're bringing players together to experience the game, challenge themselves, and develop both on and off the field.",
+  stats: [
+    { value: "2", label: "Locations in NYC" },
+    { value: "2", label: "Programs" },
+    { value: "7", label: "Days a week" },
+    { value: "8", label: "years old and up" },
+  ],
 };
 
 export const defaultPrograms: Program[] = [
@@ -469,6 +492,61 @@ function validateTestimonialRecord(record: unknown): string[] {
     errors.push('"rating" must be a whole number from 1 to 5');
   }
   return errors;
+}
+
+/**
+ * Load Who We Are copy and statistics with the existing content as safe defaults.
+ * The first valid record in the configured category supplies the editable copy.
+ */
+export async function getWhoWeAreContent(): Promise<WhoWeAreContent> {
+  try {
+    const records = await fetchCollection<unknown>(
+      import.meta.env.CMS_WHO_WE_ARE_CATEGORY || "who-we-are",
+    );
+    if (!records?.length) return defaultWhoWeAre;
+
+    const candidate = records[0];
+    if (!isRecord(candidate)) return defaultWhoWeAre;
+
+    const eyebrow = candidate.eyebrow === undefined ? defaultWhoWeAre.eyebrow
+      : typeof candidate.eyebrow === "string" ? candidate.eyebrow : null;
+    const description = candidate.description === undefined ? defaultWhoWeAre.description
+      : typeof candidate.description === "string" ? candidate.description : null;
+    if (eyebrow === null || description === null) {
+      console.warn("Ignoring invalid Who We Are CMS text; using built-in content.", candidate);
+      return defaultWhoWeAre;
+    }
+
+    let stats = defaultWhoWeAre.stats.map((stat) => ({ ...stat }));
+    if (candidate.stats !== undefined) {
+      if (!Array.isArray(candidate.stats) || candidate.stats.length !== 4) {
+        console.warn("Who We Are CMS stats must contain exactly four items; using built-in stats.");
+      } else {
+        const normalized: WhoWeAreStat[] = [];
+        for (let i = 0; i < candidate.stats.length; i += 1) {
+          const item = candidate.stats[i];
+          if (!isRecord(item)) {
+            console.warn("Invalid Who We Are statistic; using built-in stats.", item);
+            return { eyebrow, description, stats: defaultWhoWeAre.stats };
+          }
+          const value = item.value === undefined ? defaultWhoWeAre.stats[i].value
+            : typeof item.value === "string" ? item.value : null;
+          const label = item.label === undefined ? defaultWhoWeAre.stats[i].label
+            : typeof item.label === "string" ? item.label : null;
+          if (value === null || label === null) {
+            console.warn("Invalid Who We Are statistic; using built-in stats.", item);
+            return { eyebrow, description, stats: defaultWhoWeAre.stats };
+          }
+          normalized.push({ value, label });
+        }
+        stats = normalized;
+      }
+    }
+    return { eyebrow, description, stats };
+  } catch (error) {
+    console.error("Unable to load Who We Are content from CMS:", error);
+    return defaultWhoWeAre;
+  }
 }
 
 export async function getHeroContent(): Promise<HeroContent> {
