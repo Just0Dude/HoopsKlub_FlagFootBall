@@ -20,6 +20,8 @@ const {
     <meta name="description" content={description} />
 
     <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link rel="alternate icon" href="/icons/favicon.ico" />
 
     <title>{title}</title>
 
@@ -38,12 +40,13 @@ const {
 
     <slot />
 
-    <Contact />
+    <Contact
+      email={import.meta.env.PUBLIC_CONTACT_EMAIL}
+      phone={import.meta.env.PUBLIC_CONTACT_PHONE}
+    />
 
     <Footer />
 
-    <script>
-      import "../scripts/scroll-reveals.js";
-    </script>
+    <script src="../scripts/scroll-reveals.js"></script>
   </body>
 </html>

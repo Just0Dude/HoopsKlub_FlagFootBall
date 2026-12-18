@@ -108,19 +108,4 @@ const {
   </div>
 </section>
 
-<script>
-  const form = document.querySelector<HTMLFormElement>("#contact-inquiry-form");
-  const status = document.querySelector<HTMLElement>("#contact-form-status");
-
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    if (status) {
-      status.textContent =
-        "The inquiry form is ready, but message delivery has not been connected yet. Your message has not been sent.";
-      status.dataset.state = "notice";
-    }
-  });
-</script>
+<script src="./Contact.js"></script>

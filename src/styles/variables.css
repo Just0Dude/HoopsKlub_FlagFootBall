@@ -34,4 +34,19 @@
   ========================================= */
 
   --color-background: #080808;
+  --color-text-primary: #ffffff;
+  --color-orange: #ff5425;
+  --color-black: #000000;
+  --color-background-secondary: #141414;
+
+  --font-size-base: 1rem;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  --container-max-width: 1440px;
+
+  --focus-outline: 2px solid #ff5425;
+  --focus-outline-offset: 3px;
+  --selection-background: #ff5425;
+  --selection-text: #ffffff;
 }

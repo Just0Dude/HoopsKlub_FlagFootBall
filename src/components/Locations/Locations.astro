@@ -51,7 +51,7 @@ const locations = await getLocations();
               <Button href={location.mapUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="medium" arrow class="location-card__directions">
                 GET DIRECTIONS
               </Button>
-              <Button type="button" variant="secondary" size="medium" arrow disabled class="location-card__programs" title="Program links coming soon">
+              <Button href="#program" variant="secondary" size="medium" arrow class="location-card__programs" data-location-program-link={location.name} aria-label={`See programs at ${location.name}`}>
                 SEE PROGRAMS
               </Button>
             </div>

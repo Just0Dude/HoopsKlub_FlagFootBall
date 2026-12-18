@@ -86,6 +86,36 @@
   line-height: 1.7;
 }
 
+/* Location filter feedback */
+.programs__filter-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: -25px 0 28px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 84, 37, 0.3);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 84, 37, 0.06);
+}
+.programs__filter-status[hidden] { display: none; }
+.programs__filter-status p { margin: 0; }
+.programs__filter-clear {
+  flex-shrink: 0;
+  padding: 4px 0;
+  border: 0;
+  color: #ff7048;
+  background: transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.program-card[hidden] { display: none; }
+
 /* Cards */
 
 .programs__grid {
@@ -639,6 +669,12 @@
 }
 
 @media (max-width: 600px) {
+  .programs__filter-status {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: -12px;
+  }
   .programs {
     padding: 70px 15px;
   }

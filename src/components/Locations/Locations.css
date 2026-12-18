@@ -240,10 +240,7 @@
   font-weight: 800;
 }
 
-.location-card__programs.hk-button {
-  opacity: 0.48;
-  cursor: not-allowed;
-}
+/* Active link: clicking filters the program cards by this location. */
 
 .location-card__directions .hk-button__arrow,
 .location-card__programs .hk-button__arrow {

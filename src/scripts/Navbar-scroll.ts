@@ -27,3 +27,10 @@ if (navbar) {
     { passive: true },
   );
 }
+
+/* Close the native mobile menu after a visitor selects a destination. */
+mobileMenu?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    mobileMenu.open = false;
+  });
+});
