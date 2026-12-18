@@ -14,6 +14,10 @@ CMS_LOCATIONS_CATEGORY=locations
 CMS_COACHES_CATEGORY=coaches
 CMS_TESTIMONIALS_CATEGORY=testimonials
 CMS_WHO_WE_ARE_CATEGORY=who-we-are
+
+# Optional public contact details (displayed in the Contact section).
+PUBLIC_CONTACT_EMAIL=
+PUBLIC_CONTACT_PHONE=
 ```
 
 For a self-hosted WordPress site (including a typical GoDaddy-hosted WordPress installation), use the site's REST API base URL, usually `https://your-domain.com/wp-json/wp/v2`. For WordPress.com, use `https://public-api.wordpress.com/wp/v2/sites/YOUR_SITE_ID`. The endpoint is the API base, not an individual `/posts` or `/pages` URL.
@@ -23,6 +27,8 @@ Category values may be WordPress category slugs or numeric category IDs. Prefer 
 There are no hardcoded CMS account IDs, personal-account endpoints, or section-specific provider/endpoint overrides in the application. If `CMS_PROVIDER` or `CMS_ENDPOINT` is missing or invalid, the build does not silently connect to another account: the page uses its built-in fallback content (Programs, Locations, and Hero) and the existing empty states for Coaches and Testimonials.
 
 These environment variables are read by Astro during the build. Changing the CMS endpoint means rebuilding/redeploying the site. The client does not need to edit code or environment variables to update ordinary CMS content; they publish posts/pages in their WordPress dashboard. Because this site currently uses static generation, new CMS content appears after the next successful site build/deployment.
+
+The optional `PUBLIC_CONTACT_EMAIL` and `PUBLIC_CONTACT_PHONE` values are displayed as email and telephone links in the Contact section. They are public website information, not secrets. The inquiry form itself is not connected to a delivery service yet: it validates the form fields and tells the visitor that no message was sent. Connect an approved form/email service or server-side endpoint before using the form for real inquiries.
 
 ## Hero image
 
