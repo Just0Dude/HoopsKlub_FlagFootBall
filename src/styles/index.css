@@ -489,6 +489,9 @@
 }
 
 .testimonial-card__quote {
+  display: flex;
+  flex: 1;
+  align-items: center;
   margin: 0 0 30px;
 
   color: rgba(255, 255, 255, 0.72);

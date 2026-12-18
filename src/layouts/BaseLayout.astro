@@ -23,16 +23,6 @@ const {
 
     <title>{title}</title>
 
-    <!-- Enable card hiding before the first paint to prevent a visible flash. -->
-    <script is:inline>
-      if (
-        "IntersectionObserver" in window &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        document.documentElement.classList.add("hk-scroll-reveals-enabled");
-      }
-    </script>
-
     <!-- Font loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

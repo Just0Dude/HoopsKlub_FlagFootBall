@@ -5,6 +5,18 @@ import Programs from "../components/Programs/Programs.astro";
 import Locations from "../components/Locations/Locations.astro";
 import Coaches from "../components/Coaches/Coaches.astro";
 import Testimonials from "../components/Testimonials/Testimonials.astro";
+import { getHeroContent, getWhoWeAreContent } from "../lib/cms/content";
+
+const heroContent = await getHeroContent();
+const whoWeAreContent = await getWhoWeAreContent();
+const whoWeAreHighlightIndex = whoWeAreContent.description.lastIndexOf("and");
+const whoWeAreDescriptionParts = whoWeAreHighlightIndex < 0
+  ? { before: whoWeAreContent.description, highlight: "", after: "" }
+  : {
+      before: whoWeAreContent.description.slice(0, whoWeAreHighlightIndex),
+      highlight: "and",
+      after: whoWeAreContent.description.slice(whoWeAreHighlightIndex + 3),
+    };
 
 import "../styles/index.css";
 
@@ -20,9 +32,9 @@ import "../styles/index.css";
     <Hero
       title="Flag Football"
       description="SNAP • SPRINT • DEFEND • SCORE"
-      image="/images/Flag_Football.webp"
-      imageAlt="Flag football players competing on the field"
-      imagePosition="center"
+      image={heroContent.image}
+      imageAlt={heroContent.imageAlt}
+      imagePosition={heroContent.imagePosition}
       ctaLabel="EXPLORE THE PROGRAM"
       ctaHref="#program"
     />
@@ -33,38 +45,21 @@ import "../styles/index.css";
         <div class="who-we-are__intro">
           <span class="who-we-are__eyebrow">
             <span class="section-eyebrow hk-eyebrow"></span>
-            BY HOOPERS, FOR THE HOOPERS!
+            {whoWeAreContent.eyebrow}
           </span>
 
           <p class="who-we-are__description">
-            At HoopsKlub, we believe sports are about more than just
-            competition. They're an opportunity to grow, build confidence,
-            develop new skills, and create lasting connections. Through our Flag
-            Football program, we're bringing players together to experience the
-            game, challenge themselves, and develop both on <span class="who-we-are__football-target">and</span> off the field.
+            {whoWeAreDescriptionParts.before}<span class="who-we-are__football-target">{whoWeAreDescriptionParts.highlight}</span>{whoWeAreDescriptionParts.after}
           </p>
         </div>
 
         <div class="who-we-are__stats">
-          <div class="who-we-are__stat">
-            <span class="who-we-are__number">2</span>
-            <span class="who-we-are__label">Locations in NYC</span>
-          </div>
-
-          <div class="who-we-are__stat">
-            <span class="who-we-are__number">2</span>
-            <span class="who-we-are__label">Programs</span>
-          </div>
-
-          <div class="who-we-are__stat">
-            <span class="who-we-are__number">7</span>
-            <span class="who-we-are__label">Days a week</span>
-          </div>
-
-          <div class="who-we-are__stat">
-            <span class="who-we-are__number">8</span>
-            <span class="who-we-are__label">years old and up</span>
-          </div>
+          {whoWeAreContent.stats.map((stat) => (
+            <div class="who-we-are__stat">
+              <span class="who-we-are__number">{stat.value}</span>
+              <span class="who-we-are__label">{stat.label}</span>
+            </div>
+          ))}
         </div>
 
         <!-- Scroll-linked football flight -->
