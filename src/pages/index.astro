@@ -9,6 +9,14 @@ import { getHeroContent, getWhoWeAreContent } from "../lib/cms/content";
 
 const heroContent = await getHeroContent();
 const whoWeAreContent = await getWhoWeAreContent();
+const whoWeAreHighlightIndex = whoWeAreContent.description.lastIndexOf("and");
+const whoWeAreDescriptionParts = whoWeAreHighlightIndex < 0
+  ? { before: whoWeAreContent.description, highlight: "", after: "" }
+  : {
+      before: whoWeAreContent.description.slice(0, whoWeAreHighlightIndex),
+      highlight: "and",
+      after: whoWeAreContent.description.slice(whoWeAreHighlightIndex + 3),
+    };
 
 import "../styles/index.css";
 
@@ -41,13 +49,7 @@ import "../styles/index.css";
           </span>
 
           <p class="who-we-are__description">
-            {whoWeAreContent.description.includes("and") ? (
-              <>
-                {whoWeAreContent.description.slice(0, whoWeAreContent.description.lastIndexOf("and"))}
-                <span class="who-we-are__football-target">and</span>
-                {whoWeAreContent.description.slice(whoWeAreContent.description.lastIndexOf("and") + 3)}
-              </>
-            ) : whoWeAreContent.description}
+            {whoWeAreDescriptionParts.before}<span class="who-we-are__football-target">{whoWeAreDescriptionParts.highlight}</span>{whoWeAreDescriptionParts.after}
           </p>
         </div>
 
