@@ -108,6 +108,13 @@ const config: CmsConfig = {
   endpoint: (import.meta.env.CMS_ENDPOINT || "").trim().replace(/\/+$/, ""),
 };
 
+// An empty provider or endpoint means the project is intentionally running
+// without a CMS (for example, a fresh local checkout). In that case, getters
+// return their built-in content without attempting a request or logging errors.
+function isCmsConfigured(): boolean {
+  return Boolean(config.provider && config.endpoint);
+}
+
 function assertCmsConfig(): void {
   if (!config.provider || !config.endpoint) {
     throw new Error(
@@ -499,6 +506,8 @@ function validateTestimonialRecord(record: unknown): string[] {
  * The first valid record in the configured category supplies the editable copy.
  */
 export async function getWhoWeAreContent(): Promise<WhoWeAreContent> {
+  if (!isCmsConfigured()) return defaultWhoWeAre;
+
   try {
     const records = await fetchCollection<unknown>(
       import.meta.env.CMS_WHO_WE_ARE_CATEGORY || "who-we-are",
@@ -550,6 +559,8 @@ export async function getWhoWeAreContent(): Promise<WhoWeAreContent> {
 }
 
 export async function getHeroContent(): Promise<HeroContent> {
+  if (!isCmsConfigured()) return defaultHero;
+
   try {
     assertCmsConfig();
     if (config.provider === "wordpress") {
@@ -705,6 +716,8 @@ function validateProgramRecord(record: unknown, requireComplete: boolean): strin
 }
 
 export async function getPrograms(): Promise<Program[]> {
+  if (!isCmsConfigured()) return defaultPrograms;
+
   try {
     const records = await fetchCollection<Partial<Program>>(
       import.meta.env.CMS_PROGRAMS_CATEGORY || "programs",
@@ -774,6 +787,8 @@ export async function getPrograms(): Promise<Program[]> {
 }
 
 export async function getLocations(): Promise<Location[]> {
+  if (!isCmsConfigured()) return defaultLocations;
+
   try {
     const records = await fetchCollection<unknown>(
       import.meta.env.CMS_LOCATIONS_CATEGORY || "locations",
@@ -835,6 +850,8 @@ export async function getLocations(): Promise<Location[]> {
 }
 
 export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: boolean }> {
+  if (!isCmsConfigured()) return { coaches: [], cmsAvailable: false };
+
   try {
     assertCmsConfig();
     const category = import.meta.env.CMS_COACHES_CATEGORY || "coaches";
@@ -889,6 +906,8 @@ export async function getCoaches(): Promise<{ coaches: Coach[]; cmsAvailable: bo
 }
 
 export async function getTestimonials(): Promise<{ testimonials: Testimonial[]; cmsAvailable: boolean }> {
+  if (!isCmsConfigured()) return { testimonials: [], cmsAvailable: false };
+
   try {
     assertCmsConfig();
     const category = import.meta.env.CMS_TESTIMONIALS_CATEGORY || "testimonials";
