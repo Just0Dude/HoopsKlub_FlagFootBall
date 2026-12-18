@@ -38,6 +38,16 @@ const programs = await getPrograms();
           data-program-card
           data-program-location={program.location}
         >
+          {program.cardImage && (
+            <div class="program-card__image">
+              <img
+                src={program.cardImage}
+                alt={program.cardImageAlt || ""}
+                loading="lazy"
+              />
+            </div>
+          )}
+
           <div class="program-card__top">
             <span class="program-card__location">{program.location}</span>
             <span class="program-card__day">{program.day}</span>

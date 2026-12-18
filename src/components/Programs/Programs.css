@@ -187,6 +187,30 @@
   z-index: 1;
 }
 
+/* Optional CMS card imagery sits behind the card content and decoration. */
+.program-card .program-card__image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.program-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+}
+
+.program-card__image::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, rgba(17, 17, 17, 0.5), rgba(17, 17, 17, 0.88));
+}
+
 .program-card > dialog {
   z-index: 2;
 }

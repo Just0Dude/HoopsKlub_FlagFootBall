@@ -704,6 +704,10 @@ function validateProgramRecord(record: unknown, requireComplete: boolean): strin
         errors.push(`"${field}" must be a valid absolute URL`);
       }
     }
+
+    if (field === "cardImage" && value.trim() && !isValidUrl(value, true)) {
+      errors.push('"cardImage" must be a valid http(s) URL or root-relative path');
+    }
   }
 
   if (candidate.jerseyIncluded === undefined) {
