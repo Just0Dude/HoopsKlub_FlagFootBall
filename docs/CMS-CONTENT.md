@@ -65,7 +65,7 @@ The CMS record changes only the displayed copy and statistics; it does not chang
 
 ## Programs
 
-Create a WordPress category with the slug configured by `CMS_PROGRAMS_CATEGORY` (default: `programs`). Each published post in that category represents one program card. Add a WordPress **Code** block to the post content and put one JSON object in it. The object is the complete editable card and popup content.
+Create a WordPress category with the slug configured by `CMS_PROGRAMS_CATEGORY` (default: `programs`). Each published post in that category represents one program card. Add a WordPress **Code** block to the post content and put one JSON object in it. The object is the complete editable card and popup content. The `location` value should match a location name from the Locations collection so the homepage location finder and each location card's **See Programs** link can filter the correct program cards. Matching ignores capitalization and extra whitespace, but the names should otherwise be kept consistent.
 
 Example:
 
@@ -97,7 +97,7 @@ Example:
 }
 ```
 
-All program popup values are part of this record: price, per-class note, jersey inclusion, day, schedule, schedule note, school pickup, schools, eligibility, dates, exclusions, address, map link, payment plan, and registration link. `cardImage` is optional; leave it empty for the existing card background treatment.
+All program popup values are part of this record: price, per-class note, jersey inclusion, day, schedule, schedule note, school pickup, schools, eligibility, dates, exclusions, address, map link, payment plan, and registration link. `cardImage` is optional; leave it empty for the existing card background treatment. When provided, use a valid HTTPS image URL or a root-relative path such as `/images/program-photo.webp`; it appears as a subtle image behind the card text. `cardImageAlt` supplies its alternative text.
 
 To add a program, publish another post in the Programs category. To update one of the built-in programs, use its existing `id`; partial records can update that fallback record. New program IDs must include the complete model. Additional programs are separate cards even when they share a location. The order follows the posts' publication dates from oldest to newest; adjust the dates to reorder CMS records. Use unique `id` values. Drafting a CMS post removes that CMS record, but built-in fallback programs are retained while the category contains other records.
 
