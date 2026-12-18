@@ -26,6 +26,7 @@ interface Props {
   ctaHref?: string;
 
   sectionId?: string;
+  locations?: Array<{ id: string; name: string }>;
 }
 
 const {
@@ -49,6 +50,10 @@ const {
   ctaHref,
 
   sectionId = "home",
+  locations = [
+    { id: "fort-greene", name: "Fort Greene" },
+    { id: "greenpoint", name: "Greenpoint" },
+  ],
 } = Astro.props;
 
 const primaryLabel = primaryCtaLabel ?? ctaLabel;
@@ -61,7 +66,7 @@ const primaryHref = primaryCtaHref ?? ctaHref;
     <img
       src={image}
       alt={imageAlt}
-      style={`object-position: ${imagePosition}`}
+      data-object-position={imagePosition}
       fetchpriority="high"
     />
   </div>
@@ -125,10 +130,11 @@ const primaryHref = primaryCtaHref ?? ctaHref;
         <div class="hero__field">
           <label for="hero-location">Where</label>
 
-          <select id="hero-location" name="location">
+          <select id="hero-location" name="location" data-program-location-select>
             <option value="">Any location</option>
-            <option value="fort-greene">Fort Greene</option>
-            <option value="greenpoint">Greenpoint</option>
+            {locations.map((location) => (
+              <option value={location.name}>{location.name}</option>
+            ))}
           </select>
         </div>
 
@@ -139,6 +145,7 @@ const primaryHref = primaryCtaHref ?? ctaHref;
             size="large"
             arrow
             class="hero__button"
+            data-program-finder
           >
             {primaryLabel ?? "Find a program"}
           </Button>
@@ -147,3 +154,6 @@ const primaryHref = primaryCtaHref ?? ctaHref;
     </div>
   )}
 </section>
+
+
+<script src="./Hero.js"></script>

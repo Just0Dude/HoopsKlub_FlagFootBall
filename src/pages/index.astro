@@ -5,10 +5,18 @@ import Programs from "../components/Programs/Programs.astro";
 import Locations from "../components/Locations/Locations.astro";
 import Coaches from "../components/Coaches/Coaches.astro";
 import Testimonials from "../components/Testimonials/Testimonials.astro";
-import { getHeroContent, getWhoWeAreContent } from "../lib/cms/content";
+import {
+  getHeroContent,
+  getWhoWeAreContent,
+  getLocations,
+} from "../lib/cms/content";
+import "../styles/who-we-are.css";
 
-const heroContent = await getHeroContent();
-const whoWeAreContent = await getWhoWeAreContent();
+const [heroContent, whoWeAreContent, finderLocations] = await Promise.all([
+  getHeroContent(),
+  getWhoWeAreContent(),
+  getLocations(),
+]);
 const whoWeAreHighlightIndex = whoWeAreContent.description.lastIndexOf("and");
 const whoWeAreDescriptionParts = whoWeAreHighlightIndex < 0
   ? { before: whoWeAreContent.description, highlight: "", after: "" }
@@ -17,8 +25,6 @@ const whoWeAreDescriptionParts = whoWeAreHighlightIndex < 0
       highlight: "and",
       after: whoWeAreContent.description.slice(whoWeAreHighlightIndex + 3),
     };
-
-import "../styles/index.css";
 
 ---
 
@@ -35,6 +41,7 @@ import "../styles/index.css";
       image={heroContent.image}
       imageAlt={heroContent.imageAlt}
       imagePosition={heroContent.imagePosition}
+      locations={finderLocations}
       ctaLabel="EXPLORE THE PROGRAM"
       ctaHref="#program"
     />
@@ -94,6 +101,4 @@ import "../styles/index.css";
   </main>
 </BaseLayout>
 
-<script>
-  import "../scripts/who-we-are";
-</script>
+<script src="../scripts/who-we-are.ts"></script>

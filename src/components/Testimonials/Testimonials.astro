@@ -1,4 +1,5 @@
 ---
+import "./Testimonials.css";
 import { getTestimonials } from "../../lib/cms/testimonials";
 
 const { testimonials, cmsAvailable } = await getTestimonials();
@@ -30,9 +31,8 @@ const { testimonials, cmsAvailable } = await getTestimonials();
       <div class="testimonials__grid">
         {testimonials.map((testimonial, index) => (
           <article
-            class="testimonial-card"
+            class:list={["testimonial-card", `testimonial-card--delay-${index % 6}`]}
             data-testimonial-id={testimonial.id}
-            style={`--testimonial-card-index: ${index};`}
           >
             {testimonial.rating !== undefined && (
               <div
@@ -82,24 +82,4 @@ const { testimonials, cmsAvailable } = await getTestimonials();
 </section>
 
 
-<script>
-  const testimonialsSection = document.querySelector("#testimonials");
-
-  if (testimonialsSection) {
-    if ("IntersectionObserver" in window) {
-      const testimonialsObserver = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            testimonialsSection.classList.add("is-visible");
-            testimonialsObserver.disconnect();
-          }
-        },
-        { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
-      );
-
-      testimonialsObserver.observe(testimonialsSection);
-    } else {
-      testimonialsSection.classList.add("is-visible");
-    }
-  }
-</script>
+<script src="./Testimonials.js"></script>

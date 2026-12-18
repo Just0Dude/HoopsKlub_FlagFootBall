@@ -24,11 +24,30 @@ const programs = await getPrograms();
       </p>
     </div>
 
+    <div class="programs__filter-status" data-program-filter-status hidden>
+      <p data-program-filter-message aria-live="polite"></p>
+      <button type="button" class="programs__filter-clear" data-program-filter-clear>
+        Show all programs
+      </button>
+    </div>
+
     <div class="programs__grid">
       {programs.map((program) => (
         <article
           class="program-card"
+          data-program-card
+          data-program-location={program.location}
         >
+          {program.cardImage && (
+            <div class="program-card__image">
+              <img
+                src={program.cardImage}
+                alt={program.cardImageAlt || ""}
+                loading="lazy"
+              />
+            </div>
+          )}
+
           <div class="program-card__top">
             <span class="program-card__location">{program.location}</span>
             <span class="program-card__day">{program.day}</span>
@@ -117,6 +136,4 @@ const programs = await getPrograms();
   </div>
 </section>
 
-<script>
-  import "./Programs.js";
-</script>
+<script src="./Programs.js"></script>
