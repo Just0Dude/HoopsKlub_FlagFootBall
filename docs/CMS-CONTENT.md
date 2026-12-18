@@ -4,7 +4,7 @@ The homepage sections use normalized content models from `src/lib/cms/content.ts
 
 ## Shared configuration
 
-All five CMS-managed homepage sections use the same provider and base endpoint. Set these variables in a local `.env` file for development, or in the hosting platform's build environment for production:
+All six CMS-managed homepage sections use the same provider and base endpoint. Set these variables in a local `.env` file for development, or in the hosting platform's build environment for production:
 
 ```dotenv
 CMS_PROVIDER=wordpress
@@ -13,6 +13,7 @@ CMS_PROGRAMS_CATEGORY=programs
 CMS_LOCATIONS_CATEGORY=locations
 CMS_COACHES_CATEGORY=coaches
 CMS_TESTIMONIALS_CATEGORY=testimonials
+CMS_WHO_WE_ARE_CATEGORY=who-we-are
 ```
 
 For a self-hosted WordPress site (including a typical GoDaddy-hosted WordPress installation), use the site's REST API base URL, usually `https://your-domain.com/wp-json/wp/v2`. For WordPress.com, use `https://public-api.wordpress.com/wp/v2/sites/YOUR_SITE_ID`. The endpoint is the API base, not an individual `/posts` or `/pages` URL.
@@ -28,6 +29,33 @@ These environment variables are read by Astro during the build. Changing the CMS
 Create or edit a WordPress page with the slug `home-hero` and set its **Featured image**. The page's featured image becomes the homepage hero background. Set meaningful alt text on the media item. If the page or featured image is unavailable, the site keeps the current local hero image.
 
 The image position can optionally be supplied as an ACF field named `image_position`; otherwise it remains `center`.
+
+## Who We Are
+
+Create a WordPress category with the slug configured by `CMS_WHO_WE_ARE_CATEGORY` (default: `who-we-are`). Publish one post in that category and add a WordPress **Code** block containing one JSON object. The existing text and statistics remain the built-in defaults whenever the CMS is not configured, the category has no published record, the connection fails, or the record is invalid.
+
+Example:
+
+```json
+{
+  "eyebrow": "BY HOOPERS, FOR THE HOOPERS!",
+  "description": "At HoopsKlub, we believe sports are about more than just competition. They're an opportunity to grow, build confidence, develop new skills, and create lasting connections. Through our Flag Football program, we're bringing players together to experience the game, challenge themselves, and develop both on and off the field.",
+  "stats": [
+    { "value": "2", "label": "Locations in NYC" },
+    { "value": "2", "label": "Programs" },
+    { "value": "7", "label": "Days a week" },
+    { "value": "8", "label": "years old and up" }
+  ]
+}
+```
+
+- `eyebrow` controls the small heading above the paragraph.
+- `description` controls the introductory paragraph.
+- Each item in `stats` controls one statistic's number/value and label.
+- Keep exactly four statistic items to match the existing layout. Individual missing values retain their current built-in defaults.
+- The football illustration and its scroll animation remain part of the website design and are not CMS content.
+
+The CMS record changes only the displayed copy and statistics; it does not change the section's styling, layout, or animation.
 
 ## Programs
 
@@ -114,6 +142,7 @@ A star rating is shown only when one is explicitly supplied; the adapter does no
 
 Set `CMS_PROVIDER=rest` and `CMS_ENDPOINT` to the base URL for a public JSON API. The website requests these routes:
 
+- `GET /who-we-are` → a JSON array (or `{ "items": [...] }`) containing optional `eyebrow`, `description`, and a `stats` array of four objects with `value` and `label` strings. Missing fields retain built-in defaults.
 - `GET /hero` → a JSON array (or `{ "items": [...] }`) containing `image`, `imageAlt`, and optional `imagePosition`.
 - `GET /programs` → an array of Program objects using the fields in the example above.
 - `GET /locations` → an array of Location objects using the fields in the example above.
