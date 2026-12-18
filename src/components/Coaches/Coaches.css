@@ -301,11 +301,9 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.7;
+  opacity: 1;
 
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+  transition: transform 0.6s ease;
 }
 
 .coach-card.is-active .coach-card__image img {
@@ -372,11 +370,26 @@
   min-height: 205px;
   padding: 25px 24px 29px;
 
-  /* Keep the football artwork below the portrait, tucked beyond the card's right edge. */
+  position: relative;
+}
+
+/* Keep the football artwork separate from the text so its opacity can be adjusted independently. */
+.coach-card__content::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
   background-image: url("/images/Orange%20Outline%20Football%20Emblem.png");
   background-repeat: no-repeat;
   background-position: right -76px bottom -48px;
   background-size: 250px auto;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.coach-card__content > * {
+  position: relative;
+  z-index: 1;
 }
 
 .coach-card__role {
@@ -564,6 +577,9 @@
   .coach-card__content {
     min-height: 190px;
     padding: 23px 20px 26px;
+  }
+
+  .coach-card__content::before {
     background-position: right -82px bottom -48px;
     background-size: 225px auto;
   }
