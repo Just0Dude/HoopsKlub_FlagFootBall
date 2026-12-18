@@ -41,7 +41,13 @@ import "../styles/index.css";
           </span>
 
           <p class="who-we-are__description">
-            {whoWeAreContent.description}
+            {whoWeAreContent.description.includes("and") ? (
+              <>
+                {whoWeAreContent.description.slice(0, whoWeAreContent.description.lastIndexOf("and"))}
+                <span class="who-we-are__football-target">and</span>
+                {whoWeAreContent.description.slice(whoWeAreContent.description.lastIndexOf("and") + 3)}
+              </>
+            ) : whoWeAreContent.description}
           </p>
         </div>
 
